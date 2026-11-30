@@ -20,10 +20,10 @@ class FoodzyController extends Controller
             $query->where('name', 'like', '%' . $request->search . '%');
         }
 
-        $menus = $query->get();
+        $menu = $query->get();
         $cart = session()->get('cart', []);
 
-        return view('admin.dashboard', compact('menus', 'cart'));
+        return view('admin.dashboard', compact('menu', 'cart'));
     }
 
     public function orders()
@@ -122,8 +122,8 @@ class FoodzyController extends Controller
 
     public function manageMenu()
     {
-        $menus = Menu::latest()->get();
-        return view('admin.menus', compact('menus'));
+        $menu = Menu::latest()->get();
+        return view('admin.menu', compact('menu'));
     }
 
     public function storeMenu(Request $request)
