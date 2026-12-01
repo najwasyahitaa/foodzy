@@ -3,86 +3,391 @@
 @section('title', 'Data Pembayaran')
 
 @section('content')
-<main class="page-content">
 
-    <h5>Data Pembayaran</h5>
-    <hr>
+<!-- row -->
+<div class="container-fluid">
+<!-- Add Order -->
+<div class="modal fade" id="addOrderModalside">
+<div class="modal-dialog" role="document">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">Add Menus</h5>
+<button class="btn-close" data-bs-dismiss="modal" type="button">
+</button>
+</div>
+<div class="modal-body">
+<form>
+<div class="form-group">
+<label class="text-black font-w500">Food Name</label>
+<input class="form-control" type="text"/>
+</div>
+<div class="form-group">
+<label class="text-black font-w500">Order Date</label>
+<input class="form-control" id="datepicker" type="text"/>
+</div>
+<div class="form-group">
+<label class="text-black font-w500">Food Price</label>
+<input class="form-control" type="text"/>
+</div>
+<div class="form-group">
+<button class="btn btn-primary" type="button">Submit</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+<div class="d-sm-flex mb-lg-4 mb-2">
+<div class="dropdown mb-2 ms-auto me-3">
+<a aria-expanded="false" class="btn btn-primary btn-rounded light" data-bs-toggle="dropdown" href="javascript:void(0)">
+<i class="las la-bolt scale5 me-1"></i>
+							All Status
+							<i class="las la-angle-down ms-3"></i>
+</a>
+<div class="dropdown-menu dropdown-menu-center">
+<a class="dropdown-item" href="javascript:void(0);"><span class="text-primary">On Delivery</span></a>
+<a class="dropdown-item" href="javascript:void(0);"><span class="text-primary">New Order</span></a>
+<a class="dropdown-item" href="javascript:void(0);"><span class="text-success">Delivery</span></a>
+</div>
+</div>
+<input class="d-inline-block form-control date-button btn btn-primary light btn-rounded" id="timepicker" placeholder="Today"/>
+</div>
+<div class="row">
+<div class="col-lg-12">
+<div class="table-responsive rounded card-table">
+<table class="table border-no order-table mb-4 table-responsive-lg dataTablesCard" id="example5">
+<thead class="thead-white">
+<tr>
+<th>Kode Pesanan</th>
+<th>Date</th>
+<th>Customer Name</th>
+<th>Location</th>
+<th>Amount</th>
+<th>Status Order</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="alert alert-dismissible border-0">
+<td>#5552375</td>
+<td>26 March 2020, 02:12 AM</td>
+<td>Emilia Johanson</td>
+<td>67 St. John’s Road London</td>
+<td>$251.16</td>
+<td>
+<span class="text-primary">
+<svg class="me-2" fill="none" height="12" viewbox="0 0 12 12" width="12" xmlns="http://www.w3.org/2000/svg">
+<circle cx="6" cy="6" fill="#EA7A9A" r="6"></circle>
+</svg>On Delivery</span>
+</td>
+<td>
+<div class="dropdown">
+<a aria-expanded="false" data-bs-toggle="dropdown" href="javascript:void(0)">
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+<div class="dropdown-menu dropdown-menu-end">
+<a class="dropdown-item" href="javascript:void(0);"><i class="las la-check-circle text-success me-3 scale5"></i>Accept Order</a>
+<a aria-label="Close" class="dropdown-item" data-bs-dismiss="alert" href="javascript:void(0);"><i class="las la-times-circle text-danger me-3 scale5"></i>Reject Order</a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="alert alert-dismissible border-0">
+<td>#5552356</td>
+<td>26 March 2020, 12:42 AM</td>
+<td>Rendy Greenlee</td>
+<td>32 The Green London</td>
+<td>$44.99</td>
+<td>
+<span class="text-primary">New Order</span>
+</td>
+<td>
+<div class="dropdown">
+<a aria-expanded="false" data-bs-toggle="dropdown" href="javascript:void(0)">
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+<div class="dropdown-menu dropdown-menu-end">
+<a class="dropdown-item" href="javascript:void(0);"><i class="las la-check-circle text-success me-3 scale5"></i>Accept Order</a>
+<a aria-label="Close" class="dropdown-item" data-bs-dismiss="alert" href="javascript:void(0);"><i class="las la-times-circle text-danger me-3 scale5"></i>Reject Order</a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="alert alert-dismissible border-0">
+<td>#5552388</td>
+<td>26 March 2020, 12:42 AM</td>
+<td>Jessica Wong</td>
+<td>11 Church Road London</td>
+<td>$24.17</td>
+<td>
+<span class="text-primary">
+<svg class="me-2" fill="none" height="12" viewbox="0 0 12 12" width="12" xmlns="http://www.w3.org/2000/svg">
+<circle cx="6" cy="6" fill="#EA7A9A" r="6"></circle>
+</svg>On Delivery</span>
+</td>
+<td>
+<div class="dropdown">
+<a aria-expanded="false" data-bs-toggle="dropdown" href="javascript:void(0)">
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+<div class="dropdown-menu dropdown-menu-end">
+<a class="dropdown-item" href="javascript:void(0);"><i class="las la-check-circle text-success me-3 scale5"></i>Accept Order</a>
+<a aria-label="Close" class="dropdown-item" data-bs-dismiss="alert" href="javascript:void(0);"><i class="las la-times-circle text-danger me-3 scale5"></i>Reject Order</a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="alert alert-dismissible border-0">
+<td>#5552323</td>
+<td>26 March 2020, 12:42 AM</td>
+<td>Veronica</td>
+<td>21 King Street London</td>
+<td>$74.92</td>
+<td>
+<span class="text-primary">New Order</span>
+</td>
+<td>
+<div class="dropdown">
+<a aria-expanded="false" data-bs-toggle="dropdown" href="javascript:void(0)">
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+<div class="dropdown-menu dropdown-menu-end">
+<a class="dropdown-item" href="javascript:void(0);"><i class="las la-check-circle text-success me-3 scale5"></i>Accept Order</a>
+<a aria-label="Close" class="dropdown-item" data-bs-dismiss="alert" href="javascript:void(0);"><i class="las la-times-circle text-danger me-3 scale5"></i>Reject Order</a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="alert alert-dismissible border-0">
+<td>#5552322</td>
+<td>26 March 2020, 12:42 AM</td>
+<td>Samantha Bake</td>
+<td>79 The Drive London</td>
+<td>$22.18</td>
+<td>
+<span class="text-primary">
+<svg class="me-2" fill="none" height="12" viewbox="0 0 12 12" width="12" xmlns="http://www.w3.org/2000/svg">
+<circle cx="6" cy="6" fill="#EA7A9A" r="6"></circle>
+</svg>On Delivery</span>
+</td>
+<td>
+<div class="dropdown">
+<a aria-expanded="false" data-bs-toggle="dropdown" href="javascript:void(0)">
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+<div class="dropdown-menu dropdown-menu-end">
+<a class="dropdown-item" href="javascript:void(0);"><i class="las la-check-circle text-success me-3 scale5"></i>Accept Order</a>
+<a aria-label="Close" class="dropdown-item" data-bs-dismiss="alert" href="javascript:void(0);"><i class="las la-times-circle text-danger me-3 scale5"></i>Reject Order</a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="alert alert-dismissible border-0">
+<td>#5552358</td>
+<td>26 March 2020, 12:42 AM</td>
+<td>David Horison</td>
+<td>981 St. John’s Road London</td>
+<td>$24.17</td>
+<td>
+<span class="text-primary">
+<svg class="me-2" fill="none" height="12" viewbox="0 0 12 12" width="12" xmlns="http://www.w3.org/2000/svg">
+<circle cx="6" cy="6" fill="#EA7A9A" r="6"></circle>
+</svg>On Delivery</span>
+</td>
+<td>
+<div class="dropdown">
+<a aria-expanded="false" data-bs-toggle="dropdown" href="javascript:void(0)">
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+<div class="dropdown-menu dropdown-menu-end">
+<a class="dropdown-item" href="javascript:void(0);"><i class="las la-check-circle text-success me-3 scale5"></i>Accept Order</a>
+<a aria-label="Close" class="dropdown-item" data-bs-dismiss="alert" href="javascript:void(0);"><i class="las la-times-circle text-danger me-3 scale5"></i>Reject Order</a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="alert alert-dismissible border-0">
+<td>#5552311</td>
+<td>26 March 2020, 12:42 AM</td>
+<td>Olivia Shine</td>
+<td>35 Station Road London</td>
+<td>$82.46</td>
+<td>
+<span class="text-primary">
+<svg class="me-2" fill="none" height="12" viewbox="0 0 12 12" width="12" xmlns="http://www.w3.org/2000/svg">
+<circle cx="6" cy="6" fill="#EA7A9A" r="6"></circle>
+</svg>On Delivery</span>
+</td>
+<td>
+<div class="dropdown">
+<a aria-expanded="false" data-bs-toggle="dropdown" href="javascript:void(0)">
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+<div class="dropdown-menu dropdown-menu-end">
+<a class="dropdown-item" href="javascript:void(0);"><i class="las la-check-circle text-success me-3 scale5"></i>Accept Order</a>
+<a aria-label="Close" class="dropdown-item" data-bs-dismiss="alert" href="javascript:void(0);"><i class="las la-times-circle text-danger me-3 scale5"></i>Reject Order</a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="alert alert-dismissible border-0">
+<td>#5552351</td>
+<td>26 March 2020, 12:42 AM</td>
+<td>James WItcwicky</td>
+<td>Corner Street 5th London</td>
+<td>$164.52</td>
+<td>
+<span class="text-success">Delivery</span>
+</td>
+<td>
+<div class="dropdown">
+<a aria-expanded="false" data-bs-toggle="dropdown" href="javascript:void(0)">
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+<div class="dropdown-menu dropdown-menu-end">
+<a class="dropdown-item" href="javascript:void(0);"><i class="las la-check-circle text-success me-3 scale5"></i>Accept Order</a>
+<a aria-label="Close" class="dropdown-item" data-bs-dismiss="alert" href="javascript:void(0);"><i class="las la-times-circle text-danger me-3 scale5"></i>Reject Order</a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="alert alert-dismissible border-0">
+<td>#5552349</td>
+<td>26 March 2020, 12:42 AM</td>
+<td>Roberto Carlo</td>
+<td>544 Manor Road London</td>
+<td>$34.41</td>
+<td>
+<span class="text-success">Delivery</span>
+</td>
+<td>
+<div class="dropdown">
+<a aria-expanded="false" data-bs-toggle="dropdown" href="javascript:void(0)">
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+<div class="dropdown-menu dropdown-menu-end">
+<a class="dropdown-item" href="javascript:void(0);"><i class="las la-check-circle text-success me-3 scale5"></i>Accept Order</a>
+<a aria-label="Close" class="dropdown-item" data-bs-dismiss="alert" href="javascript:void(0);"><i class="las la-times-circle text-danger me-3 scale5"></i>Reject Order</a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="alert alert-dismissible border-0">
+<td>#5552397</td>
+<td>26 March 2020, 12:42 AM</td>
+<td>Franky Sihotang</td>
+<td>6 The Avenue London</td>
+<td>$45.86</td>
+<td>
+<span class="text-success">Delivery</span>
+</td>
+<td>
+<div class="dropdown">
+<a aria-expanded="false" data-bs-toggle="dropdown" href="javascript:void(0)">
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+<div class="dropdown-menu dropdown-menu-end">
+<a class="dropdown-item" href="javascript:void(0);"><i class="las la-check-circle text-success me-3 scale5"></i>Accept Order</a>
+<a aria-label="Close" class="dropdown-item" data-bs-dismiss="alert" href="javascript:void(0);"><i class="las la-times-circle text-danger me-3 scale5"></i>Reject Order</a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="alert alert-dismissible border-0">
+<td>#5552397</td>
+<td>26 March 2020, 12:42 AM</td>
+<td>Franky Sihotang</td>
+<td>6 The Avenue London</td>
+<td>$45.86</td>
+<td>
+<span class="text-success">Delivery</span>
+</td>
+<td>
+<div class="dropdown">
+<a aria-expanded="false" data-bs-toggle="dropdown" href="javascript:void(0)">
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#3E4954" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+<div class="dropdown-menu dropdown-menu-end">
+<a class="dropdown-item" href="javascript:void(0);"><i class="las la-check-circle text-success me-3 scale5"></i>Accept Order</a>
+<a aria-label="Close" class="dropdown-item" data-bs-dismiss="alert" href="javascript:void(0);"><i class="las la-times-circle text-danger me-3 scale5"></i>Reject Order</a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
 
-    <div class="card">
-        <div class="card-body">
 
-            <div class="table-responsive">
-                <table class="table table-bordered table-striped">
-
-                    <thead>
-                        <tr>
-                            <th>No</th>
-                            <th>Kode Pesanan</th>
-                            <th>Nama Pelanggan</th>
-                            <th>Metode</th>
-                            <th>Total Pembayaran</th>
-                            <th>Bukti Transfer</th>
-                            <th>Status</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        @forelse ($pembayaran ?? [] as $item)
-                            <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td>{{ $item->pesanan->kode_pesanan ?? '-' }}</td>
-                                <td>{{ $item->pesanan->user->name ?? '-' }}</td>
-                                <td>{{ $item->metode_pembayaran }}</td>
-
-                                <td>
-                                    Rp{{ number_format($item->jumlah_bayar, 0, ',', '.') }}
-                                </td>
-
-                                <td>
-                                    @if($item->bukti_transfer)
-                                        <a href="{{ asset('storage/bukti-transfer/' . $item->bukti_transfer) }}"
-                                           target="_blank">
-                                            Lihat Bukti
-                                        </a>
-                                    @else
-                                        -
-                                    @endif
-                                </td>
-
-                                <td>{{ $item->status_pembayaran }}</td>
-
-                                <td>
-                                    <form action="{{ url('/admin/pembayaran/' . $item->id) }}"
-                                          method="POST">
-
-                                        @csrf
-                                        @method('PATCH')
-
-                                        <input type="hidden"
-                                               name="status_pembayaran"
-                                               value="Diverifikasi">
-
-                                        <button type="submit" class="btn btn-success btn-sm">
-                                            Verifikasi
-                                        </button>
-                                    </form>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="8" class="text-center">
-                                    Belum ada data pembayaran.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-
-                </table>
-            </div>
-
-        </div>
-    </div>
-
-</main>
+<script src="{{ asset('admin/vendor/chart.js/Chart.bundle.min.js') }}"></script>
+<script src="{{ asset('admin/vendor/moment/moment.min.js') }}"></script>
+<script src="{{ asset('admin/vendor/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}"></script>
+<script src="{{ asset('admin/js/plugins-init/material-date-picker-init.js') }}"></script>
+<script src="{{ asset('admin/vendor/datatables/js/jquery.dataTables.min.js') }}"></script>
+<script>
+(function($) {
+		 
+			var table = $('#example5').DataTable({
+				searching: false,
+				paging:true,
+				select: false,
+				//info: false,         
+				lengthChange:false,
+				responsive: true
+				
+			});
+			$('#example tbody').on('click', 'tr', function () {
+				var data = table.row( this ).data();
+				
+			});
+		   
+		})(jQuery);
+</script>
 @endsection

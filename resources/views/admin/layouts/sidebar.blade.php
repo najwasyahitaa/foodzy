@@ -1,57 +1,63 @@
-<aside class="sidebar-wrapper bg-light p-3">
+<div class="deznav">
+    <div class="deznav-scroll dz-scroll">
+        <ul class="metismenu" id="menu">
+            <!-- 14. Dashboard Statistik -->
+            <li class="{{ request()->routeIs('admin.dashboard') ? 'mm-active' : '' }}">
+                <a class="ai-icon" href="{{ route('admin.dashboard') }}" aria-expanded="false">
+                    <i class="flaticon-381-networking"></i>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+            </li>
 
-    <h6 class="text-uppercase mb-3">Menu Admin</h6>
+            <!-- 15, 16, 17. Master Makanan -->
+            <li>
+                <a class="has-arrow ai-icon" href="javascript:void(0);" aria-expanded="false">
+                    <i class="flaticon-381-controls-3"></i>
+                    <span class="nav-text">Katalog Makanan</span>
+                </a>
+                <ul aria-expanded="false">
+                    <li><a href="{{ route('admin.kategori.index') }}">Kategori Makanan</a></li>
+                    <li><a href="{{ route('admin.menu.index') }}">Menu & Stok Makanan</a></li>
+                </ul>
+            </li>
 
-    <ul class="list-unstyled">
+            <!-- 18, 19, 20. Transaksi & Pesanan -->
+            <li>
+                <a class="has-arrow ai-icon" href="javascript:void(0);" aria-expanded="false">
+                    <i class="flaticon-381-notepad"></i>
+                    <span class="nav-text">Transaksi Pesanan</span>
+                </a>
+                <ul aria-expanded="false">
+                    <li><a href="{{ route('admin.pesanan.index') }}">Semua Pesanan</a></li>
+                    <li><a href="{{ route('admin.pesanan.index', ['status' => 'menunggu_konfirmasi']) }}">Konfirmasi Pembayaran</a></li>
+                </ul>
+            </li>
 
-        <li class="mb-2">
-            <a href="{{ url('/admin/dashboard') }}">
-                Dashboard
-            </a>
-        </li>
+            <!-- 21. Data Pelanggan -->
+            <li class="{{ request()->routeIs('admin.pelanggan.*') ? 'mm-active' : '' }}">
+                <a class="ai-icon" href="{{ route('admin.pelanggan.index') }}" aria-expanded="false">
+                    <i class="flaticon-381-user-7"></i>
+                    <span class="nav-text">Data Pelanggan</span>
+                </a>
+            </li>
 
-        <li class="mb-2">
-            <a href="{{ url('/admin/menu') }}">
-                Kelola Menu
-            </a>
-        </li>
+            <!-- 22. Laporan Penjualan -->
+            <li class="{{ request()->routeIs('admin.laporan.*') ? 'mm-active' : '' }}">
+                <a class="ai-icon" href="{{ route('admin.laporan.index') }}" aria-expanded="false">
+                    <i class="flaticon-381-file-1"></i>
+                    <span class="nav-text">Laporan Penjualan</span>
+                </a>
+            </li>
+        </ul>
 
-        <li class="mb-2">
-            <a href="{{ url('/admin/kategori') }}">
-                Kategori Makanan
-            </a>
-        </li>
+        <div class="add-menu-sidebar">
+            <img src="{{ asset('assets/admin/images/food-serving.png') }}" alt="/">
+            <p class="mb-3">Tambah menu makanan baru dengan cepat</p>
+            <a href="{{ route('admin.menu.index') }}#tambahMenu" class="btn btn-secondary btn-rounded">+ Tambah Menu</a>
+        </div>
 
-        <li class="mb-2">
-            <a href="{{ url('/admin/pesanan') }}">
-                Data Pesanan
-            </a>
-        </li>
-
-        <li class="mb-2">
-            <a href="{{ url('/admin/pembayaran') }}">
-                Data Pembayaran
-            </a>
-        </li>
-
-        <li class="mb-2">
-            <a href="{{ url('/admin/pelanggan') }}">
-                Data Pelanggan
-            </a>
-        </li>
-
-        <li class="mb-2">
-            <a href="{{ url('/admin/ulasan') }}">
-                Ulasan Pelanggan
-            </a>
-        </li>
-
-        <li class="mb-2">
-            <a href="{{ url('/admin/laporan') }}">
-                Laporan Penjualan
-            </a>
-        </li>
-
-    </ul>
-
-</aside>
+        <div class="copyright">
+            <p><strong>Admin Food Delivery</strong> © {{ date('Y') }}</p>
+        </div>
+    </div>
+</div>
