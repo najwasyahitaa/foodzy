@@ -20,10 +20,10 @@ class FoodzyController extends Controller
             $query->where('name', 'like', '%' . $request->search . '%');
         }
 
-        $menu = $query->get();
+        $menus = $query->get();
         $cart = session()->get('cart', []);
 
-        return view('admin.dashboard', compact('menu', 'cart'));
+        return view('admin.dashboard', compact('menus', 'cart'));
     }
 
     public function orders()
