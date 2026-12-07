@@ -10,7 +10,7 @@
             </li>
 
             <!-- 15, 16, 17. Master Makanan -->
-            <li>
+            <li class="{{ request()->routeIs('admin.kategori.*', 'admin.menu.*') ? 'mm-active' : '' }}">
                 <a class="has-arrow ai-icon" href="javascript:void(0);" aria-expanded="false">
                     <i class="flaticon-381-controls-3"></i>
                     <span class="nav-text">Katalog Makanan</span>
@@ -22,7 +22,7 @@
             </li>
 
             <!-- 18, 19, 20. Transaksi & Pesanan -->
-            <li>
+            <li class="{{ request()->routeIs('admin.pesanan.*') ? 'mm-active' : '' }}">
                 <a class="has-arrow ai-icon" href="javascript:void(0);" aria-expanded="false">
                     <i class="flaticon-381-notepad"></i>
                     <span class="nav-text">Transaksi Pesanan</span>

@@ -1,6 +1,8 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Kelola Menu')
+@section('page_title', 'Menu Makanan')
+@section('page_subtitle', 'Kelola daftar makanan dan stok')
 
 @section('content')
 
@@ -10,7 +12,7 @@
 <div class="modal-dialog" role="document">
 <div class="modal-content">
 <div class="modal-header">
-<h5 class="modal-title">Add Menus</h5>
+<h5 class="modal-title">Add Menu</h5>
 <button class="btn-close" data-bs-dismiss="modal" type="button">
 </button>
 </div>
@@ -39,7 +41,7 @@
 <div class="page-titles">
 <ol class="breadcrumb">
 <li class="breadcrumb-item"><a href="javascript:void(0)">CMS</a></li>
-<li class="breadcrumb-item active"><a href="javascript:void(0)">Menus</a></li>
+<li class="breadcrumb-item active"><a href="javascript:void(0)">Menu</a></li>
 </ol>
 </div>
 <!-- row -->
@@ -48,7 +50,7 @@
 <div class="filter cm-content-box box-primary">
 <div class="content-title SlideToolHeader">
 <div class="cpa">
-<i class="fa fa-list-alt me-1"></i>Menus
+<i class="fa fa-list-alt me-1"></i>Menu
 								</div>
 <div class="tools">
 <a class="expand handle" href="javascript:void(0);"><i class="fa fa-angle-down"></i></a>
@@ -83,7 +85,7 @@
 <div class="filter cm-content-box box-primary">
 <div class="content-title SlideToolHeader">
 <div class="cpa">
-											Menus
+											Menu
 										</div>
 <div class="tools">
 <a class="expand handle" href="javascript:void(0);"><i class="fa fa-angle-down"></i></a>
@@ -203,8 +205,8 @@
 </div>
 <div class="cm-content-body form excerpt rounded-0">
 <div class="card-body">
-<h6 class="">Menus Structure</h6>
-<p class="text-black fs-14">Add Menus items from the column on the left.</p>
+<h6 class="">Menu Structure</h6>
+<p class="text-black fs-14">Add Menu items from the column on the left.</p>
 <div class="col-xl-12">
 <div class="dd" id="nestable">
 <ol class="dd-list accordion" id="accordionExample">
@@ -425,7 +427,7 @@
 <button class="btn btn-secondary light my-2" type="button">Save Menu</button>
 </div>
 
-<script src="{{ asset('admin/vendor/nestable2/js/jquery.nestable.min.js') }}"></script>
-<script src="{{ asset('admin/js/plugins-init/nestable-init.js') }}"></script>
-<script src="{{ asset('admin/js/dashboard/cms.js') }}"></script>
+<script src="{{ asset('assets/admin/vendor/nestable2/js/jquery.nestable.min.js') }}"></script>
+<script src="{{ asset('assets/admin/js/plugins-init/nestable-init.js') }}"></script>
+<script src="{{ asset('assets/admin/js/dashboard/cms.js') }}"></script>
 @endsection

@@ -4,7 +4,7 @@
 @include('admin.layouts.head')
 
 <body>
-    <!-- Preloader start -->
+    <!-- Preloader start (Sego) -->
     <div id="preloader">
         <div class="sk-three-bounce">
             <div class="sk-child sk-bounce1"></div>
@@ -14,25 +14,25 @@
     </div>
     <!-- Preloader end -->
 
-    <!-- Main wrapper start -->
+    <!-- Main wrapper start (Sego) -->
     <div id="main-wrapper">
 
         @include('admin.layouts.header')
 
         @include('admin.layouts.sidebar')
 
-        <!-- Content body start -->
+        <!-- Content body start (Sego) -->
         <div class="content-body">
-            <div class="container-fluid">
-                @if(session('success'))
-                    <div class="alert alert-success alert-dismissible fade show">
+            @if(session('success'))
+                <div class="container-fluid pt-3">
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
                         {{ session('success') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
-                @endif
+                </div>
+            @endif
 
-                @yield('content')
-            </div>
+            @yield('content')
         </div>
         <!-- Content body end -->
 

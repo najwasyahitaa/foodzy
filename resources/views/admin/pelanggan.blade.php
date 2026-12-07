@@ -1,6 +1,8 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Data Pelanggan')
+@section('page_title', 'Data Pelanggan')
+@section('page_subtitle', 'Informasi pelanggan Foodzy')
 
 @section('content')
 
@@ -592,5 +594,5 @@
 </div>
 
 
-<script src="{{ asset('admin/vendor/highlightjs/highlight.pack.min.js') }}"></script>
+<script src="{{ asset('assets/admin/vendor/highlightjs/highlight.pack.min.js') }}"></script>
 @endsection

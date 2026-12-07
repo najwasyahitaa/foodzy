@@ -1,6 +1,8 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Ulasan Pelanggan')
+@section('page_title', 'Ulasan Pelanggan')
+@section('page_subtitle', 'Kelola ulasan pelanggan')
 
 @section('content')
 
@@ -91,7 +93,7 @@
 </div>
 <div class="card-body p-0">
 <div class="media review-box">
-<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('admin/images/avatar/1.jpg') }}" width="55"/>
+<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('assets/admin/images/avatar/1.jpg') }}" width="55"/>
 <div class="media-body">
 <h4 class="mt-0 mb-0 text-black">Glee Smiley</h4>
 <ul class="review-meta mb-3 d-block d-sm-flex align-items-center">
@@ -113,7 +115,7 @@
 </div>
 </div>
 <div class="media review-box">
-<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('admin/images/avatar/2.jpg') }}" width="55"/>
+<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('assets/admin/images/avatar/2.jpg') }}" width="55"/>
 <div class="media-body">
 <h4 class="mt-0 mb-0 text-black">Samuel Hawkins</h4>
 <ul class="review-meta mb-3 d-block d-sm-flex align-items-center">
@@ -160,7 +162,7 @@
 </div>
 </div>
 <div class="media review-box">
-<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('admin/images/avatar/4.jpg') }}" width="55"/>
+<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('assets/admin/images/avatar/4.jpg') }}" width="55"/>
 <div class="media-body">
 <h4 class="mt-0 mb-0 text-black">Dracule Mihawk</h4>
 <ul class="review-meta mb-3 d-block d-sm-flex align-items-center">
@@ -181,7 +183,7 @@
 </div>
 </div>
 <div class="media review-box">
-<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('admin/images/avatar/5.jpg') }}" width="55"/>
+<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('assets/admin/images/avatar/5.jpg') }}" width="55"/>
 <div class="media-body">
 <h4 class="mt-0 mb-0 text-black">Samuel Hawkins</h4>
 <ul class="review-meta mb-3 d-block d-sm-flex align-items-center">
@@ -207,7 +209,7 @@
 </div>
 </div>
 <div class="media review-box">
-<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('admin/images/avatar/1.jpg') }}" width="55"/>
+<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('assets/admin/images/avatar/1.jpg') }}" width="55"/>
 <div class="media-body">
 <h4 class="mt-0 mb-0 text-black">Sanji Lee</h4>
 <ul class="review-meta mb-3 d-block d-sm-flex align-items-center">
@@ -274,7 +276,7 @@
 </div>
 <div class="card-body p-0">
 <div class="media review-box">
-<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('admin/images/avatar/1.jpg') }}" width="55"/>
+<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('assets/admin/images/avatar/1.jpg') }}" width="55"/>
 <div class="media-body">
 <h4 class="mt-0 mb-0 text-black">Glee Smiley</h4>
 <ul class="review-meta mb-3 d-block d-sm-flex align-items-center">
@@ -296,7 +298,7 @@
 </div>
 </div>
 <div class="media review-box">
-<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('admin/images/avatar/2.jpg') }}" width="55"/>
+<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('assets/admin/images/avatar/2.jpg') }}" width="55"/>
 <div class="media-body">
 <h4 class="mt-0 mb-0 text-black">Samuel Hawkins</h4>
 <ul class="review-meta mb-3 d-block d-sm-flex align-items-center">
@@ -321,7 +323,7 @@
 </div>
 </div>
 <div class="media review-box">
-<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('admin/images/avatar/3.jpg') }}" width="55"/>
+<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('assets/admin/images/avatar/3.jpg') }}" width="55"/>
 <div class="media-body">
 <h4 class="mt-0 mb-0 text-black">Dicky Sitompul</h4>
 <ul class="review-meta mb-3 d-block d-sm-flex align-items-center">
@@ -343,7 +345,7 @@
 </div>
 </div>
 <div class="media review-box">
-<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('admin/images/avatar/1.jpg') }}" width="55"/>
+<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('assets/admin/images/avatar/1.jpg') }}" width="55"/>
 <div class="media-body">
 <h4 class="mt-0 mb-0 text-black">Sanji Lee</h4>
 <ul class="review-meta mb-3 d-block d-sm-flex align-items-center">
@@ -410,7 +412,7 @@
 </div>
 <div class="card-body p-0">
 <div class="media review-box">
-<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('admin/images/avatar/1.jpg') }}" width="55"/>
+<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('assets/admin/images/avatar/1.jpg') }}" width="55"/>
 <div class="media-body">
 <h4 class="mt-0 mb-0 text-black">Glee Smiley</h4>
 <ul class="review-meta mb-3 d-block d-sm-flex align-items-center">
@@ -432,7 +434,7 @@
 </div>
 </div>
 <div class="media review-box">
-<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('admin/images/avatar/2.jpg') }}" width="55"/>
+<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('assets/admin/images/avatar/2.jpg') }}" width="55"/>
 <div class="media-body">
 <h4 class="mt-0 mb-0 text-black">Samuel Hawkins</h4>
 <ul class="review-meta mb-3 d-block d-sm-flex align-items-center">
@@ -457,7 +459,7 @@
 </div>
 </div>
 <div class="media review-box">
-<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('admin/images/avatar/1.jpg') }}" width="55"/>
+<img alt="DexignZone" class="me-3 img-fluid btn-rounded" src="{{ asset('assets/admin/images/avatar/1.jpg') }}" width="55"/>
 <div class="media-body">
 <h4 class="mt-0 mb-0 text-black">Sanji Lee</h4>
 <ul class="review-meta mb-3 d-block d-sm-flex align-items-center">
@@ -570,7 +572,7 @@
 </div>
 
 
-<script src="{{ asset('admin/vendor/owl-carousel/owl.carousel.js') }}"></script>
+<script src="{{ asset('assets/admin/vendor/owl-carousel/owl.carousel.js') }}"></script>
 <script>
 function carouselReview(){
 			/*  testimonial one function by = owl.carousel.js */

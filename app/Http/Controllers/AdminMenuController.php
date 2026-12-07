@@ -20,7 +20,7 @@ class AdminMenuController extends Controller
     // Menampilkan form tambah menu
     public function create()
     {
-        return view('admin.menu-create');
+        return view('admin.menucreate');
     }
 
     // Menyimpan menu baru

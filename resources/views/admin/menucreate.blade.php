@@ -4,11 +4,12 @@
 @section('page_title', 'Tambah Menu')
 
 @push('styles')
-    <link href="{{ asset('admin/vendor/datatables/css/jquery.dataTables.min.css') }}" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('admin/vendor/select2/css/select2.min.css') }}">
+    <link href="{{ asset('assets/admin/vendor/datatables/css/jquery.dataTables.min.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('assets/admin/vendor/select2/css/select2.min.css') }}">
 @endpush
 
 @section('content')
+<div class="container-fluid">
 	<div class="page-titles">
 		<ol class="breadcrumb">
 			<li class="breadcrumb-item"><a href="javascript:void(0)">CMS</a></li>
@@ -392,7 +393,7 @@
 										<div class="avatar-upload d-flex align-items-center">
 											<div class=" position-relative ">
 												<div class="avatar-preview">
-													<div id="imagePreview" style="background-image: url({{ asset('admin/images/no-img-avatar.png') }});">
+													<div id="imagePreview" style="background-image: url({{ asset('assets/admin/images/no-img-avatar.png') }});">
 													</div>
 												</div>
 												<div class="change-btn d-flex align-items-center flex-wrap">
@@ -410,13 +411,14 @@
 			</div>
 		</div>
 	</div>
+</div>
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('admin/vendor/ckeditor/ckeditor.js') }}"></script>
-    <script src="{{ asset('admin/vendor/select2/js/select2.full.min.js') }}"></script>
-    <script src="{{ asset('admin/js/plugins-init/select2-init.js') }}"></script>
-    <script src="{{ asset('admin/js/dashboard/cms.js') }}"></script>
+    <script src="{{ asset('assets/admin/vendor/ckeditor/ckeditor.js') }}"></script>
+    <script src="{{ asset('assets/admin/vendor/select2/js/select2.full.min.js') }}"></script>
+    <script src="{{ asset('assets/admin/js/plugins-init/select2-init.js') }}"></script>
+    <script src="{{ asset('assets/admin/js/dashboard/cms.js') }}"></script>
     <script>
 		function readURL(input) {
 			if (input.files && input.files[0]) {
@@ -434,7 +436,7 @@
 			readURL(this);
 		});
 		$('.remove-img').on('click', function() {
-			var imageUrl = "{{ asset('admin/images/no-img-avatar.png') }}";
+			var imageUrl = "{{ asset('assets/admin/images/no-img-avatar.png') }}";
 			$('.avatar-preview, #imagePreview').removeAttr('style');
 			$('#imagePreview').css('background-image', 'url(' + imageUrl + ')');
 		});

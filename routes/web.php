@@ -2,17 +2,26 @@
 
 use App\Http\Controllers\FoodzyController;
 use App\Http\Controllers\AdminMenuController;
+use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AdminOrderController;
+use App\Http\Controllers\AdminCategoryController;
+use App\Http\Controllers\AdminCustomerController;
+use App\Http\Controllers\AdminReportController;
+use App\Http\Controllers\AdminPaymentController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
 // Halaman Admin
 Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', fn () => view('admin.dashboard'))->name('dashboard');
-    Route::get('/pesanan', fn () => view('admin.pesanan'))->name('pesanan.index');
-    Route::get('/kategori', fn () => view('admin.kategori'))->name('kategori.index');
-    Route::get('/pelanggan', fn () => view('admin.pelanggan'))->name('pelanggan.index');
-    Route::get('/laporan', fn () => view('admin.laporan'))->name('laporan.index');
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/pesanan', [AdminOrderController::class, 'index'])->name('pesanan.index');
+    Route::get('/kategori', [AdminCategoryController::class, 'index'])->name('kategori.index');
+    Route::get('/pelanggan', [AdminCustomerController::class, 'index'])->name('pelanggan.index');
+    Route::get('/laporan', [AdminReportController::class, 'index'])->name('laporan.index');
     Route::resource('menu', AdminMenuController::class);
+    Route::get('/pembayaran', [AdminPaymentController::class, 'index'])->name('pembayaran.index');
+    
+
 
     Route::post('/logout', function () {
         Auth::logout();

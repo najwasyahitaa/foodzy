@@ -1,6 +1,8 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Data Pesanan')
+@section('page_title', 'Data Pesanan')
+@section('page_subtitle', 'Kelola pesanan pelanggan')
 
 @section('content')
 
@@ -366,11 +368,11 @@
 </div>
 
 
-<script src="{{ asset('admin/vendor/chart.js/Chart.bundle.min.js') }}"></script>
-<script src="{{ asset('admin/vendor/moment/moment.min.js') }}"></script>
-<script src="{{ asset('admin/vendor/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}"></script>
-<script src="{{ asset('admin/js/plugins-init/material-date-picker-init.js') }}"></script>
-<script src="{{ asset('admin/vendor/datatables/js/jquery.dataTables.min.js') }}"></script>
+<script src="{{ asset('assets/admin/vendor/chart.js/Chart.bundle.min.js') }}"></script>
+<script src="{{ asset('assets/admin/vendor/moment/moment.min.js') }}"></script>
+<script src="{{ asset('assets/admin/vendor/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}"></script>
+<script src="{{ asset('assets/admin/js/plugins-init/material-date-picker-init.js') }}"></script>
+<script src="{{ asset('assets/admin/vendor/datatables/js/jquery.dataTables.min.js') }}"></script>
 <script>
 (function($) {
 		 

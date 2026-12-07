@@ -1,6 +1,8 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Laporan Penjualan')
+@section('page_title', 'Laporan Penjualan')
+@section('page_subtitle', 'Ringkasan penjualan Foodzy')
 
 @section('content')
 
@@ -103,7 +105,7 @@
 <div class="row">
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic4.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic4.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Watermelon Juice with Ice</a></h5>
 <div class="d-flex mb-2">
@@ -134,7 +136,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic9.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic9.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Orange Juice Special Smoothy with Sugar</a></h5>
 <div class="d-flex mb-2">
@@ -165,7 +167,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic2.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic2.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Mozarella Pizza with Random Topping</a></h5>
 <div class="d-flex mb-2">
@@ -196,7 +198,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic8.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic8.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Extreme Deluxe Pizza Super With Mozarella</a></h5>
 <div class="d-flex mb-2">
@@ -227,7 +229,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic11.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic11.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Medium Spicy Pizza with Kemangi Leaf</a></h5>
 <div class="d-flex mb-2">
@@ -258,7 +260,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic4.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic4.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Chicken Kebab from Turkish with Garlic</a></h5>
 <div class="d-flex mb-2">
@@ -293,7 +295,7 @@
 <div class="row">
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic4.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic4.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Watermelon Juice with Ice</a></h5>
 <div class="d-flex mb-2">
@@ -324,7 +326,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic9.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic9.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Orange Juice Special Smoothy with Sugar</a></h5>
 <div class="d-flex mb-2">
@@ -355,7 +357,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3" src="{{ asset('admin/images/card/pic2.jpg') }}"/>
+<img alt="/" class="rounded me-3" src="{{ asset('assets/admin/images/card/pic2.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Mozarella Pizza with Random Topping</a></h5>
 <div class="d-flex mb-2">
@@ -386,7 +388,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic8.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic8.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Extreme Deluxe Pizza Super With Mozarella</a></h5>
 <div class="d-flex mb-2">
@@ -417,7 +419,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic11.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic11.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Medium Spicy Pizza with Kemangi Leaf</a></h5>
 <div class="d-flex mb-2">
@@ -452,7 +454,7 @@
 <div class="row">
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic9.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic9.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Orange Juice Special Smoothy with Sugar</a></h5>
 <div class="d-flex mb-2">
@@ -483,7 +485,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic2.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic2.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Mozarella Pizza with Random Topping</a></h5>
 <div class="d-flex mb-2">
@@ -514,7 +516,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic8.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic8.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Extreme Deluxe Pizza Super With Mozarella</a></h5>
 <div class="d-flex mb-2">
@@ -545,7 +547,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic11.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic11.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Medium Spicy Pizza with Kemangi Leaf</a></h5>
 <div class="d-flex mb-2">
@@ -580,7 +582,7 @@
 <div class="row">
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic4.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic4.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Watermelon Juice with Ice</a></h5>
 <div class="d-flex mb-2">
@@ -611,7 +613,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic9.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic9.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Orange Juice Special Smoothy with Sugar</a></h5>
 <div class="d-flex mb-2">
@@ -642,7 +644,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic2.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic2.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Mozarella Pizza with Random Topping</a></h5>
 <div class="d-flex mb-2">
@@ -673,7 +675,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic8.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic8.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Extreme Deluxe Pizza Super With Mozarella</a></h5>
 <div class="d-flex mb-2">
@@ -704,7 +706,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic11.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic11.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Medium Spicy Pizza with Kemangi Leaf</a></h5>
 <div class="d-flex mb-2">
@@ -735,7 +737,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic11.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic11.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Medium Spicy Pizza with Kemangi Leaf</a></h5>
 <div class="d-flex mb-2">
@@ -770,7 +772,7 @@
 <div class="row">
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic4.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic4.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Watermelon Juice with Ice</a></h5>
 <div class="d-flex mb-2">
@@ -801,7 +803,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic9.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic9.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Orange Juice Special Smoothy with Sugar</a></h5>
 <div class="d-flex mb-2">
@@ -832,7 +834,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic8.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic8.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Extreme Deluxe Pizza Super With Mozarella</a></h5>
 <div class="d-flex mb-2">
@@ -863,7 +865,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic11.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic11.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Medium Spicy Pizza with Kemangi Leaf</a></h5>
 <div class="d-flex mb-2">
@@ -898,7 +900,7 @@
 <div class="row">
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic4.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic4.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Watermelon Juice with Ice</a></h5>
 <div class="d-flex mb-2">
@@ -929,7 +931,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic9.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic9.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Orange Juice Special Smoothy with Sugar</a></h5>
 <div class="d-flex mb-2">
@@ -960,7 +962,7 @@
 </div>
 <div class="col-lg-6">
 <div class="media mb-4 align-items-center">
-<img alt="/" class="rounded me-3 food-img" src="{{ asset('admin/images/card/pic11.jpg') }}"/>
+<img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic11.jpg') }}"/>
 <div class="media-body">
 <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Medium Spicy Pizza with Kemangi Leaf</a></h5>
 <div class="d-flex mb-2">
@@ -1034,7 +1036,7 @@
 <a href="post-details.html"><h2 class="text-black fs-14">Medium Spicy Spagethi Italiano</h2></a>
 <span class="text-black font-w600 d-inline-block me-3">$5.6 </span> <span class="fs-14">Order 89x</span>
 </div>
-<img alt="/" class="rounded" src="{{ asset('admin/images/menus/9.png') }}" width="60"/>
+<img alt="/" class="rounded" src="{{ asset('assets/admin/images/menus/9.png') }}" width="60"/>
 </div>
 <div class="d-flex pb-3 mb-3 border-bottom tr-row align-items-center">
 <span class="num">#2</span>
@@ -1042,7 +1044,7 @@
 <a href="post-details.html"><h2 class="text-black fs-14">Watermelon juice with ice</h2></a>
 <span class="text-black font-w600 d-inline-block me-3">$2.5 </span> <span class="fs-14">Order 25x</span>
 </div>
-<img alt="/" class="rounded" src="{{ asset('admin/images/menus/10.png') }}" width="60"/>
+<img alt="/" class="rounded" src="{{ asset('assets/admin/images/menus/10.png') }}" width="60"/>
 </div>
 <div class="d-flex pb-3 mb-3 border-bottom tr-row align-items-center">
 <span class="num">#3</span>
@@ -1050,7 +1052,7 @@
 <a href="post-details.html"><h2 class="text-black fs-14">Chicken curry special with cucumber</h2></a>
 <span class="text-black font-w600 d-inline-block me-3">$9.2 </span> <span class="fs-14">Order 42x</span>
 </div>
-<img alt="/" class="rounded" src="{{ asset('admin/images/menus/11.png') }}" width="60"/>
+<img alt="/" class="rounded" src="{{ asset('assets/admin/images/menus/11.png') }}" width="60"/>
 </div>
 <div class="d-flex pb-3 mb-3 border-bottom tr-row align-items-center">
 <span class="num">#4</span>
@@ -1058,7 +1060,7 @@
 <a href="post-details.html"><h2 class="text-black fs-14">Italiano Pizza With Garlic</h2></a>
 <span class="text-black font-w600 d-inline-block me-3">$1.6 </span> <span class="fs-14">Order 80x</span>
 </div>
-<img alt="/" class="rounded" src="{{ asset('admin/images/menus/12.png') }}" width="60"/>
+<img alt="/" class="rounded" src="{{ asset('assets/admin/images/menus/12.png') }}" width="60"/>
 </div>
 <div class="d-flex tr-row align-items-center">
 <span class="num">#5</span>
@@ -1066,7 +1068,7 @@
 <a href="post-details.html"><h2 class="text-black fs-14">Tuna Soup spinach with himalaya salt</h2></a>
 <span class="text-black font-w600 d-inline-block me-3">$3.2 </span> <span class="fs-14">Order 23x</span>
 </div>
-<img alt="/" class="rounded" src="{{ asset('admin/images/menus/9.png') }}" width="60"/>
+<img alt="/" class="rounded" src="{{ asset('assets/admin/images/menus/9.png') }}" width="60"/>
 </div>
 </div>
 <div class="card-footer border-0 pt-0">
@@ -1489,13 +1491,13 @@
 <div class="card-body revenue-chart px-3 pb-0">
 <div class="d-flex align-items-end ps-3">
 <div class="me-4">
-<h3 class="font-w600 mb-0"><img alt="/" class="me-2 mb-1" height="22" src="{{ asset('admin/images/svg/ic_stat3.svg') }}" width="22"/>
+<h3 class="font-w600 mb-0"><img alt="/" class="me-2 mb-1" height="22" src="{{ asset('assets/admin/images/svg/ic_stat3.svg') }}" width="22"/>
 <span class="counter">257</span>k
 													</h3>
 <small class="text-dark fs-14">Total Sales</small>
 </div>
 <div>
-<h3 class="font-w600 mb-0"><img alt="/" class="me-2 mb-1" height="22" src="{{ asset('admin/images/svg/ic_stat3.svg') }}" width="22"/><span class="counter">1,245</span></h3>
+<h3 class="font-w600 mb-0"><img alt="/" class="me-2 mb-1" height="22" src="{{ asset('assets/admin/images/svg/ic_stat3.svg') }}" width="22"/><span class="counter">1,245</span></h3>
 <small class="text-dark fs-14">Avg. Sales per day</small>
 </div>
 </div>
@@ -1787,10 +1789,10 @@
 </div>
 
 
-<script src="{{ asset('admin/vendor/chart.js/Chart.bundle.min.js') }}"></script>
-<script src="{{ asset('admin/vendor/waypoints/jquery.waypoints.min.js') }}"></script>
-<script src="{{ asset('admin/vendor/jquery.counterup/jquery.counterup.min.js') }}"></script>
-<script src="{{ asset('admin/vendor/peity/jquery.peity.min.js') }}"></script>
-<script src="{{ asset('admin/vendor/apexchart/apexchart.js') }}"></script>
-<script src="{{ asset('admin/js/dashboard/analytics.js') }}"></script>
+<script src="{{ asset('assets/admin/vendor/chart.js/Chart.bundle.min.js') }}"></script>
+<script src="{{ asset('assets/admin/vendor/waypoints/jquery.waypoints.min.js') }}"></script>
+<script src="{{ asset('assets/admin/vendor/jquery.counterup/jquery.counterup.min.js') }}"></script>
+<script src="{{ asset('assets/admin/vendor/peity/jquery.peity.min.js') }}"></script>
+<script src="{{ asset('assets/admin/vendor/apexchart/apexchart.js') }}"></script>
+<script src="{{ asset('assets/admin/js/dashboard/analytics.js') }}"></script>
 @endsection

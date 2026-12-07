@@ -1,6 +1,8 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Kategori Makanan')
+@section('page_title', 'Kategori Makanan')
+@section('page_subtitle', 'Kelola kategori menu')
 
 @section('content')
 
@@ -1064,7 +1066,7 @@
 </thead>
 <tbody>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic1.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic1.jpg') }}" width="35"/></td>
 <td>Tiger Nixon</td>
 <td>Architect</td>
 <td>Male</td>
@@ -1080,7 +1082,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic2.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic2.jpg') }}" width="35"/></td>
 <td>Garrett Winters</td>
 <td>Accountant</td>
 <td>Female</td>
@@ -1096,7 +1098,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic3.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic3.jpg') }}" width="35"/></td>
 <td>Ashton Cox</td>
 <td>Junior Technical</td>
 <td>Male</td>
@@ -1112,7 +1114,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic4.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic4.jpg') }}" width="35"/></td>
 <td>Cedric Kelly</td>
 <td>Developer</td>
 <td>Male</td>
@@ -1128,7 +1130,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic5.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic5.jpg') }}" width="35"/></td>
 <td>Airi Satou</td>
 <td>Accountant</td>
 <td>Female</td>
@@ -1144,7 +1146,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic6.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic6.jpg') }}" width="35"/></td>
 <td>Brielle Williamson</td>
 <td>Specialist</td>
 <td>Male</td>
@@ -1160,7 +1162,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic7.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic7.jpg') }}" width="35"/></td>
 <td>Herrod Chandler</td>
 <td>Sales Assistant</td>
 <td>Female</td>
@@ -1176,7 +1178,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic8.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic8.jpg') }}" width="35"/></td>
 <td>Rhona Davidson</td>
 <td>Integration</td>
 <td>Male</td>
@@ -1192,7 +1194,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic9.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic9.jpg') }}" width="35"/></td>
 <td>Colleen Hurst</td>
 <td>Javascript Developer</td>
 <td>Female</td>
@@ -1208,7 +1210,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic10.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic10.jpg') }}" width="35"/></td>
 <td>Sonya Frost</td>
 <td>Software Engineer</td>
 <td>Male</td>
@@ -1224,7 +1226,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic1.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic1.jpg') }}" width="35"/></td>
 <td>Jena Gaines</td>
 <td>Office Manager</td>
 <td>Female</td>
@@ -1240,7 +1242,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic2.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic2.jpg') }}" width="35"/></td>
 <td>Quinn Flynn</td>
 <td>Support Lead</td>
 <td>Male</td>
@@ -1256,7 +1258,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic3.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic3.jpg') }}" width="35"/></td>
 <td>Charde Marshall</td>
 <td>Regional Director</td>
 <td>Female</td>
@@ -1272,7 +1274,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic4.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic4.jpg') }}" width="35"/></td>
 <td>Haley Kennedy</td>
 <td>Senior Marketing</td>
 <td>Male</td>
@@ -1288,7 +1290,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic5.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic5.jpg') }}" width="35"/></td>
 <td>Tatyana Fitzpatrick</td>
 <td>Regional Director</td>
 <td>Male</td>
@@ -1304,7 +1306,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic6.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic6.jpg') }}" width="35"/></td>
 <td>Michael Silva</td>
 <td>Marketing Designer</td>
 <td>Female</td>
@@ -1320,7 +1322,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic7.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic7.jpg') }}" width="35"/></td>
 <td>Paul Byrd</td>
 <td>Financial Officer</td>
 <td>Male</td>
@@ -1336,7 +1338,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic8.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic8.jpg') }}" width="35"/></td>
 <td>Gloria Little</td>
 <td>Systems Administrator</td>
 <td>Female</td>
@@ -1352,7 +1354,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic9.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic9.jpg') }}" width="35"/></td>
 <td>Bradley Greer</td>
 <td>Software Engineer</td>
 <td>Male</td>
@@ -1368,7 +1370,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic10.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic10.jpg') }}" width="35"/></td>
 <td>Dai Rios</td>
 <td>Personnel Lead</td>
 <td>Male</td>
@@ -1384,7 +1386,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic1.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic1.jpg') }}" width="35"/></td>
 <td>Jenette Caldwell</td>
 <td>Development Lead</td>
 <td>Female</td>
@@ -1400,7 +1402,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic2.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic2.jpg') }}" width="35"/></td>
 <td>Yuri Berry</td>
 <td>Marketing Officer</td>
 <td>Male</td>
@@ -1416,7 +1418,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic3.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic3.jpg') }}" width="35"/></td>
 <td>Caesar Vance</td>
 <td>Pre-Sales Support</td>
 <td>Male</td>
@@ -1432,7 +1434,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic4.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic4.jpg') }}" width="35"/></td>
 <td>Doris Wilder</td>
 <td>Sales Assistant</td>
 <td>Female</td>
@@ -1448,7 +1450,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic5.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic5.jpg') }}" width="35"/></td>
 <td>Angelica Ramos</td>
 <td>Executive Officer</td>
 <td>Male</td>
@@ -1464,7 +1466,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic6.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic6.jpg') }}" width="35"/></td>
 <td>Gavin Joyce</td>
 <td>Developer</td>
 <td>Female</td>
@@ -1480,7 +1482,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic7.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic7.jpg') }}" width="35"/></td>
 <td>Jennifer Chang</td>
 <td>Regional Director</td>
 <td>Male</td>
@@ -1496,7 +1498,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic8.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic8.jpg') }}" width="35"/></td>
 <td>Brenden Wagner</td>
 <td>Software Engineer</td>
 <td>Female</td>
@@ -1512,7 +1514,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic9.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic9.jpg') }}" width="35"/></td>
 <td>Fiona Green</td>
 <td>Operating Officer</td>
 <td>Male</td>
@@ -1528,7 +1530,7 @@
 </td>
 </tr>
 <tr>
-<td><img alt="/" class="rounded-circle" src="{{ asset('admin/images/profile/small/pic10.jpg') }}" width="35"/></td>
+<td><img alt="/" class="rounded-circle" src="{{ asset('assets/admin/images/profile/small/pic10.jpg') }}" width="35"/></td>
 <td>Shou Itou</td>
 <td>Regional Marketing</td>
 <td>Female</td>
@@ -2552,7 +2554,7 @@
 </div>
 </div>
 
-<script src="{{ asset('admin/vendor/datatables/js/jquery.dataTables.min.js') }}"></script>
-<script src="{{ asset('admin/vendor/datatables/js/dataTables.responsive.min.js') }}"></script>
-<script src="{{ asset('admin/js/plugins-init/datatables.init.js') }}"></script>
+<script src="{{ asset('assets/admin/vendor/datatables/js/jquery.dataTables.min.js') }}"></script>
+<script src="{{ asset('assets/admin/vendor/datatables/js/dataTables.responsive.min.js') }}"></script>
+<script src="{{ asset('assets/admin/js/plugins-init/datatables.init.js') }}"></script>
 @endsection

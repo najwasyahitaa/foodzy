@@ -21,11 +21,21 @@
             <div class="collapse navbar-collapse justify-content-between">
                 <div class="header-left">
                     <div class="dashboard_bar">
-                        @yield('page-title', 'Dashboard')
-                        <span>@yield('page-subtitle', 'Sistem Informasi Pesan Antar Makanan')</span>
+                        @yield('page_title', 'Dashboard')
+                        <span>@yield('page_subtitle', 'Sistem Informasi Pesan Antar Makanan')</span>
                     </div>
                 </div>
                 <ul class="navbar-nav header-right">
+                    <li class="nav-item">
+                        <form action="#" method="GET">
+                            <div class="input-group search-area d-xl-inline-flex d-none">
+                                <input class="form-control" type="search" name="q" placeholder="Search here..." aria-label="Search">
+                                <button class="input-group-text" type="submit" aria-label="Search">
+                                    <i class="flaticon-381-search-2"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </li>
                     <!-- Notifikasi Pesanan Baru -->
                     <li class="nav-item dropdown notification_dropdown">
                         <a class="nav-link ai-icon" href="javascript:void(0)" role="button" data-bs-toggle="dropdown">

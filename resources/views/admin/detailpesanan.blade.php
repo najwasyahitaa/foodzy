@@ -1,6 +1,8 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Detail Pesanan')
+@section('page_title', 'Detail Pesanan')
+@section('page_subtitle', 'Informasi lengkap pesanan')
 
 @section('content')
 
@@ -49,7 +51,7 @@
 <div class="card">
 <div class="card-body">
 <div class="map-bx">
-<img alt="/" src="{{ asset('admin/images/map.png') }}"/>
+<img alt="/" src="{{ asset('assets/admin/images/map.png') }}"/>
 <div class="map-content">
 <h4 class="fs-20 text-black">Track Orders</h4>
 <span class="fs-12">Lorem ipsum dolor sit</span>
@@ -58,7 +60,7 @@
 <div class="row">
 <div class="col-md-6">
 <div class="d-flex align-items-center mb-md-0 mb-4">
-<img alt="/" class="rounded-circle me-3" src="{{ asset('admin/images/profile/18.jpg') }}" width="68"/>
+<img alt="/" class="rounded-circle me-3" src="{{ asset('assets/admin/images/profile/18.jpg') }}" width="68"/>
 <div>
 <h4 class="fs-18 text-black">Geovanny Van Houten</h4>
 <span class="fs-14">ID 412455</span>
@@ -98,7 +100,7 @@
 <tr class="alert alert-dismissible border-0">
 <td>
 <div class="media">
-<a href="ecom-product-detail.html"><img alt="DexignZone" class="me-3 img-fluid rounded" src="{{ asset('admin/images/card/pic5.jpg') }}" width="85"/></a>
+<a href="ecom-product-detail.html"><img alt="DexignZone" class="me-3 img-fluid rounded" src="{{ asset('assets/admin/images/card/pic5.jpg') }}" width="85"/></a>
 <div class="media-body">
 <small class="mt-0 mb-1 font-w500"><a class="text-primary" href="javascript:void(0);">MAIN COURSE</a></small>
 <h5 class="mt-0 mb-3 mb-sm-4"><a class="text-black" href="ecom-product-detail.html">Watermelon juice with ice</a></h5>
@@ -127,7 +129,7 @@
 <tr class="alert alert-dismissible border-0">
 <td>
 <div class="media">
-<a href="ecom-product-detail.html"><img alt="DexignZone" class="me-3 img-fluid rounded" src="{{ asset('admin/images/card/pic6.jpg') }}" width="85"/></a>
+<a href="ecom-product-detail.html"><img alt="DexignZone" class="me-3 img-fluid rounded" src="{{ asset('assets/admin/images/card/pic6.jpg') }}" width="85"/></a>
 <div class="media-body">
 <small class="mt-0 mb-1 font-w500"><a class="text-primary" href="javascript:void(0);">MAIN COURSE</a></small>
 <h5 class="mt-0 mb-3 text-black mb-sm-4"><a class="text-black" href="ecom-product-detail.html">Chicken special cucumber</a></h5>
@@ -156,7 +158,7 @@
 <tr class="alert alert-dismissible border-0">
 <td>
 <div class="media">
-<a href="ecom-product-detail.html"><img alt="DexignZone" class="me-3 img-fluid rounded" src="{{ asset('admin/images/card/pic7.jpg') }}" width="85"/></a>
+<a href="ecom-product-detail.html"><img alt="DexignZone" class="me-3 img-fluid rounded" src="{{ asset('assets/admin/images/card/pic7.jpg') }}" width="85"/></a>
 <div class="media-body">
 <small class="mt-0 mb-1 font-w500"><a class="text-primary" href="javascript:void(0);">MAIN COURSE</a></small>
 <h5 class="mt-0 mb-3 text-black mb-sm-4"><a class="text-black" href="ecom-product-detail.html">Italiano pizza with garlic</a></h5>
@@ -190,7 +192,7 @@
 <div class="col-xl-12 col-sm-6">
 <div class="card">
 <div class="card-body text-center">
-<img alt="/" class="rounded-circle mb-4" src="{{ asset('admin/images/profile/19.jpg') }}" width="130"/>
+<img alt="/" class="rounded-circle mb-4" src="{{ asset('assets/admin/images/profile/19.jpg') }}" width="130"/>
 <h3 class="fs-18 text-black font-w600 mb-3">James Witwitcky</h3>
 <a class="btn btn-primary light btn-sm btn-rounded" href="javascript:void(0)">Customer</a>
 </div>
@@ -249,5 +251,5 @@
 </ul>
 </div>
 
-<script src="{{ asset('admin/vendor/chart.js/Chart.bundle.min.js') }}"></script>
+<script src="{{ asset('assets/admin/vendor/chart.js/Chart.bundle.min.js') }}"></script>
 @endsection

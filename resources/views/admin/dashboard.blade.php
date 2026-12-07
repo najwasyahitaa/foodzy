@@ -2,13 +2,14 @@
 
 @section('title', 'Dashboard | ' . config('app.name'))
 @section('page_title', 'Dashboard')
-@section('page_subtitle', 'Welcome to Sego Admin!')
+@section('page_subtitle', 'Selamat Datang Di Foodzy!')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('admin/vendor/chartist/css/chartist.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/admin/vendor/chartist/css/chartist.min.css') }}">
 @endpush
 
 @section('content')
+<div class="container-fluid">
 	<div class="row">
 		<div class="col-xl-3 col-xxl-6 col-sm-6">
 			<div class="card grd-card">
@@ -407,7 +408,7 @@
 									<a href="javascript:void(0)"><h2 class="text-black fs-14">Medium Spicy Spagethi Italiano</h2></a>
 									<span class="text-black font-w600 d-inline-block me-3">$5.6 </span> <span class="fs-14">Order 89x</span>
 								</div>
-								<img src="{{ asset('admin/images/menus/9.png') }}" alt="/" width="60" class="rounded">
+								<img src="{{ asset('assets/admin/images/menus/9.png') }}" alt="/" width="60" class="rounded">
 							</div>
 							<div class="d-flex pb-3 mb-3 border-bottom tr-row align-items-center">
 								<span class="num">#2</span>
@@ -415,7 +416,7 @@
 									<a href="javascript:void(0)"><h2 class="text-black fs-14">Watermelon juice with ice</h2></a>
 									<span class="text-black font-w600 d-inline-block me-3">$5.6 </span> <span class="fs-14">Order 89x</span>
 								</div>
-								<img src="{{ asset('admin/images/menus/10.png') }}" alt="/" width="60" class="rounded">
+								<img src="{{ asset('assets/admin/images/menus/10.png') }}" alt="/" width="60" class="rounded">
 							</div>
 							<div class="d-flex pb-3 mb-3 border-bottom tr-row align-items-center">
 								<span class="num">#3</span>
@@ -423,7 +424,7 @@
 									<a href="javascript:void(0)"><h2 class="text-black fs-14">Chicken curry special with cucumber</h2></a>
 									<span class="text-black font-w600 d-inline-block me-3">$5.6 </span> <span class="fs-14">Order 89x</span>
 								</div>
-								<img src="{{ asset('admin/images/menus/11.png') }}" alt="/" width="60" class="rounded">
+								<img src="{{ asset('assets/admin/images/menus/11.png') }}" alt="/" width="60" class="rounded">
 							</div>
 							<div class="d-flex pb-3 mb-3 border-bottom tr-row align-items-center">
 								<span class="num">#4</span>
@@ -431,7 +432,7 @@
 									<a href="javascript:void(0)"><h2 class="text-black fs-14">Italiano Pizza With Garlic</h2></a>
 									<span class="text-black font-w600 d-inline-block me-3">$5.6 </span> <span class="fs-14">Order 89x</span>
 								</div>
-								<img src="{{ asset('admin/images/menus/12.png') }}" alt="/" width="60" class="rounded">
+								<img src="{{ asset('assets/admin/images/menus/12.png') }}" alt="/" width="60" class="rounded">
 							</div>
 							<div class="d-flex tr-row align-items-center">
 								<span class="num">#5</span>
@@ -439,7 +440,7 @@
 									<a href="javascript:void(0)"><h2 class="text-black fs-14">Tuna Soup spinach with himalaya salt</h2></a>
 									<span class="text-black font-w600 d-inline-block me-3">$5.6 </span> <span class="fs-14">Order 89x</span>
 								</div>
-								<img src="{{ asset('admin/images/menus/9.png') }}" alt="/" width="60" class="rounded">
+								<img src="{{ asset('assets/admin/images/menus/9.png') }}" alt="/" width="60" class="rounded">
 							</div>
 						</div>
 					</div>
@@ -447,11 +448,12 @@
 			</div>
 		</div>
 	</div>
+</div>
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('admin/vendor/chart.js/Chart.bundle.min.js') }}"></script>
-    <script src="{{ asset('admin/vendor/peity/jquery.peity.min.js') }}"></script>
-    <script src="{{ asset('admin/vendor/apexchart/apexchart.js') }}"></script>
-    <script src="{{ asset('admin/js/dashboard/dashboard-1.js') }}"></script>
+    <script src="{{ asset('assets/admin/vendor/chart.js/Chart.bundle.min.js') }}"></script>
+    <script src="{{ asset('assets/admin/vendor/peity/jquery.peity.min.js') }}"></script>
+    <script src="{{ asset('assets/admin/vendor/apexchart/apexchart.js') }}"></script>
+    <script src="{{ asset('assets/admin/js/dashboard/dashboard-1.js') }}"></script>
 @endpush
