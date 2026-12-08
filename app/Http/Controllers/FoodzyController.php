@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class FoodzyController extends Controller
 {
-    public function index(Request $request)
+            public function index(Request $request)
     {
         $query = Menu::query();
 
@@ -20,10 +20,10 @@ class FoodzyController extends Controller
             $query->where('name', 'like', '%' . $request->search . '%');
         }
 
-        $menus = $query->get();
+        $menus = $query->latest()->get();
         $cart = session()->get('cart', []);
 
-        return view('admin.dashboard', compact('menus', 'cart'));
+        return view('landing.beranda', compact('menus', 'cart'));
     }
 
     public function orders()
