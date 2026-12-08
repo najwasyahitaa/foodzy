@@ -64,29 +64,17 @@
             <div class="container">
                 <div class="nav-depart">
                     <div class="depart-btn">
-                        <i class="ti-menu"></i>
-                        <span>Semua Menu</span>
-                        <ul class="depart-hover">
-                            <li class="active"><a href="#">Nasi & Lauk</a></li>
-                            <li><a href="#">Mie & Pasta</a></li>
-                            <li><a href="#">Sate & Bakar</a></li>
-                            <li><a href="#">Camilan</a></li>
-                            <li><a href="#">Minuman Dingin</a></li>
-                            <li><a href="#">Kopi & Teh</a></li>
-                            <li><a href="#">Dessert</a></li>
-                            <li><a href="#">Paket Hemat</a></li>
-                        </ul>
-                    </div>
-                </div>
                 <nav class="nav-menu mobile-menu">
                     <ul>
                         <li class="{{ request()->routeIs('foodzy.index') ? 'active' : '' }}"><a href="{{ route('foodzy.index') }}">Beranda</a></li>
-                        <li class="{{ request()->routeIs('menu.index') ? 'active' : '' }}"><a href="{{ route('menu.index') }}">Menu</a></li>
-                        <li><a href="{{ route('menu.index') }}">Kategori</a>
+                        <li class="{{ request()->routeIs('menu.index') ? 'active' : '' }}"><a href="{{ route('menu.index') }}">Daftar Menu</a></li>
+                        <li><a href="{{ route('menu.index') }}">Pilihan Kategori</a>
                             <ul class="dropdown">
                                 <li><a href="#">Makanan</a></li>
                                 <li><a href="#">Minuman</a></li>
-                                <li><a href="#">Camilan</a></li>
+                                <li><a href="#">Mie</a></li>
+                                <li><a href="#">Dessert</a></li>
+                                 <li><a href="#">Pastry</a></li>
                             </ul>
                         </li>
                         <li class="{{ request()->routeIs('blog.index') ? 'active' : '' }}"><a href="{{ route('blog.index') }}">Promo</a></li>

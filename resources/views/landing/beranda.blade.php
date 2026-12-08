@@ -5,33 +5,33 @@
         <!-- Hero Section Begin -->
         <section class="hero-section">
             <div class="hero-items owl-carousel">
-                <div class="single-hero-items set-bg" data-setbg="{{ asset('assets/landing/img/hero-1.jpg') }}">
+                <div class="single-hero-items set-bg" data-setbg="{{ asset('assets/landing/img/bg-atas1.jpg') }}">
                     <div class="container">
                         <div class="row">
                             <div class="col-lg-5">
-                                <span>Nasi Box, Ayam</span>
-                                <h1>Promo Gajian</h1>
-                                <p>Pesan makanan favoritmu, diantar hangat langsung ke depan pintu rumah.</p>
-                                <a href="#" class="primary-btn">Pesan Sekarang</a>
+                                <span>Beragam Pilihan Menu</span>
+                                <h1>Makan Enak, Lebih Praktis!</h1>
+                                <p>Temukan nasi, mie, dessert, pastry, dan minuman favoritmu. Pesan dengan mudah dan nikmati hidangan pilihanmu.</p>
+                                <a href="#" class="primary-btn">Lihat Menu</a>
                             </div>
                         </div>
                         <div class="off-card">
-                            <h2>Promo <span>50%</span></h2>
+                            <h2>Foodzy <span>Lezat!</span></h2>
                         </div>
                     </div>
                 </div>
-                <div class="single-hero-items set-bg" data-setbg="{{ asset('assets/landing/img/hero-2.jpg') }}">
+                <div class="single-hero-items set-bg" data-setbg="{{ asset('assets/landing/img/bg-atas2.jpg') }}">
                     <div class="container">
                         <div class="row">
                             <div class="col-lg-5">
-                                <span>Nasi Box, Ayam</span>
-                                <h1>Promo Gajian</h1>
-                                <p>Pesan makanan favoritmu, diantar hangat langsung ke depan pintu rumah.</p>
-                                <a href="#" class="primary-btn">Pesan Sekarang</a>
+                                <span>Beragam Pilihan Menu</span>
+                                <h1>Makan Enak, Lebih Praktis!</h1>
+                                <p>Temukan nasi, mie, dessert, pastry, dan minuman favoritmu. Pesan dengan mudah dan nikmati hidangan pilihanmu.</p>
+                                <a href="#" class="primary-btn">Lihat Menu</a>
                             </div>
                         </div>
                         <div class="off-card">
-                            <h2>Promo <span>50%</span></h2>
+                            <h2>Foodzy <span>Lezat!</span></h2>
                         </div>
                     </div>
                 </div>
@@ -39,45 +39,12 @@
         </section>
         <!-- Hero Section End -->
 
-        <!-- Banner Section Begin -->
-        <div class="banner-section spad">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-lg-4">
-                        <div class="single-banner">
-                            <img src="{{ asset('assets/landing/img/banner-1.jpg') }}" alt="">
-                            <div class="inner-text">
-                                <h4>Makanan Berat</h4>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="single-banner">
-                            <img src="{{ asset('assets/landing/img/banner-2.jpg') }}" alt="">
-                            <div class="inner-text">
-                                <h4>Minuman</h4>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="single-banner">
-                            <img src="{{ asset('assets/landing/img/banner-3.jpg') }}" alt="">
-                            <div class="inner-text">
-                                <h4>Camilan</h4>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Banner Section End -->
-
         <!-- Women Banner Section Begin -->
         <section class="women-banner spad">
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-lg-3">
-                        <div class="product-large set-bg" data-setbg="{{ asset('assets/landing/img/products/women-large.jpg') }}">
+                        <div class="product-large set-bg" data-setbg="{{ asset('assets/landing/img/products/risol.jpg') }}">
                             <h2>Menu Favorit</h2>
                             <a href="#">Lihat Menu</a>
                         </div>
@@ -85,16 +52,16 @@
                     <div class="col-lg-8 offset-lg-1">
                         <div class="filter-control">
                             <ul>
-                                <li class="active">Makanan Berat</li>
+                                <li class="active">Nasi</li>
                                 <li>Minuman</li>
-                                <li>Mie</li>
-                                <li>Camilan</li>
+                                <li>Dessert</li>
+                                <li>Pastry</li>
                             </ul>
                         </div>
                         <div class="product-slider owl-carousel">
                             <div class="product-item">
                                 <div class="pi-pic">
-                                    <img src="{{ asset('assets/landing/img/products/women-1.jpg') }}" alt="">
+                                    <img class="foodzy-product-img" src="{{ asset('assets/landing/img/products/Nasgor-Seafood.jpg') }}" alt="">
                                     <div class="sale">Promo</div>
                                     <div class="icon">
                                         <i class="icon_heart_alt"></i>
@@ -108,7 +75,7 @@
                                 <div class="pi-text">
                                     <div class="catagory-name">Nasi</div>
                                     <a href="#">
-                                        <h5>Nasi Goreng Spesial</h5>
+                                        <h5>Nasi Goreng Seafood</h5>
                                     </a>
                                     <div class="product-price">
                                         Rp25.000
@@ -118,7 +85,7 @@
                             </div>
                             <div class="product-item">
                                 <div class="pi-pic">
-                                    <img src="{{ asset('assets/landing/img/products/women-2.jpg') }}" alt="">
+                                    <img class="foodzy-product-img" src="{{ asset('assets/landing/img/products/Ramen.jpg') }}" alt="">
                                     <div class="icon">
                                         <i class="icon_heart_alt"></i>
                                     </div>
@@ -131,7 +98,7 @@
                                 <div class="pi-text">
                                     <div class="catagory-name">Mie</div>
                                     <a href="#">
-                                        <h5>Mie Ayam Bakso</h5>
+                                        <h5>Ramen</h5>
                                     </a>
                                     <div class="product-price">
                                         Rp22.000
@@ -140,7 +107,7 @@
                             </div>
                             <div class="product-item">
                                 <div class="pi-pic">
-                                    <img src="{{ asset('assets/landing/img/products/women-3.jpg') }}" alt="">
+                                    <img src="{{ asset('assets/landing/img/products/cookies.jpg') }}" alt="">
                                     <div class="icon">
                                         <i class="icon_heart_alt"></i>
                                     </div>
@@ -151,9 +118,9 @@
                                     </ul>
                                 </div>
                                 <div class="pi-text">
-                                    <div class="catagory-name">Sate</div>
+                                    <div class="catagory-name">Dessert</div>
                                     <a href="#">
-                                        <h5>Sate Ayam Madura</h5>
+                                        <h5>Cookies</h5>
                                     </a>
                                     <div class="product-price">
                                         Rp28.000
@@ -162,7 +129,7 @@
                             </div>
                             <div class="product-item">
                                 <div class="pi-pic">
-                                    <img src="{{ asset('assets/landing/img/products/women-4.jpg') }}" alt="">
+                                    <img class="foodzy-product-img" src="{{ asset('assets/landing/img/products/Cruffin.jpg') }}" alt="">
                                     <div class="icon">
                                         <i class="icon_heart_alt"></i>
                                     </div>
@@ -173,9 +140,9 @@
                                     </ul>
                                 </div>
                                 <div class="pi-text">
-                                    <div class="catagory-name">Soto</div>
+                                    <div class="catagory-name">Pastry</div>
                                     <a href="#">
-                                        <h5>Soto Ayam Lamongan</h5>
+                                        <h5>Cruffin</h5>
                                     </a>
                                     <div class="product-price">
                                         Rp24.000
@@ -190,15 +157,15 @@
         <!-- Women Banner Section End -->
 
         <!-- Deal Of The Week Section Begin-->
-        <section class="deal-of-week set-bg spad" data-setbg="{{ asset('assets/landing/img/time-bg.jpg') }}">
+        <section class="deal-of-week set-bg spad" data-setbg="{{ asset('assets/landing/img/bg-bawah.jpg') }}">
             <div class="container">
                 <div class="col-lg-6 text-center">
                     <div class="section-title">
-                        <h2>Menu Spesial Minggu Ini</h2>
-                        <p>Paket hemat spesial, hanya minggu ini saja.<br /> Nasi, lauk, dan minuman segar dalam satu paket lengkap </p>
+                        <h2>Paket Makan Hemat</h2>
+                        <p>Nikmati hidangan lezat dengan kombinasi nasi, lauk pilihan, dan minuman segar. Pilihan praktis untuk menemani waktu makanmu!</p>
                         <div class="product-price">
                             Rp35.000
-                            <span>/ Paket</span>
+                            <span>/ Paket Hemat</span>
                         </div>
                     </div>
                     <div class="countdown-timer" id="countdown">
@@ -219,7 +186,7 @@
                             <p>Detik</p>
                         </div>
                     </div>
-                    <a href="#" class="primary-btn">Pesan Sekarang</a>
+                    <a href="#" class="primary-btn">Lihat Menu</a>
                 </div>
             </div>
         </section>
@@ -232,16 +199,16 @@
                     <div class="col-lg-8">
                         <div class="filter-control">
                             <ul>
-                                <li class="active">Makanan Berat</li>
+                                <li class="active">Nasi</li>
                                 <li>Minuman</li>
-                                <li>Mie</li>
-                                <li>Camilan</li>
+                                <li>Dessert</li>
+                                <li>Pastry</li>
                             </ul>
                         </div>
                         <div class="product-slider owl-carousel">
                             <div class="product-item">
                                 <div class="pi-pic">
-                                    <img src="{{ asset('assets/landing/img/products/man-1.jpg') }}" alt="">
+                                    <img class="foodzy-product-img" src="{{ asset('assets/landing/img/products/smoothies.jpg') }}" alt="">
                                     <div class="sale">Promo</div>
                                     <div class="icon">
                                         <i class="icon_heart_alt"></i>
@@ -255,17 +222,17 @@
                                 <div class="pi-text">
                                     <div class="catagory-name">Minuman</div>
                                     <a href="#">
-                                        <h5>Es Teh Jumbo</h5>
+                                        <h5>Smoothies</h5>
                                     </a>
                                     <div class="product-price">
-                                        Rp8.000
+                                        Rp25.000
                                         <span>Rp12.000</span>
                                     </div>
                                 </div>
                             </div>
                             <div class="product-item">
                                 <div class="pi-pic">
-                                    <img src="{{ asset('assets/landing/img/products/man-2.jpg') }}" alt="">
+                                    <img class="foodzy-product-img" src="{{ asset('assets/landing/img/products/ayam-geprek.jpg') }}" alt="">
                                     <div class="icon">
                                         <i class="icon_heart_alt"></i>
                                     </div>
@@ -278,16 +245,16 @@
                                 <div class="pi-text">
                                     <div class="catagory-name">Nasi</div>
                                     <a href="#">
-                                        <h5>Ayam Geprek Sambal Matah</h5>
+                                        <h5>Nasi Ayam Geprek</h5>
                                     </a>
                                     <div class="product-price">
-                                        Rp27.000
+                                        Rp10.000
                                     </div>
                                 </div>
                             </div>
                             <div class="product-item">
                                 <div class="pi-pic">
-                                    <img src="{{ asset('assets/landing/img/products/man-3.jpg') }}" alt="">
+                                    <img src="{{ asset('assets/landing/img/products/mie-aceh.jpg') }}" alt="">
                                     <div class="icon">
                                         <i class="icon_heart_alt"></i>
                                     </div>
@@ -298,18 +265,18 @@
                                     </ul>
                                 </div>
                                 <div class="pi-text">
-                                    <div class="catagory-name">Bakso</div>
+                                    <div class="catagory-name">Mie</div>
                                     <a href="#">
-                                        <h5>Bakso Urat Jumbo</h5>
+                                        <h5>Mie Aceh</h5>
                                     </a>
                                     <div class="product-price">
-                                        Rp26.000
+                                        Rp20.000
                                     </div>
                                 </div>
                             </div>
                             <div class="product-item">
                                 <div class="pi-pic">
-                                    <img src="{{ asset('assets/landing/img/products/man-4.jpg') }}" alt="">
+                                    <img class="foodzy-product-img" src="{{ asset('assets/landing/img/products/croissant.jpg') }}" alt="">
                                     <div class="icon">
                                         <i class="icon_heart_alt"></i>
                                     </div>
@@ -320,9 +287,9 @@
                                     </ul>
                                 </div>
                                 <div class="pi-text">
-                                    <div class="catagory-name">Gorengan</div>
+                                    <div class="catagory-name">Pastry</div>
                                     <a href="#">
-                                        <h5>Pisang Goreng Keju</h5>
+                                        <h5>Croissant</h5>
                                     </a>
                                     <div class="product-price">
                                         Rp15.000
@@ -332,8 +299,8 @@
                         </div>
                     </div>
                     <div class="col-lg-3 offset-lg-1">
-                        <div class="product-large set-bg m-large" data-setbg="{{ asset('assets/landing/img/products/man-large.jpg') }}">
-                            <h2>Menu Terlaris</h2>
+                        <div class="product-large set-bg m-large" data-setbg="{{ asset('assets/landing/img/products/macam-makanan.jpg') }}">
+                            <h2>Pilihan Favorit</h2>
                             <a href="#">Lihat Menu</a>
                         </div>
                     </div>
@@ -342,66 +309,25 @@
         </section>
         <!-- Man Banner Section End -->
 
-        <!-- Instagram Section Begin -->
-        <div class="instagram-photo">
-            <div class="insta-item set-bg" data-setbg="{{ asset('assets/landing/img/insta-1.jpg') }}">
-                <div class="inside-text">
-                    <i class="ti-instagram"></i>
-                    <h5><a href="#">santap_kuliner</a></h5>
-                </div>
-            </div>
-            <div class="insta-item set-bg" data-setbg="{{ asset('assets/landing/img/insta-2.jpg') }}">
-                <div class="inside-text">
-                    <i class="ti-instagram"></i>
-                    <h5><a href="#">santap_kuliner</a></h5>
-                </div>
-            </div>
-            <div class="insta-item set-bg" data-setbg="{{ asset('assets/landing/img/insta-3.jpg') }}">
-                <div class="inside-text">
-                    <i class="ti-instagram"></i>
-                    <h5><a href="#">santap_kuliner</a></h5>
-                </div>
-            </div>
-            <div class="insta-item set-bg" data-setbg="{{ asset('assets/landing/img/insta-4.jpg') }}">
-                <div class="inside-text">
-                    <i class="ti-instagram"></i>
-                    <h5><a href="#">santap_kuliner</a></h5>
-                </div>
-            </div>
-            <div class="insta-item set-bg" data-setbg="{{ asset('assets/landing/img/insta-5.jpg') }}">
-                <div class="inside-text">
-                    <i class="ti-instagram"></i>
-                    <h5><a href="#">santap_kuliner</a></h5>
-                </div>
-            </div>
-            <div class="insta-item set-bg" data-setbg="{{ asset('assets/landing/img/insta-6.jpg') }}">
-                <div class="inside-text">
-                    <i class="ti-instagram"></i>
-                    <h5><a href="#">santap_kuliner</a></h5>
-                </div>
-            </div>
-        </div>
-        <!-- Instagram Section End -->
-
         <!-- Latest Blog Section Begin -->
         <section class="latest-blog spad">
             <div class="container">
                 <div class="row">
                     <div class="col-lg-12">
                         <div class="section-title">
-                            <h2>Kabar & Promo</h2>
+                            <h2>Kenapa Memilih Foodzy?</h2>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-lg-4 col-md-6">
                         <div class="single-latest-blog">
-                            <img src="{{ asset('assets/landing/img/latest-1.jpg') }}" alt="">
+                            <img src="{{ asset('assets/landing/img/nasgor.jpg') }}" alt="">
                             <div class="latest-text">
                                 <div class="tag-list">
                                     <div class="tag-item">
                                         <i class="fa fa-calendar-o"></i>
-                                        4 Mei 2026
+                                        Info Foodzy
                                     </div>
                                     <div class="tag-item">
                                         <i class="fa fa-comment-o"></i>
@@ -409,20 +335,20 @@
                                     </div>
                                 </div>
                                 <a href="#">
-                                    <h4>Deretan Street Food Terenak yang Wajib Dicoba</h4>
+                                    <h4>Pilihan Menu Beragam</h4>
                                 </a>
-                                <p>Simak promo gratis ongkir dan diskon menu favoritmu di sini. </p>
+                                <p>Nikmati berbagai pilihan makanan mulai dari nasi, mie, dessert, pastry, hingga minuman favoritmu.</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-4 col-md-6">
                         <div class="single-latest-blog">
-                            <img src="{{ asset('assets/landing/img/latest-2.jpg') }}" alt="">
+                            <img src="{{ asset('assets/landing/img/foodzy.png') }}" alt="">
                             <div class="latest-text">
                                 <div class="tag-list">
                                     <div class="tag-item">
                                         <i class="fa fa-calendar-o"></i>
-                                        4 Mei 2026
+                                        Info Foodzy
                                     </div>
                                     <div class="tag-item">
                                         <i class="fa fa-comment-o"></i>
@@ -430,20 +356,20 @@
                                     </div>
                                 </div>
                                 <a href="#">
-                                    <h4>Panduan Memilih Menu Hangat untuk Musim Hujan</h4>
+                                    <h4>Pesan Makanan dengan Mudah</h4>
                                 </a>
-                                <p>Simak promo gratis ongkir dan diskon menu favoritmu di sini. </p>
+                                <p>Pesan makanan favoritmu secara praktis dan mudah melalui website Foodzy.</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-4 col-md-6">
                         <div class="single-latest-blog">
-                            <img src="{{ asset('assets/landing/img/latest-3.jpg') }}" alt="">
+                            <img src="{{ asset('assets/landing/img/cake.jpg') }}" alt="">
                             <div class="latest-text">
                                 <div class="tag-list">
                                     <div class="tag-item">
                                         <i class="fa fa-calendar-o"></i>
-                                        4 Mei 2026
+                                        Info Foodzy
                                     </div>
                                     <div class="tag-item">
                                         <i class="fa fa-comment-o"></i>
@@ -451,9 +377,9 @@
                                     </div>
                                 </div>
                                 <a href="#">
-                                    <h4>Cara Menyegarkan Hidangan dengan Perasan Jeruk Nipis</h4>
+                                    <h4>Promo dan Penawaran Menarik</h4>
                                 </a>
-                                <p>Simak promo gratis ongkir dan diskon menu favoritmu di sini. </p>
+                                <p>Temukan berbagai penawaran menarik untuk menikmati makanan favorit dengan lebih hemat.</p>
                             </div>
                         </div>
                     </div>
@@ -466,8 +392,8 @@
                                     <img src="{{ asset('assets/landing/img/icon-1.png') }}" alt="">
                                 </div>
                                 <div class="sb-text">
-                                    <h6>Gratis Ongkir</h6>
-                                    <p>Untuk pesanan di atas Rp99.000</p>
+                                    <h6>Pilihan Menu Beragam</h6>
+                                    <p>Nikmati aneka makanan favorit</p>
                                 </div>
                             </div>
                         </div>
@@ -477,8 +403,8 @@
                                     <img src="{{ asset('assets/landing/img/icon-2.png') }}" alt="">
                                 </div>
                                 <div class="sb-text">
-                                    <h6>Diantar Tepat Waktu</h6>
-                                    <p>Telat? Kami ganti rugi</p>
+                                    <h6>Pemesanan Praktis</h6>
+                                    <p>Pesan makanan dengan mudah</p>
                                 </div>
                             </div>
                         </div>
@@ -488,8 +414,8 @@
                                     <img src="{{ asset('assets/landing/img/icon-1.png') }}" alt="">
                                 </div>
                                 <div class="sb-text">
-                                    <h6>Pembayaran Aman</h6>
-                                    <p>100% pembayaran aman</p>
+                                    <h6>Pilihan Pembayaran</h6>
+                                    <p>Tersedia berbagai metode pembayaran</p>
                                 </div>
                             </div>
                         </div>

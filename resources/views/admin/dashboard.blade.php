@@ -40,7 +40,7 @@
 					<div class="media align-items-center">
 						<div class="media-body me-2">
 							<h2 class="text-white font-w600">$ 87,561</h2>
-							<span class="text-white">Total Revenue</span>
+							<span class="text-white">Total Pendapatan</span>
 						</div>
 						<div class="d-inline-block position-relative donut-chart-sale">
 							<span class="donut1" data-peity='{ "fill": ["rgb(255, 255, 255)", "rgba(255, 255, 255, 0)"],   "innerRadius": 41, "radius": 10}'>3/8</span>
