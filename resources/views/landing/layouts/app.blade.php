@@ -1,35 +1,17 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-    <head>
-        @include('landing.layouts.head')
-    </head>
-    <body>
 
-        <!-- preloader -->
-        <div id="preloder">
-            <div class="loader"></div>
-        </div>
-        <!-- preloader-end -->
+@include('landing.layouts.head')
 
-        <!-- header-area -->
-        @include('landing.layouts.header')
-        <!-- header-area-end -->
+<body>
 
+    @include('landing.layouts.header')
 
-        <!-- main-area -->
-        @yield('content')
-        <!-- main-area-end -->
+    @yield('content')
 
+    @include('landing.layouts.footer')
 
-        <!-- footer-area -->
-        @include('landing.layouts.footer')
-        <!-- footer-area-end -->
+    @include('landing.layouts.script')
 
-
-        <!-- JS here -->
-        @include('landing.layouts.script')
-    </body>
+</body>
 </html>
-
-
-

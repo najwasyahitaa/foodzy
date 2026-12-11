@@ -1,100 +1,41 @@
-﻿<header class="header-section">
-        <div class="header-top">
-            <div class="container">
-                <div class="ht-left">
-                    <div class="mail-service">
-                        <i class=" fa fa-envelope"></i>
-                        halo@foodzy.id
-                    </div>
-                    <div class="phone-service">
-                        <i class=" fa fa-phone"></i>
-                        +62 812-3456-7890
-                    </div>
-                </div>
-                <div class="ht-right">
-                    <a href="{{ route('login.index') }}" class="login-panel"><i class="fa fa-user"></i>Masuk / Daftar</a>
-                    <div class="lan-selector">
-                        <select class="language_drop" name="countries" id="countries" style="width:300px;">
-                            <option value='yt' data-image="{{ asset('assets/landing/img/flag-1.jpg') }}" data-imagecss="flag yt"
-                                data-title="Indonesia">Indonesia</option>
-                            <option value='yu' data-image="{{ asset('assets/landing/img/flag-2.jpg') }}" data-imagecss="flag yu"
-                                data-title="English">English </option>
-                        </select>
-                    </div>
-                    <div class="top-social">
-                        <a href="#"><i class="ti-facebook"></i></a>
-                        <a href="#"><i class="ti-twitter-alt"></i></a>
-                        <a href="#"><i class="ti-linkedin"></i></a>
-                        <a href="#"><i class="ti-pinterest"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="container">
-            <div class="inner-header">
-                <div class="row">
-                    <div class="col-lg-2 col-md-2">
-                        <div class="logo">
-                            <a href="{{ route('foodzy.index') }}">
-                                <img src="{{ asset('assets/landing/img/logo.png') }}" alt="">
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-lg-7 col-md-7">
-                        <div class="advanced-search">
-                            <button type="button" class="category-btn">Semua Kategori</button>
-                            <div class="input-group">
-                                <input id="global-search" type="text" placeholder="Mau makan apa hari ini?">
-                                <button id="global-search-btn" type="button"><i class="ti-search"></i></button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 text-right col-md-3">
-                        <ul class="nav-right">
-                            <li class="cart-icon">
-                                <a href="{{ route('keranjang.index') }}"><i class="icon_bag_alt"></i><span id="header-cart-count">0</span></a>
-                            </li>
-                            <li class="cart-price" id="header-cart-total">Rp0</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="nav-item">
-            <div class="container">
-                <div class="nav-depart">
-                    <div class="depart-btn">
-                <nav class="nav-menu mobile-menu">
-                    <ul>
-                        <li class="{{ request()->routeIs('foodzy.index') ? 'active' : '' }}"><a href="{{ route('foodzy.index') }}">Beranda</a></li>
-                        <li class="{{ request()->routeIs('menu.index') ? 'active' : '' }}"><a href="{{ route('menu.index') }}">Daftar Menu</a></li>
-                        <li><a href="{{ route('menu.index') }}">Pilihan Kategori</a>
-                            <ul class="dropdown">
-                                <li><a href="#">Makanan</a></li>
-                                <li><a href="#">Minuman</a></li>
-                                <li><a href="#">Mie</a></li>
-                                <li><a href="#">Dessert</a></li>
-                                 <li><a href="#">Pastry</a></li>
-                            </ul>
-                        </li>
-                        <li class="{{ request()->routeIs('blog.index') ? 'active' : '' }}"><a href="{{ route('blog.index') }}">Promo</a></li>
-                        <li class="{{ request()->routeIs('kontak.index') ? 'active' : '' }}"><a href="{{ route('kontak.index') }}">Kontak</a></li>
-                        <li><a href="#">Halaman</a>
-                            <ul class="dropdown">
-                                <li><a href="{{ route('detail-blog.index') }}">Detail Promo</a></li>
-                                <li><a href="{{ route('keranjang.index') }}">Keranjang</a></li>
-                                <li><a href="{{ route('checkout.index') }}">Pemesanan</a></li>
-                                <li><a href="{{ route('pesanan.index') }}">Riwayat Pesanan</a></li>
-                                <li><a href="{{ route('faq.index') }}">FAQ</a></li>
-                                <li><a href="{{ route('register.index') }}">Daftar</a></li>
-                                <li><a href="{{ route('login.index') }}">Masuk</a></li>
-                            </ul>
-                        </li>
-                    </ul>
-                </nav>
-                <div id="mobile-menu-wrap"></div>
-            </div>
-        </div>
-    </header>
-
-
+<header class="header-1 white-variation" id="header-sticky">
+<div class="container">
+<div class="mega-menu-wrapper">
+<div class="header-main">
+<div class="d-flex align-items-center gap-3">
+<button class="destop-bars w-40px h-40px border-white rounded-circle d-center text-white fs-20" data-bs-target="#offcanvasMenu_btn" data-bs-toggle="offcanvas" type="button">
+<i class="fa-solid fa-bars"></i>
+</button>
+<a class="d-sm-flex d-none align-items-center gap-lg-2 gap-1 text-white" href="{{ url('/kontak') }}">
+<i class="fa-solid fa-phone"></i>
+<span class="">
+<span class="fs-10 body-font lh-1 fw-semibold text-white d-block">Hotline Number:</span>
+<span class="fs-15 body-font fw-semibold text-white d-block">+123 9888 0066</span>
+</span>
+</a>
+</div>
+<div class="header-left">
+<a class="d-lg-none d-flex tolly-icon-hover tolly-icon position-relative w-40px h-40px border-white rounded-circle d-center" href="{{ url('/keranjang') }}">
+<img alt="tolly-icon" src="{{ asset('assets/landing/img/icons/tolly.png') }}" width="20"/>
+<span class="count-quan d-center">02</span>
+</a>
+<div class="logo">
+<a class="header-logo" href="{{ url('/') }}">
+<img alt="logo-img" src="{{ asset('assets/landing/img/logo/logo-white.png') }}"/>
+</a>
+</div>
+</div>
+<div class="d-lg-flex d-none align-items-center gap-3">
+<button class="tolly-icon tolly-icon-hover position-relative w-40px h-40px border-white rounded-circle d-center" type="button">
+<img alt="tolly-icon" src="{{ asset('assets/landing/img/icons/tolly.png') }}" width="20"/>
+<span class="count-quan d-center">02</span>
+</button>
+<a class="border-white tolly-icon-hover rounded-pill d-center gap-2 fw-bold text-white fs-14 h-40px px-4" href="{{ route('login') }}">
+<i class="fa-regular fa-user"></i>
+                            Log In
+                        </a>
+</div>
+</div>
+</div>
+</div>
+</header>

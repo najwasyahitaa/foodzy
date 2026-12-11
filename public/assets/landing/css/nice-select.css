@@ -1,21 +1,17 @@
 .nice-select {
   -webkit-tap-highlight-color: transparent;
-  background-color: #fff;
+  background-color: transparent;
   border-radius: 5px;
-  border: solid 1px #e8e8e8;
+  border: solid 1px #3f3877;
   box-sizing: border-box;
   clear: both;
   cursor: pointer;
   display: block;
-  float: left;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 18px;
   font-weight: normal;
-  height: 42px;
-  line-height: 40px;
   outline: none;
-  padding-left: 18px;
-  padding-right: 30px;
+ padding: 14px 35px 14px 15px;
   position: relative;
   text-align: left !important;
   -webkit-transition: all 0.2s ease-in-out;
@@ -25,21 +21,22 @@
       -ms-user-select: none;
           user-select: none;
   white-space: nowrap;
-  width: auto; }
+  width: 160px;
+ }
   .nice-select:hover {
-    border-color: #dbdbdb; }
+    border-color: #3f3877; }
   .nice-select:active, .nice-select.open, .nice-select:focus {
-    border-color: #999; }
+    border-color: #3f3877; }
   .nice-select:after {
-    border-bottom: 2px solid #999;
-    border-right: 2px solid #999;
+    border-bottom: 2px solid #7b7c98;
+    border-right: 2px solid #7b7c98;
     content: '';
     display: block;
-    height: 5px;
-    margin-top: -4px;
+    height: 12px;
+    margin-top: -6px;
     pointer-events: none;
     position: absolute;
-    right: 12px;
+    right: 14px;
     top: 50%;
     -webkit-transform-origin: 66% 66%;
         -ms-transform-origin: 66% 66%;
@@ -49,23 +46,24 @@
             transform: rotate(45deg);
     -webkit-transition: all 0.15s ease-in-out;
     transition: all 0.15s ease-in-out;
-    width: 5px; }
+    width: 12px; }
   .nice-select.open:after {
     -webkit-transform: rotate(-135deg);
         -ms-transform: rotate(-135deg);
             transform: rotate(-135deg); }
   .nice-select.open .list {
     opacity: 1;
+    display: block;
     pointer-events: auto;
     -webkit-transform: scale(1) translateY(0);
         -ms-transform: scale(1) translateY(0);
             transform: scale(1) translateY(0); }
   .nice-select.disabled {
-    border-color: #ededed;
-    color: #999;
+    border-color: #3f3877;
+    color: #3f3877;
     pointer-events: none; }
     .nice-select.disabled:after {
-      border-color: #cccccc; }
+      border-color: #3f3877; }
   .nice-select.wide {
     width: 100%; }
     .nice-select.wide .list {
@@ -87,18 +85,18 @@
       line-height: 34px;
       min-height: 34px; }
   .nice-select .list {
-    background-color: #fff;
+    background-color: #150145;
     border-radius: 5px;
-    box-shadow: 0 0 0 1px rgba(68, 68, 68, 0.11);
     box-sizing: border-box;
     margin-top: 4px;
     opacity: 0;
+    width: 160px;
+    display: none;
     overflow: hidden;
     padding: 0;
     pointer-events: none;
     position: absolute;
-    top: 100%;
-    left: 0;
+    right: 0;
     -webkit-transform-origin: 50% 0;
         -ms-transform-origin: 50% 0;
             transform-origin: 50% 0;
@@ -107,9 +105,13 @@
             transform: scale(0.75) translateY(-21px);
     -webkit-transition: all 0.2s cubic-bezier(0.5, 0, 0, 1.25), opacity 0.15s ease-out;
     transition: all 0.2s cubic-bezier(0.5, 0, 0, 1.25), opacity 0.15s ease-out;
-    z-index: 9; }
-    .nice-select .list:hover .option:not(:hover) {
-      background-color: transparent !important; }
+    z-index: 9;
+    margin-bottom: 4px;
+    
+   }
+   .nice-select .list li:not(:last-child){
+      margin-right: 0 !important;
+   }   
   .nice-select .option {
     cursor: pointer;
     font-weight: 400;
@@ -117,19 +119,22 @@
     list-style: none;
     min-height: 40px;
     outline: none;
-    padding-left: 18px;
-    padding-right: 29px;
+    z-index: 9999999;
+    padding: 0px 10px;
+    border: 1px solid #121254;
     text-align: left;
     -webkit-transition: all 0.2s;
-    transition: all 0.2s; }
+    transition: all 0.2s;
+   }
     .nice-select .option:hover, .nice-select .option.focus, .nice-select .option.selected.focus {
-      background-color: #f6f6f6; }
+      background-color: #101046; }
     .nice-select .option.selected {
       font-weight: bold; }
     .nice-select .option.disabled {
       background-color: transparent;
       color: #999;
-      cursor: default; }
+      cursor: default;
+     }
 
 .no-csspointerevents .nice-select .list {
   display: none; }

@@ -1,8 +1,242 @@
-﻿@extends('landing.layouts.app')
+@extends('landing.layouts.app')
+
+@section('title', 'Detail Menu | Foodzy')
+
 @section('content')
-<main><div class="breacrumb-section"><div class="container"><div class="breadcrumb-text"><a href="{{ route('foodzy.index') }}">Beranda</a><a href="{{ route('menu.index') }}">Menu</a><span>Detail Menu</span></div></div></div>
-<section class="product-shop spad page-details"><div class="container"><div id="product-detail"></div></div></section></main>
+<section class="breadcrumb-section position-relative fix bg-cover" style="background-image: url({{ asset('{{ asset('assets/landing/landing/img/hero/breadcrumb-banner.jpg);') }}') }}">
+<div class="container">
+<div class="breadcrumb-content">
+<h2 class="white-clr fw-semibold text-center heading-font mb-2">
+                    Shop Details
+                </h2>
+<ul class="breadcrumb align-items-center justify-content-center flex-wrap gap-3">
+<li>
+<a href="{{ url('/') }}">
+                            Home
+                        </a>
+</li>
+<li>
+<i class="fa-solid fa-angle-right"></i>
+</li>
+<li>
+<a href="{{ url('/') }}">
+                            Pages
+                        </a>
+</li>
+<li>
+<i class="fa-solid fa-angle-right"></i>
+</li>
+<li>
+                        Shop Details
+                    </li>
+</ul>
+</div>
+</div>
+<img alt="img" class="bread-shape-start position-absolute" src="{{ asset('assets/landing/img/home-1/home-shape-start.png') }}"/>
+<img alt="img" class="bread-shape-end position-absolute d-sm-block d-none" src="{{ asset('assets/landing/img/home-1/home-shape-end.png') }}"/>
+</section>
+<section class="shop-section position-relative z-1 fix section-padding pb-0">
+<div class="container">
+<div class="row g-4">
+<div class="col-lg-6">
+<div class="shop-big-details me-lg-5 wow fadeInDown" data-wow-delay="0.3s">
+<div class="swiper mySwiper2 mb-3" style="--swiper-navigation-color: #fff; --swiper-pagination-color: #fff">
+<div class="swiper-wrapper">
+<div class="swiper-slide">
+<div class="thumbSlide-big">
+<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide1.jpg') }}"/>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="thumbSlide-big">
+<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide2.jpg') }}"/>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="thumbSlide-big">
+<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide3.jpg') }}"/>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="thumbSlide-big">
+<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide4.jpg') }}"/>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="thumbSlide-big">
+<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide3.jpg') }}"/>
+</div>
+</div>
+</div>
+<div class="swiper-button-next"></div>
+<div class="swiper-button-prev"></div>
+</div>
+<div class="swiper mySwiper">
+<div class="swiper-wrapper">
+<div class="swiper-slide">
+<div class="thumbSlide">
+<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide1.jpg') }}"/>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="thumbSlide">
+<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide2.jpg') }}"/>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="thumbSlide">
+<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide3.jpg') }}"/>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="thumbSlide">
+<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide4.jpg') }}"/>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="thumbSlide">
+<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide3.jpg') }}"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-5">
+<div class="shop-details-right">
+<h4 class="text-black mb-1 wow fadeInUp" data-wow-delay="0.1s">Spicy Mushroom Pasta</h4>
+<div class="d-flex align-items-center gap-xl-3 gap-2 flex-wrap mb-3 wow fadeInUp" data-wow-delay="0.2s">
+<div class="d-flex gap-1">
+<i class="fa-solid fa-star fs-16 ratting-clr"></i>
+<i class="fa-solid fa-star fs-16 ratting-clr"></i>
+<i class="fa-solid fa-star fs-16 ratting-clr"></i>
+<i class="fa-solid fa-star fs-16 ratting-clr"></i>
+<i class="fa-solid fa-star fs-16 text3-clr"></i>
+</div>
+<span class="fs-14 wow fadeInUp" data-wow-delay="0.3s">(4.8 Reviews)</span>
+<span class="fs-14 wow fadeInUp" data-wow-delay="0.4s">I Write a Review</span>
+</div>
+<h5 class="theme3-clr mb-2 wow fadeInUp" data-wow-delay="0.1s">13.50</h5>
+<div class="d-flex align-items-center gap-1 mb-xl-3 mb-2 fs-18 wow fadeInUp" data-wow-delay="0.5s">
+                            Availability: <span class="theme3-clr">In Stock</span>
+</div>
+<p class="text-clr mb-30 fs-16 wow fadeInUp" data-wow-delay="0.6s">
+                            Aromatic mushrooms cooked in a creamy, spicy sauce with
+                            garlic and herbs. Perfectly tossed with pasta for a
+                            bold, flavorful bite!
+                        </p>
+<!-- Quantity Wrapper -->
+<div class="mb-30 wow fadeInUp" data-wow-delay="0.7s">
+<h6 class="text-black mb-2">Quantity</h6>
+<div class="quantity-wrapper d-inline-flex align-items-center">
+<button class="quantityDecrement" type="button">-</button>
+<input readonly="" type="text" value="1"/>
+<button class="quantityIncrement" type="button">+</button>
+</div>
+</div>
+<div class="d-flex align-items-center gap-xl-3 gap-2 flex-wrap mb-40 wow fadeInUp" data-wow-delay="0.8s">
+<button class="theme-btn h-44px" type="button">
+<img alt="img" src="{{ asset('assets/landing/img/icons/cart.png') }}"/> Add To Cart
+                            </button>
+<a class="theme-btn rounded-1 h-44px fw-semibold theme-opacity-10 text-capitalize fs-14" href="{{ url('/tentang') }}">
+<img alt="img" src="{{ asset('assets/landing/img/icons/hart.png') }}"/>
+<span class="theme-clr">Add To Wishlist</span>
+</a>
+</div>
+<div class="d-flex align-items-center gap-3 flex-wrap wow fadeInUp" data-wow-delay="0.9s">
+<h6 class="text-black mb-2">Social Share:</h6>
+<div class="soical-gray d-flex align-items-center gap-2">
+<a class="social" href="javascript:void(0)">
+<i class="fa-brands fa-facebook-f fs-18"></i>
+</a>
+<a class="social" href="javascript:void(0)">
+<i class="fa-brands fa-twitter fs-18"></i>
+</a>
+<a class="social" href="javascript:void(0)">
+<i class="fa-brands fa-instagram fs-18"></i>
+</a>
+<a class="social" href="javascript:void(0)">
+<i class="fa-brands fa-pinterest-p fs-18"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<img alt="img" class="position-absolute top-0 end-0 float-bob-y pt-100 mt-4 z-n1 d-sm-block d-none" src="{{ asset('assets/landing/img/inner-global-pasta.png') }}"/>
+</section>
+<section class="shop-description-section fix section-padding pt-0">
+<div class="container pt-100">
+<div class="shop-description_inner">
+<ul class="nav d-flex flex-wrap align-items-center nav-tabs border-0 mb-4" id="myTab" role="tablist">
+<li class="nav-item" role="presentation">
+<button aria-controls="home" aria-selected="true" class="nav-link p-0 active" data-bs-target="#home" data-bs-toggle="tab" id="home-tab" role="tab" type="button">
+                            Product Description
+                        </button>
+</li>
+<li class="nav-item" role="presentation">
+<button aria-controls="profile" aria-selected="false" class="nav-link p-0" data-bs-target="#profile" data-bs-toggle="tab" id="profile-tab" role="tab" type="button">
+                            Specification
+                        </button>
+</li>
+<li class="nav-item" role="presentation">
+<button aria-controls="profile01" aria-selected="false" class="nav-link p-0" data-bs-target="#profile01" data-bs-toggle="tab" id="profile-tab01" role="tab" type="button">
+                            (4) Reviews
+                        </button>
+</li>
+</ul>
+<div class="tab-content" id="myTabContent">
+<div aria-labelledby="home-tab" class="tab-pane fade show active" id="home" role="tabpanel">
+<p class="fs-16 heading-font mb-sm-3 mb-2">
+                            Indulge in the bold flavors of our Spicy Mushroom Pasta — a perfect fusion of heat and
+                            creaminess. Fresh mushrooms are
+                            sautéed with garlic,
+                            chili flakes, and herbs, then blended into a rich, spicy sauce that coats every strand of
+                            pasta. Ideal for those who
+                            crave a kick in every bite,
+                            this dish delivers warmth, comfort, and irresistible taste in one bowl.
+                        </p>
+<h4 class="mb-1 text-black">Key Features</h4>
+<ul class="d-flex flex-column before-list">
+<li class="position-relative fs-16 text-black d-flex align-items-center"> Loaded with fresh,
+                                sautéed mushrooms</li>
+<li class="position-relative fs-16 text-black d-flex align-items-center">Infused with chili
+                                flakes for a spicy kick</li>
+<li class="position-relative fs-16 text-black d-flex align-items-center">Flavored with
+                                garlic and aromatic herbs</li>
+<li class="position-relative fs-16 text-black d-flex align-items-center">Rich and creamy
+                                sauce perfectly coats the pasta</li>
+<li class="position-relative fs-16 text-black d-flex align-items-center">Vegetarian-friendly
+                                and full of bold taste</li>
+<li class="position-relative fs-16 text-black d-flex align-items-center">Ideal for lunch or
+                                dinner with a spicy twist</li>
+</ul>
+</div>
+<div aria-labelledby="profile-tab" class="tab-pane fade" id="profile" role="tabpanel">
+<p class="fs-16 heading-font mb-sm-3 mb-2">
+                            Indulge in the bold flavors of our Spicy Mushroom Pasta — a perfect fusion of heat and
+                            creaminess. Fresh mushrooms are
+                            sautéed with garlic,
+                            chili flakes, and herbs, then blended into a rich, spicy sauce that coats every strand of
+                            pasta. Ideal for those who
+                            crave a kick in every bite,
+                            this dish delivers warmth, comfort, and irresistible taste in one bowl.
+                        </p>
+</div>
+<div aria-labelledby="profile-tab01" class="tab-pane fade" id="profile01" role="tabpanel">
+<p class="fs-16 heading-font mb-sm-3 mb-2">
+                            Indulge in the bold flavors of our Spicy Mushroom Pasta — a perfect fusion of heat and
+                            creaminess. Fresh mushrooms are
+                            sautéed with garlic,
+                            chili flakes, and herbs, then blended into a rich, spicy sauce that coats every strand of
+                            pasta. Ideal for those who
+                            crave a kick in every bite,
+                            this dish delivers warmth, comfort, and irresistible taste in one bowl.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</section>
 @endsection
-
-
-

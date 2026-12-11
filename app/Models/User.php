@@ -18,6 +18,30 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     /**
+     * Relasi ke keranjang pelanggan.
+     */
+    public function cart()
+    {
+        return $this->hasOne(Cart::class);
+    }
+
+    /**
+     * Relasi ke daftar pesanan pelanggan.
+     */
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    /**
+     * Relasi ke ulasan pelanggan.
+     */
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>

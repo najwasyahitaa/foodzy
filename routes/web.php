@@ -11,52 +11,51 @@ use App\Http\Controllers\AdminCategoryController;
 use App\Http\Controllers\AdminCustomerController;
 use App\Http\Controllers\AdminReportController;
 use App\Http\Controllers\AdminPaymentController;
-
-use App\Http\Controllers\MenuController;
-use App\Http\Controllers\DetailMenuController;
-use App\Http\Controllers\BlogController;
-use App\Http\Controllers\KontakController;
-use App\Http\Controllers\FaqController;
-use App\Http\Controllers\LoginController;
-use App\Http\Controllers\RegisterController;
-use App\Http\Controllers\KeranjangController;
+use App\Http\Controllers\LandingController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\FoodController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ReviewController;
 
 
-Route::get('/', [FoodzyController::class, 'index']) ->name('foodzy.index');
-Route::get('/menu', [MenuController::class, 'index']) ->name('menu.index');
-Route::get('/detail-menu', [DetailMenuController::class, 'index'])->name('detail-menu.index');
-Route::get('/promo', [BlogController::class, 'index'])->name('blog.index');
-Route::get('/detail-blog', [BlogController::class, 'details'])->name('detail-blog.index');
-Route::get('/kontak', [KontakController::class, 'index'])->name('kontak.index');
-Route::get('/faq', [FaqController::class, 'index']) ->name('faq.index');
-Route::get('/login', [LoginController::class, 'index']) ->name('login.index');
-Route::get('/register', [RegisterController::class, 'index'])->name('register.index');
-Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang.index');
-Route::post('/keranjang/add', [FoodzyController::class, 'addToCart'])->name('keranjang.add');
-Route::post('/keranjang/update', [FoodzyController::class, 'updateCart'])->name('keranjang.update');
-Route::get('/keranjang/clear', [FoodzyController::class, 'clearCart']) ->name('keranjang.clear');
+Route::get('/', [LandingController::class, 'index'])->name('home');
+Route::get('/login', [AuthController::class, 'login'])->name('login');
+Route::get('/register', [AuthController::class, 'register'])->name('register');
+Route::get('/', [FoodController::class, 'index'])->name('home');
+Route::get('/menu', [FoodController::class, 'index'])->name('menu');
+Route::get('/kategori/{id}', [FoodController::class, 'kategori'])->name('kategori');
+Route::get('/menu/{id}', [FoodController::class, 'detail'])->name('menu.detail');
+Route::get('/search', [FoodController::class, 'search'])->name('menu.search');
+Route::get('/keranjang', [CartController::class, 'index'])->name('cart.index');
+Route::post('/keranjang/tambah', [CartController::class, 'store'])->name('cart.store');
+Route::post('/keranjang/update', [CartController::class, 'update'])->name('cart.update');
+Route::delete('/keranjang/{id}', [CartController::class, 'destroy'])->name('cart.destroy');
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
-Route::post('/checkout', [FoodzyController::class, 'checkout']) ->name('foodzy.checkout');
-Route::get('/pesanan', function () { return view('landing.pesanan');})->name('pesanan.index');
+Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+Route::get('/pesanan', [OrderController::class, 'index'])->name('orders.index');
+Route::get('/pesanan/{id}', [OrderController::class, 'show'])->name('orders.show');
+Route::post('/ulasan', [ReviewController::class, 'store'])->name('reviews.store');
 
 
 Route::prefix('admin')->name('admin.')->group(function () {
-Route::get('/dashboard', [AdminDashboardController::class, 'index']) ->name('dashboard');
+Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 Route::get('/pesanan', [AdminOrderController::class, 'index'])->name('pesanan.index');
 Route::get('/kategori', [AdminCategoryController::class, 'index'])->name('kategori.index');
-Route::get('/pelanggan', [AdminCustomerController::class, 'index']) ->name('pelanggan.index');
+Route::get('/pelanggan', [AdminCustomerController::class, 'index'])->name('pelanggan.index');
 Route::get('/laporan', [AdminReportController::class, 'index'])->name('laporan.index');
 Route::resource('menu', AdminMenuController::class);
 Route::get('/pembayaran', [AdminPaymentController::class, 'index'])->name('pembayaran.index');
-
 Route::post('/logout', function () {
- Auth::logout();
 
- request()->session()->invalidate();
- request()->session()->regenerateToken();
+        Auth::logout();
 
-     return redirect('/');
+        request()->session()->invalidate();
+        request()->session()->regenerateToken();
+
+        return redirect('/');
+
     })->name('logout');
 
 });

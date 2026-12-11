@@ -1,104 +1,107 @@
-﻿<footer class="footer-section">
-    <div class="container">
-        <div class="row">
-
-            <!-- Logo dan informasi kontak -->
-            <div class="col-lg-3">
-                <div class="footer-left">
-                    <div class="footer-logo">
-                        <a href="{{ url('/') }}">
-                            <img src="{{ asset('assets/landing/img/footer-logo.png') }}" alt="Fashi">
-                        </a>
-                    </div>
-
-                    <ul>
-                        <li>Alamat: Jl. Merdeka No. 10, Jakarta</li>
-                        <li>Telp: +62 812-3456-7890</li>
-                        <li>Email: halo@santap.id</li>
-                    </ul>
-
-                    <div class="footer-social">
-                        <a href="#"><i class="fa fa-facebook"></i></a>
-                        <a href="#"><i class="fa fa-instagram"></i></a>
-                        <a href="#"><i class="fa fa-twitter"></i></a>
-                        <a href="#"><i class="fa fa-pinterest"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Informasi -->
-            <div class="col-lg-2 offset-lg-1">
-                <div class="footer-widget">
-                    <h5>Informasi</h5>
-                    <ul>
-                        <li><a href="#">Tentang Kami</a></li>
-                        <li><a href="#">Pemesanan</a></li>
-                        <li><a href="#">Kontak</a></li>
-                        <li><a href="#">Layanan</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Akun -->
-            <div class="col-lg-2">
-                <div class="footer-widget">
-                    <h5>Akun Saya</h5>
-                    <ul>
-                        <li><a href="#">Akun Saya</a></li>
-                        <li><a href="#">Kontak</a></li>
-                        <li><a href="#">Keranjang</a></li>
-                        <li><a href="#">Menu</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Newsletter -->
-            <div class="col-lg-4">
-                <div class="newslatter-item">
-                    <h5>Dapatkan Promo Terbaru</h5>
-                    <p>
-                        Dapatkan info menu baru dan promo spesial
-                        lewat email.
-                    </p>
-
-                    <form action="#" class="subscribe-form">
-                        <input type="email" placeholder="Masukkan Email Anda">
-                        <button type="button">Berlangganan</button>
-                    </form>
-                </div>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- Copyright dan metode pembayaran -->
-    <div class="copyright-reserved">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-
-                    <div class="copyright-text">
-                        Copyright &copy;
-                        <script>
-                            document.write(new Date().getFullYear());
-                        </script>
-                        All rights reserved |
-                        This template is made with
-                        <i class="fa fa-heart-o" aria-hidden="true"></i>
-                        by
-                        <a href="https://colorlib.com" target="_blank">
-                            Colorlib
-                        </a>
-                    </div>
-
-                    <div class="payment-pic">
-                        <img
-                            src="{{ asset('assets/landing/img/payment-method.png') }}"
-                            alt="Metode Pembayaran">
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </div>
+<footer class="footer-section fix black-bg">
+<div class="container">
+<div class="footer-widget-wrapper pt-md-0">
+<div class="row g-4">
+<div class="col-xl-3 col-lg-3 col-md-5 col-sm-6 wow fadeInUp" data-wow-delay=".2s">
+<div class="single-footer-widget pt-0 pb-0">
+<div class="widget-head">
+<a href="{{ url('/') }}">
+<img alt="logo-img" src="{{ asset('assets/landing/img/logo/logo-theme.png') }}"/>
+</a>
+</div>
+<div class="footer-content">
+<p class="fs-16 white-clr opacity-75 mb-xl-3 mb-2">
+                                    1487 Rocky Horse Carre 1487Rocky
+                                    Arlington, TX 16819 United
+                                </p>
+<h5 class="text-white mb-lg-3 mb-2">1800 6565 222</h5>
+<p class="fs-16 white-clr opacity-75">info@gmail.com</p>
+</div>
+</div>
+</div>
+<div class="d-flex justify-content-sm-center col-xl-2 col-lg-2 col-md-5 col-sm-6 wow fadeInUp" data-wow-delay=".4s">
+<div class="single-footer-widget pt-0 pb-0">
+<h5 class="widget-head text-white text-uppercase fs-20 white-clr fw-semibold">
+                                Quick Links
+                            </h5>
+<ul class="important-link d-grid gap-sm-2 gap-1">
+<li>
+<a class="text-white opacity-75 fw-light link-effect" href="{{ url('/kontak') }}">How It
+                                        Works</a>
+</li>
+<li>
+<a class="text-white opacity-75 fw-light link-effect" href="{{ url('/tentang') }}">Get to know
+                                        us</a>
+</li>
+<li>
+<a class="text-white opacity-75 fw-light link-effect" href="{{ url('/pesanan') }}">Pricing Packages</a>
+</li>
+<li>
+<a class="text-white opacity-75 fw-light link-effect" href="{{ url('/kontak') }}">Contact
+                                        Us</a>
+</li>
+</ul>
+</div>
+</div>
+<div class="d-flex justify-content-lg-center col-xl-3 col-lg-3 col-md-5 col-sm-6 wow fadeInUp" data-wow-delay=".3s">
+<div class="single-footer-widget pt-0 pb-0">
+<div class="widget-head text-white text-uppercase fs-20 white-clr fw-semibold">
+                                Information
+                            </div>
+<ul class="important-link d-grid gap-sm-2 gap-1">
+<li>
+<a class="text-white opacity-75 fw-light link-effect" href="{{ url('/kontak') }}">Help
+                                        Center</a>
+</li>
+<li>
+<a class="text-white opacity-75 fw-light link-effect" href="{{ url('/tentang') }}">Refund
+                                        Condition</a>
+</li>
+<li>
+<a class="text-white opacity-75 fw-light link-effect" href="{{ url('/pesanan') }}">Become an Affiliate</a>
+</li>
+<li>
+<a class="text-white opacity-75 fw-light link-effect" href="{{ url('/kontak') }}">Cash Back
+                                        Policy</a>
+</li>
+</ul>
+</div>
+</div>
+<div class="d-flex justify-content-sm-center col-xl-4 col-lg-4 col-md-5 col-sm-6 wow fadeInUp" data-wow-delay=".5s">
+<div class="single-footer-widget pt-0 pb-0">
+<div class="widget-head text-white text-uppercase fs-20 white-clr fw-semibold">
+                                Subscribe
+                            </div>
+<p class="mb-4 fs-16 white-clr opacity-75">
+                                When an unknown printer took a galley of
+                                type and scrambled it to make
+                            </p>
+<form action="#" class="adjust-form style1 d-flex flex-column gap-2 align-items-center">
+<input class="w-100 fs-14 text-white bg-1F1F1F border-0 rounded-2 py-3 px-3" placeholder="Type e-mail" type="text"/>
+<button class="theme-btn w-100 theme-border d-center" type="submit">
+                                    Subscribe Now
+                                </button>
+</form>
+</div>
+</div>
+</div>
+</div>
+<div class="footer-bottom d-flex align-items-center justify-content-sm-between justify-content-center flex-wrap gap-2 fs-16 text-center">
+<p class="fs-16 text4-clr">Copyright © 2025 <a class="theme-clr" href="{{ url('/kontak') }}">mozzoa</a></p>
+<div class="d-flex align-items-center gap-4">
+<a href="javascript:void(0)">
+<i class="fa-brands fa-facebook-f fs-18 text-white"></i>
+</a>
+<a href="javascript:void(0)">
+<i class="fa-brands fa-twitter fs-18 text-white"></i>
+</a>
+<a href="javascript:void(0)">
+<i class="fa-brands fa-instagram fs-18 text-white"></i>
+</a>
+<a href="javascript:void(0)">
+<i class="fa-brands fa-pinterest-p fs-18 text-white"></i>
+</a>
+</div>
+</div>
+</div>
 </footer>
