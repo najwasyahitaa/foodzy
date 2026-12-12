@@ -10,14 +10,6 @@ class LandingController extends Controller
     {
         $menus = Menu::latest()->take(8)->get();
 
-        $categories = Menu::select('category')
-            ->distinct()
-            ->whereNotNull('category')
-            ->pluck('category');
-
-        return view('landing.beranda', compact(
-            'menus',
-            'categories'
-        ));
+        return view('landing.beranda', compact('menus'));
     }
 }

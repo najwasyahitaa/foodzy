@@ -6,7 +6,11 @@
 </section>
 <section class="contact-section section-padding"><div class="container"><div class="row justify-content-center"><div class="col-lg-6">
 <div class="contact-box"><div class="section-title text-center"><h2>Masuk ke Akun</h2><p>Silakan masuk untuk melanjutkan pesanan.</p></div>
-<form method="POST" action="{{ route('login') }}">@csrf
+<form method="POST" action="{{ route('login.store') }}">
+    @csrf
+
+    <input type="hidden" name="menu_id" value="{{ session('pending_cart.menu_id') }}">
+    <input type="hidden" name="quantity" value="{{ session('pending_cart.quantity') }}">
 <div class="row g-3">
 <div class="col-12"><label for="email">Email</label><input id="email" name="email" type="email" class="form-control" value="{{ old('email') }}" required autocomplete="email"></div>
 <div class="col-12"><label for="password">Password</label><input id="password" name="password" type="password" class="form-control" required autocomplete="current-password"></div>

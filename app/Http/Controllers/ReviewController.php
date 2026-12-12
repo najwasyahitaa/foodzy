@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Menu;
 use App\Models\Order;
 use App\Models\Review;
 use Illuminate\Http\Request;
@@ -9,39 +10,39 @@ use Illuminate\Support\Facades\Auth;
 
 class ReviewController extends Controller
 {
-    public function store(Request $request, $orderId)
+    public function store(Request $request, Menu $menu)
     {
-        $request->validate([
-            'menu_id' => 'required|exists:menu,id',
+        $validated = $request->validate([
+            'order_id' => 'required|integer|exists:orders,id',
             'rating' => 'required|integer|min:1|max:5',
-            'comment' => 'nullable|string|max:1000',
+            'comment' => 'required|string|max:1000',
         ]);
 
-        $order = Order::where('user_id', Auth::id())
+        $order = Order::where('id', $validated['order_id'])
+            ->where('user_id', Auth::id())
             ->where('status', 'Selesai')
-            ->findOrFail($orderId);
+            ->whereHas('details', function ($query) use ($menu) {
+                $query->where('menu_id', $menu->id);
+            })
+            ->firstOrFail();
 
-        // Pastikan makanan memang terdapat dalam pesanan
-        $menuExists = $order->details()
-            ->where('menu_id', $request->menu_id)
+        $alreadyReviewed = Review::where('user_id', Auth::id())
+            ->where('menu_id', $menu->id)
+            ->where('order_id', $order->id)
             ->exists();
 
-        if (!$menuExists) {
-            return back()->with('error', 'Makanan tidak ditemukan dalam pesanan.');
+        if ($alreadyReviewed) {
+            return back()->with('error', 'Kamu sudah memberikan ulasan untuk menu ini pada pesanan tersebut.');
         }
 
-        Review::updateOrCreate(
-            [
-                'user_id' => Auth::id(),
-                'menu_id' => $request->menu_id,
-            ],
-            [
-                'order_id' => $order->id,
-                'rating' => $request->rating,
-                'comment' => $request->comment,
-            ]
-        );
+        Review::create([
+            'user_id' => Auth::id(),
+            'menu_id' => $menu->id,
+            'order_id' => $order->id,
+            'rating' => $validated['rating'],
+            'comment' => $validated['comment'],
+        ]);
 
-        return back()->with('success', 'Terima kasih, ulasan berhasil disimpan.');
+        return back()->with('success', 'Ulasan berhasil dikirim.');
     }
 }

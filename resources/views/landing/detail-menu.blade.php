@@ -3,240 +3,292 @@
 @section('title', 'Detail Menu | Foodzy')
 
 @section('content')
-<section class="breadcrumb-section position-relative fix bg-cover" style="background-image: url({{ asset('{{ asset('assets/landing/landing/img/hero/breadcrumb-banner.jpg);') }}') }}">
-<div class="container">
-<div class="breadcrumb-content">
-<h2 class="white-clr fw-semibold text-center heading-font mb-2">
-                    Shop Details
-                </h2>
-<ul class="breadcrumb align-items-center justify-content-center flex-wrap gap-3">
-<li>
-<a href="{{ url('/') }}">
-                            Home
-                        </a>
-</li>
-<li>
-<i class="fa-solid fa-angle-right"></i>
-</li>
-<li>
-<a href="{{ url('/') }}">
-                            Pages
-                        </a>
-</li>
-<li>
-<i class="fa-solid fa-angle-right"></i>
-</li>
-<li>
-                        Shop Details
-                    </li>
-</ul>
-</div>
-</div>
-<img alt="img" class="bread-shape-start position-absolute" src="{{ asset('assets/landing/img/home-1/home-shape-start.png') }}"/>
-<img alt="img" class="bread-shape-end position-absolute d-sm-block d-none" src="{{ asset('assets/landing/img/home-1/home-shape-end.png') }}"/>
+
+{{-- Breadcrumb --}}
+<section class="breadcrumb-section position-relative fix bg-cover"
+    style="background-image: url('{{ asset('assets/landing/img/hero/breadcrumb-banner.jpg') }}')">
+    <div class="container">
+        <div class="breadcrumb-content">
+            <h2 class="white-clr fw-semibold text-center heading-font mb-2">
+                Detail Menu
+            </h2>
+
+            <ul class="breadcrumb align-items-center justify-content-center flex-wrap gap-3">
+                <li><a href="{{ route('home') }}">Beranda</a></li>
+                <li><i class="fa-solid fa-angle-right"></i></li>
+                <li><a href="{{ route('menu') }}">Menu Makanan</a></li>
+                <li><i class="fa-solid fa-angle-right"></i></li>
+                <li>{{ $menu->name }}</li>
+            </ul>
+        </div>
+    </div>
+
+    <img alt="img" class="bread-shape-start position-absolute"
+        src="{{ asset('assets/landing/img/home-1/home-shape-start.png') }}"/>
+    <img alt="img" class="bread-shape-end position-absolute d-sm-block d-none"
+        src="{{ asset('assets/landing/img/home-1/home-shape-end.png') }}"/>
 </section>
-<section class="shop-section position-relative z-1 fix section-padding pb-0">
-<div class="container">
-<div class="row g-4">
-<div class="col-lg-6">
-<div class="shop-big-details me-lg-5 wow fadeInDown" data-wow-delay="0.3s">
-<div class="swiper mySwiper2 mb-3" style="--swiper-navigation-color: #fff; --swiper-pagination-color: #fff">
-<div class="swiper-wrapper">
-<div class="swiper-slide">
-<div class="thumbSlide-big">
-<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide1.jpg') }}"/>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="thumbSlide-big">
-<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide2.jpg') }}"/>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="thumbSlide-big">
-<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide3.jpg') }}"/>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="thumbSlide-big">
-<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide4.jpg') }}"/>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="thumbSlide-big">
-<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide3.jpg') }}"/>
-</div>
-</div>
-</div>
-<div class="swiper-button-next"></div>
-<div class="swiper-button-prev"></div>
-</div>
-<div class="swiper mySwiper">
-<div class="swiper-wrapper">
-<div class="swiper-slide">
-<div class="thumbSlide">
-<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide1.jpg') }}"/>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="thumbSlide">
-<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide2.jpg') }}"/>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="thumbSlide">
-<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide3.jpg') }}"/>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="thumbSlide">
-<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide4.jpg') }}"/>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="thumbSlide">
-<img alt="img" src="{{ asset('assets/landing/img/inner/shop-slide3.jpg') }}"/>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="col-lg-5">
-<div class="shop-details-right">
-<h4 class="text-black mb-1 wow fadeInUp" data-wow-delay="0.1s">Spicy Mushroom Pasta</h4>
-<div class="d-flex align-items-center gap-xl-3 gap-2 flex-wrap mb-3 wow fadeInUp" data-wow-delay="0.2s">
-<div class="d-flex gap-1">
-<i class="fa-solid fa-star fs-16 ratting-clr"></i>
-<i class="fa-solid fa-star fs-16 ratting-clr"></i>
-<i class="fa-solid fa-star fs-16 ratting-clr"></i>
-<i class="fa-solid fa-star fs-16 ratting-clr"></i>
-<i class="fa-solid fa-star fs-16 text3-clr"></i>
-</div>
-<span class="fs-14 wow fadeInUp" data-wow-delay="0.3s">(4.8 Reviews)</span>
-<span class="fs-14 wow fadeInUp" data-wow-delay="0.4s">I Write a Review</span>
-</div>
-<h5 class="theme3-clr mb-2 wow fadeInUp" data-wow-delay="0.1s">13.50</h5>
-<div class="d-flex align-items-center gap-1 mb-xl-3 mb-2 fs-18 wow fadeInUp" data-wow-delay="0.5s">
-                            Availability: <span class="theme3-clr">In Stock</span>
-</div>
-<p class="text-clr mb-30 fs-16 wow fadeInUp" data-wow-delay="0.6s">
-                            Aromatic mushrooms cooked in a creamy, spicy sauce with
-                            garlic and herbs. Perfectly tossed with pasta for a
-                            bold, flavorful bite!
-                        </p>
-<!-- Quantity Wrapper -->
-<div class="mb-30 wow fadeInUp" data-wow-delay="0.7s">
-<h6 class="text-black mb-2">Quantity</h6>
-<div class="quantity-wrapper d-inline-flex align-items-center">
-<button class="quantityDecrement" type="button">-</button>
-<input readonly="" type="text" value="1"/>
-<button class="quantityIncrement" type="button">+</button>
-</div>
-</div>
-<div class="d-flex align-items-center gap-xl-3 gap-2 flex-wrap mb-40 wow fadeInUp" data-wow-delay="0.8s">
-<button class="theme-btn h-44px" type="button">
-<img alt="img" src="{{ asset('assets/landing/img/icons/cart.png') }}"/> Add To Cart
-                            </button>
-<a class="theme-btn rounded-1 h-44px fw-semibold theme-opacity-10 text-capitalize fs-14" href="{{ url('/tentang') }}">
-<img alt="img" src="{{ asset('assets/landing/img/icons/hart.png') }}"/>
-<span class="theme-clr">Add To Wishlist</span>
-</a>
-</div>
-<div class="d-flex align-items-center gap-3 flex-wrap wow fadeInUp" data-wow-delay="0.9s">
-<h6 class="text-black mb-2">Social Share:</h6>
-<div class="soical-gray d-flex align-items-center gap-2">
-<a class="social" href="javascript:void(0)">
-<i class="fa-brands fa-facebook-f fs-18"></i>
-</a>
-<a class="social" href="javascript:void(0)">
-<i class="fa-brands fa-twitter fs-18"></i>
-</a>
-<a class="social" href="javascript:void(0)">
-<i class="fa-brands fa-instagram fs-18"></i>
-</a>
-<a class="social" href="javascript:void(0)">
-<i class="fa-brands fa-pinterest-p fs-18"></i>
-</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<img alt="img" class="position-absolute top-0 end-0 float-bob-y pt-100 mt-4 z-n1 d-sm-block d-none" src="{{ asset('assets/landing/img/inner-global-pasta.png') }}"/>
+
+{{-- Detail Menu --}}
+<section class="shop-section position-relative z-1 fix section-padding pb-100">
+    <div class="container">
+        <div class="row g-4">
+
+            {{-- Foto Menu --}}
+            <div class="col-lg-6">
+                <div class="shop-big-details me-lg-5 wow fadeInDown"
+                    data-wow-delay="0.3s">
+                    <div class="thumbSlide-big">
+                        @if ($menu->image)
+                            <img
+                            src="{{ \Illuminate\Support\Str::startsWith($menu->image, ['http://', 'https://']) ? $menu->image : asset('storage/' . $menu->image) }}"
+                            alt="{{ $menu->name }}"
+                            class="img-fluid w-100"
+                            style="width: 100%; height: 420px; object-fit: cover; object-position: center; border-radius: 8px;"
+                        />
+                        @else
+                            <div class="text-center p-5">
+                                <i class="fa-solid fa-utensils fs-1"></i>
+                                <p class="mt-3 mb-0">Foto menu belum tersedia.</p>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            </div>
+
+            {{-- Informasi Menu --}}
+            <div class="col-lg-5">
+                <div class="shop-details-right">
+
+                    <span class="fs-14 theme3-clr">
+                        {{ $menu->category }}
+                    </span>
+
+                    <h4 class="text-black mb-3 mt-2">
+                        {{ $menu->name }}
+                    </h4>
+
+                    <h5 class="theme3-clr mb-3">
+                        Rp {{ number_format($menu->price, 0, ',', '.') }}
+                    </h5>
+
+                    <div class="d-flex align-items-center gap-1 mb-xl-3 mb-2 fs-16">
+                        Ketersediaan:
+                        <span class="theme3-clr">Tersedia</span>
+                    </div>
+
+                    <p class="text-clr mb-30 fs-16">
+                        {{ $menu->description ?: 'Belum ada deskripsi untuk menu ini.' }}
+                    </p>
+
+                    
+                {{-- Form Tambah ke Keranjang --}}
+                @if (Auth::check())
+                    <form action="{{ route('cart.add', $menu->id) }}" method="POST">
+                        @csrf
+
+                        <div class="mb-30">
+                            <label for="quantity" class="text-black mb-2 d-block">
+                                Jumlah Pesanan
+                            </label>
+
+                            <input
+                                type="number"
+                                name="quantity"
+                                id="quantity"
+                                value="1"
+                                min="1"
+                                max="99"
+                                required
+                                class="form-control"
+                                style="width: 100px;"
+                            />
+                        </div>
+
+                        <button class="theme-btn h-44px" type="submit">
+                            <img
+                                alt="Keranjang"
+                                src="{{ asset('assets/landing/img/icons/cart.png') }}"
+                            />
+                            Tambah ke Keranjang
+                        </button>
+                    </form>
+                @else
+                    <p class="text-clr mb-3">
+                        Login terlebih dahulu untuk memesan makanan.
+                    </p>
+
+                    <form action="{{ route('login') }}" method="GET">
+                        <input type="hidden" name="menu_id" value="{{ $menu->id }}">
+
+                        <div class="mb-30">
+                            <label for="quantity" class="text-black mb-2 d-block">
+                                Jumlah Pesanan
+                            </label>
+
+                            <input
+                                type="number"
+                                name="quantity"
+                                id="quantity"
+                                value="1"
+                                min="1"
+                                max="99"
+                                required
+                                class="form-control"
+                                style="width: 100px;"
+                            />
+                        </div>
+
+                        <button type="submit" class="theme-btn h-44px">
+                            Login untuk Memesan
+                        </button>
+                    </form>
+                @endif
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
 </section>
-<section class="shop-description-section fix section-padding pt-0">
-<div class="container pt-100">
-<div class="shop-description_inner">
-<ul class="nav d-flex flex-wrap align-items-center nav-tabs border-0 mb-4" id="myTab" role="tablist">
-<li class="nav-item" role="presentation">
-<button aria-controls="home" aria-selected="true" class="nav-link p-0 active" data-bs-target="#home" data-bs-toggle="tab" id="home-tab" role="tab" type="button">
-                            Product Description
+
+
+{{-- Ulasan Pelanggan --}}
+<section class="shop-section section-padding">
+    <div class="container">
+
+        <div class="mb-4">
+            <h3>Ulasan Pelanggan</h3>
+            <p class="text-clr">
+                Pendapat pelanggan tentang {{ $menu->name }}.
+            </p>
+        </div>
+
+        @if (session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="alert alert-danger">
+                {{ session('error') }}
+            </div>
+        @endif
+
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                @foreach ($errors->all() as $error)
+                    <p class="mb-1">{{ $error }}</p>
+                @endforeach
+            </div>
+        @endif
+
+        {{-- Daftar Ulasan --}}
+        <div class="mb-4">
+            @forelse ($menu->reviews as $review)
+                <div class="border rounded-3 p-3 mb-3">
+                    <h6 class="mb-2">
+                        {{ $review->user->name ?? 'Pelanggan Foodzy' }}
+                    </h6>
+
+                    <p class="theme3-clr mb-2">
+                        @for ($i = 1; $i <= 5; $i++)
+                            {{ $i <= $review->rating ? '★' : '☆' }}
+                        @endfor
+                    </p>
+
+                    <p class="mb-2">{{ $review->comment }}</p>
+
+                    <small class="text-clr">
+                        {{ $review->created_at->format('d-m-Y') }}
+                    </small>
+                </div>
+            @empty
+                <p class="text-clr">
+                    Belum ada ulasan untuk menu ini.
+                </p>
+            @endforelse
+        </div>
+
+        {{-- Form Ulasan --}}
+        @auth
+            @if ($reviewOrders->isNotEmpty())
+                <div class="border rounded-3 p-4">
+                    <h4 class="mb-3">Berikan Ulasan</h4>
+
+                    <form action="{{ route('reviews.store', $menu->id) }}"
+                        method="POST">
+                        @csrf
+
+                        <div class="mb-3">
+                            <label for="order_id" class="form-label">
+                                Pilih Pesanan
+                            </label>
+
+                            <select name="order_id" id="order_id"
+                                class="form-control" required>
+                                @foreach ($reviewOrders as $order)
+                                    <option value="{{ $order->id }}">
+                                        {{ $order->order_code }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="rating" class="form-label">
+                                Rating
+                            </label>
+
+                            <select name="rating" id="rating"
+                                class="form-control" required>
+                                <option value="">Pilih rating</option>
+                                <option value="5">5 - Sangat Puas</option>
+                                <option value="4">4 - Puas</option>
+                                <option value="3">3 - Cukup</option>
+                                <option value="2">2 - Kurang</option>
+                                <option value="1">1 - Tidak Puas</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="comment" class="form-label">
+                                Komentar
+                            </label>
+
+                            <textarea name="comment" id="comment"
+                                class="form-control" rows="4"
+                                maxlength="1000"
+                                placeholder="Tuliskan pendapat kamu tentang menu ini..."
+                                required>{{ old('comment') }}</textarea>
+                        </div>
+
+                        <button type="submit" class="theme-btn">
+                            Kirim Ulasan
                         </button>
-</li>
-<li class="nav-item" role="presentation">
-<button aria-controls="profile" aria-selected="false" class="nav-link p-0" data-bs-target="#profile" data-bs-toggle="tab" id="profile-tab" role="tab" type="button">
-                            Specification
-                        </button>
-</li>
-<li class="nav-item" role="presentation">
-<button aria-controls="profile01" aria-selected="false" class="nav-link p-0" data-bs-target="#profile01" data-bs-toggle="tab" id="profile-tab01" role="tab" type="button">
-                            (4) Reviews
-                        </button>
-</li>
-</ul>
-<div class="tab-content" id="myTabContent">
-<div aria-labelledby="home-tab" class="tab-pane fade show active" id="home" role="tabpanel">
-<p class="fs-16 heading-font mb-sm-3 mb-2">
-                            Indulge in the bold flavors of our Spicy Mushroom Pasta — a perfect fusion of heat and
-                            creaminess. Fresh mushrooms are
-                            sautéed with garlic,
-                            chili flakes, and herbs, then blended into a rich, spicy sauce that coats every strand of
-                            pasta. Ideal for those who
-                            crave a kick in every bite,
-                            this dish delivers warmth, comfort, and irresistible taste in one bowl.
-                        </p>
-<h4 class="mb-1 text-black">Key Features</h4>
-<ul class="d-flex flex-column before-list">
-<li class="position-relative fs-16 text-black d-flex align-items-center"> Loaded with fresh,
-                                sautéed mushrooms</li>
-<li class="position-relative fs-16 text-black d-flex align-items-center">Infused with chili
-                                flakes for a spicy kick</li>
-<li class="position-relative fs-16 text-black d-flex align-items-center">Flavored with
-                                garlic and aromatic herbs</li>
-<li class="position-relative fs-16 text-black d-flex align-items-center">Rich and creamy
-                                sauce perfectly coats the pasta</li>
-<li class="position-relative fs-16 text-black d-flex align-items-center">Vegetarian-friendly
-                                and full of bold taste</li>
-<li class="position-relative fs-16 text-black d-flex align-items-center">Ideal for lunch or
-                                dinner with a spicy twist</li>
-</ul>
-</div>
-<div aria-labelledby="profile-tab" class="tab-pane fade" id="profile" role="tabpanel">
-<p class="fs-16 heading-font mb-sm-3 mb-2">
-                            Indulge in the bold flavors of our Spicy Mushroom Pasta — a perfect fusion of heat and
-                            creaminess. Fresh mushrooms are
-                            sautéed with garlic,
-                            chili flakes, and herbs, then blended into a rich, spicy sauce that coats every strand of
-                            pasta. Ideal for those who
-                            crave a kick in every bite,
-                            this dish delivers warmth, comfort, and irresistible taste in one bowl.
-                        </p>
-</div>
-<div aria-labelledby="profile-tab01" class="tab-pane fade" id="profile01" role="tabpanel">
-<p class="fs-16 heading-font mb-sm-3 mb-2">
-                            Indulge in the bold flavors of our Spicy Mushroom Pasta — a perfect fusion of heat and
-                            creaminess. Fresh mushrooms are
-                            sautéed with garlic,
-                            chili flakes, and herbs, then blended into a rich, spicy sauce that coats every strand of
-                            pasta. Ideal for those who
-                            crave a kick in every bite,
-                            this dish delivers warmth, comfort, and irresistible taste in one bowl.
-                        </p>
-</div>
-</div>
-</div>
-</div>
+                    </form>
+                </div>
+            @else
+                <p class="text-clr">
+                    @if ($menu->reviews->where('user_id', auth()->id())->isNotEmpty())
+                        Kamu sudah memberikan ulasan untuk menu ini pada pesanan yang tersedia.
+                    @else
+                        Kamu bisa memberikan ulasan setelah memesan menu ini dan pesanan selesai.
+                    @endif
+                </p>
+            @endif
+        @else
+            <p class="text-clr">
+                Silakan
+                <a href="{{ route('login') }}">login</a>
+                untuk memberikan ulasan.
+            </p>
+        @endauth
+
+    </div>
 </section>
+
+
 @endsection

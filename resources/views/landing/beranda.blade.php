@@ -1,866 +1,693 @@
+
 @extends('landing.layouts.app')
 
 @section('title', 'Beranda | Foodzy')
 
 @section('content')
-<section class="hero-section fix hero-style1 bg-cover" style="background-image: url({{ asset('{{ asset('assets/landing/landing/img/home-1/element/hero-bg1.jpg);') }}') }}">
-<div class="container">
-<div class="hero-content1 z-1 pt-100 text-center">
-<p class="fs-20 mb-lg-3 mb-2 text-white heading-font-bhalo wow fadeInUp" data-wow-delay="0.5s">Explore
-                    top-rated attractions, activities
-                    and more</p>
-<h2 class="mb-sm-4 mb-3 text-white heading-font-bhalo wow fadeInUp" data-wow-delay="0.7s">Fast Delivery.
-                    Zero Hassle.</h2>
-<div class="search-adjust1 bg-white rounded-pill d-flex align-items-center justify-content-between gap-2 max-w-750 mx-auto p-2 mb-md-5 mb-4 wow fadeInUp" data-wow-delay="0.8s">
-<form action="#" class="gap-2 d-flex align-items-center bg-white rounded-pill ps-4">
-<i class="fa-solid fa-location-dot"></i>
-<input class="fs-14 w-100 py-2 px-2 border-0" placeholder="Enter delivery address" type="text"/>
-</form>
-<div class="d-flex align-items-center gap-xl-4 gap-3">
-<div class="d-flex align-content-center gap-2 text-title fw-medium cursor-pointer">
-<i class="fa-solid fa-location-crosshairs"></i> <span class="d-sm-block fs-16 d-none fs-16 fw-medium text-title">Locate Me</span>
-</div>
-<button class="theme-btn py-2 px-3 fw-500 text-capitalize d-center gap-2 rounded-pill" type="submit">
-<i class="fa-solid fa-magnifying-glass fs-14"></i> <span class="d-sm-block text-capitalize d-none fs-16 fw-semibold text-white">Search</span>
-</button>
-</div>
-</div>
-<div class="hero-menu-wrap flex-wrap max-w-750 mx-auto d-flex justify-content-md-between justify-content-center gap-3 pt-3">
-<div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown" data-wow-delay="0.5s">
-<a class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white" href="{{ url('/menu') }}">
-<img alt="icon" class="rounded-3 icon" height="60" src="{{ asset('assets/landing/img/home-1/menu-l1.png') }}" width="60"/>
-</a>
-<h6 class="text-white pt-1"><a class="text-white" href="{{ url('/menu') }}">Burger</a></h6>
-</div>
-<div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown" data-wow-delay="0.6s">
-<a class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white" href="{{ url('/menu') }}">
-<img alt="icon" class="rounded-3 icon" height="60" src="{{ asset('assets/landing/img/home-1/menu-l2.png') }}" width="60"/>
-</a>
-<h6 class="text-white pt-1"><a class="text-white" href="{{ url('/menu') }}">Pasta</a></h6>
-</div>
-<div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown" data-wow-delay="0.7s">
-<a class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white" href="{{ url('/menu') }}">
-<img alt="icon" class="rounded-3 icon" height="60" src="{{ asset('assets/landing/img/home-1/menu-l3.png') }}" width="60"/>
-</a>
-<h6 class="text-white pt-1"><a class="text-white" href="{{ url('/menu') }}">Salad</a></h6>
-</div>
-<div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown" data-wow-delay="0.8s">
-<a class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white" href="{{ url('/menu') }}">
-<img alt="icon" class="rounded-3 icon" height="60" src="{{ asset('assets/landing/img/home-1/menu-l4.png') }}" width="60"/>
-</a>
-<h6 class="text-white pt-1"><a class="text-white" href="{{ url('/menu') }}">Pizza</a></h6>
-</div>
-<div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown" data-wow-delay="0.9s">
-<a class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white" href="{{ url('/menu') }}">
-<img alt="icon" class="rounded-3 icon" height="60" src="{{ asset('assets/landing/img/home-1/menu-l5.png') }}" width="60"/>
-</a>
-<h6 class="text-white pt-1"><a class="text-white" href="{{ url('/menu') }}">Sandwich</a></h6>
-</div>
-<div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown" data-wow-delay="1s">
-<a class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white" href="{{ url('/menu') }}">
-<img alt="icon" class="rounded-3 icon" height="60" src="{{ asset('assets/landing/img/home-1/menu-l6.png') }}" width="60"/>
-</a>
-<h6 class="text-white pt-1"><a class="text-white" href="{{ url('/menu') }}">Fried Rice</a>
-</h6>
-</div>
-</div>
-</div>
-</div>
-<img alt="img" class="hero1-shape-start position-absolute" src="{{ asset('assets/landing/img/home-1/home-shape-start.png') }}"/>
-<img alt="img" class="hero1-shape-end position-absolute d-sm-block d-none" src="{{ asset('assets/landing/img/home-1/home-shape-end.png') }}"/>
+
+<style>
+    /* ==============================
+       HERO FOODZY
+    ============================== */
+    .foodzy-hero {
+        position: relative;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .foodzy-hero .hero-content1 {
+        padding-top: 100px;
+        padding-bottom: 90px;
+    }
+
+    .foodzy-search {
+        max-width: 750px;
+        width: 100%;
+    }
+
+    /* KATEGORI HERO */
+    .foodzy-hero-categories {
+        width: 100%;
+        max-width: 650px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 30px;
+        align-items: start;
+        justify-content: center;
+    }
+
+    .foodzy-hero-category {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .foodzy-category-icon {
+        width: 110px;
+        height: 110px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 50%;
+        padding: 7px;
+        background: #fff;
+        display: block;
+    }
+
+    .foodzy-hero-category h6 {
+        width: 100%;
+        min-height: 48px;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        line-height: 1.4;
+        font-size: 17px;
+        font-weight: 600;
+    }
+
+    .foodzy-hero-category h6 a {
+        color: #fff;
+        text-decoration: none;
+    }
+
+    /* ==============================
+       PILIHAN KATEGORI
+    ============================== */
+    .foodzy-category-card {
+        position: relative;
+        min-height: 300px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        border-radius: 18px;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        transition: transform .3s ease;
+    }
+
+    .foodzy-category-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .foodzy-category-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            90deg,
+            rgba(0, 0, 0, .78),
+            rgba(0, 0, 0, .30)
+        );
+    }
+
+    .foodzy-category-card .cont {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        padding: 15px !important;
+    }
+
+    .foodzy-category-card h3,
+    .foodzy-category-card p,
+    .foodzy-category-card span {
+        color: #fff !important;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, .5);
+    }
+
+    .foodzy-category-card h3 {
+        line-height: 1.2;
+    }
+
+    .foodzy-category-card p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    /* ==============================
+       MENU FOODZY
+    ============================== */
+    .foodzy-menu-card {
+        height: 100%;
+        overflow: hidden;
+        border: 1px solid #eeeeee;
+        border-radius: 14px;
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .foodzy-menu-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, .09);
+    }
+
+    .foodzy-menu-image-wrap {
+        width: 100%;
+        height: 190px;
+        overflow: hidden;
+        background: #f5f5f5;
+        flex-shrink: 0;
+    }
+
+    .foodzy-menu-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        transition: transform .4s ease;
+    }
+
+    .foodzy-menu-card:hover .foodzy-menu-image {
+        transform: scale(1.05);
+    }
+
+    .foodzy-menu-content {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 18px;
+    }
+
+    .foodzy-menu-description {
+        min-height: 44px;
+        line-height: 1.5;
+    }
+
+    .foodzy-price {
+        color: #f58220;
+    }
+
+    /* ==============================
+       KENAPA MEMILIH FOODZY
+    ============================== */
+    .foodzy-info-card {
+        height: 100%;
+        overflow: hidden;
+        border-radius: 14px;
+        background: #ffffff;
+        border: 1px solid #eeeeee;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .foodzy-info-image {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+    }
+
+    .foodzy-info-card .cont {
+        flex: 1;
+        padding: 22px;
+    }
+
+    .foodzy-info-card .cont h5 {
+        color: #222;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    .foodzy-info-card .cont p {
+        color: #777;
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* ==============================
+       RESPONSIVE
+    ============================== */
+    @media (max-width: 767px) {
+        .foodzy-hero .hero-content1 {
+            padding-top: 70px;
+            padding-bottom: 65px;
+        }
+
+        .foodzy-hero-categories {
+            gap: 12px;
+        }
+
+        .foodzy-category-icon {
+            width: 82px;
+            height: 82px;
+        }
+
+        .foodzy-hero-category h6 {
+            font-size: 13px;
+            min-height: 42px;
+        }
+
+        .foodzy-category-card {
+            min-height: 260px;
+        }
+
+        .foodzy-menu-image-wrap {
+            height: 170px;
+        }
+
+        .foodzy-info-image {
+            height: 170px;
+        }
+    }
+</style>
+
+
+{{-- ==============================
+     HERO SECTION
+============================== --}}
+<section class="hero-section fix hero-style1 bg-cover foodzy-hero"
+    style="background-image: url('{{ asset('assets/landing/img/home-1/element/hero-bg1.jpg') }}');">
+
+    <div class="container">
+        <div class="hero-content1 z-1 text-center">
+
+            <p class="fs-20 mb-lg-3 mb-2 text-white heading-font-bhalo">
+                Selamat Datang di Foodzy
+            </p>
+
+            <h2 class="mb-sm-4 mb-3 text-white heading-font-bhalo">
+                Pesan Makanan Favoritmu.
+                <br>
+                Cepat dan Mudah!
+            </h2>
+
+            {{-- PENCARIAN MENU --}}
+            <div class="search-adjust1 bg-white rounded-pill d-flex align-items-center justify-content-between gap-2 foodzy-search mx-auto p-2 mb-md-5 mb-4">
+
+                <form action="{{ route('menu') }}"
+                    method="GET"
+                    class="gap-2 d-flex align-items-center bg-white rounded-pill ps-3 flex-grow-1">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        class="fs-14 w-100 py-2 px-2 border-0"
+                        type="search"
+                        name="search"
+                        placeholder="Cari makanan atau minuman..."
+                        value="{{ request('search') }}">
+
+                    <button class="theme-btn py-2 px-3 fw-500 text-capitalize d-center gap-2 rounded-pill"
+                        type="submit">
+                        <i class="fa-solid fa-magnifying-glass fs-14"></i>
+                        <span class="fs-16 fw-semibold text-white">Cari</span>
+                    </button>
+
+                </form>
+            </div>
+
+            {{-- KATEGORI FOODZY --}}
+            <div class="foodzy-hero-categories pt-3">
+
+                {{-- MAKANAN --}}
+                <div class="foodzy-hero-category">
+                    <a href="{{ route('menu') }}?category=Makanan">
+                        <img
+                            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300"
+                            alt="Kategori Makanan"
+                            class="foodzy-category-icon">
+                    </a>
+
+                    <h6>
+                        <a href="{{ route('menu') }}?category=Makanan">
+                            Makanan
+                        </a>
+                    </h6>
+                </div>
+
+                {{-- MINUMAN --}}
+                <div class="foodzy-hero-category">
+                    <a href="{{ route('menu') }}?category=Minuman">
+                        <img
+                            src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=300"
+                            alt="Kategori Minuman"
+                            class="foodzy-category-icon">
+                    </a>
+
+                    <h6>
+                        <a href="{{ route('menu') }}?category=Minuman">
+                            Minuman
+                        </a>
+                    </h6>
+                </div>
+
+                {{-- CEMILAN DAN DESSERT --}}
+                <div class="foodzy-hero-category">
+                    <a href="{{ route('menu') }}?category=Cemilan%20%26%20Dessert">
+                        <img
+                            src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=300"
+                            alt="Kategori Cemilan dan Dessert"
+                            class="foodzy-category-icon">
+                    </a>
+
+                    <h6>
+                        <a href="{{ route('menu') }}?category=Cemilan%20%26%20Dessert">
+                            Cemilan & Dessert
+                        </a>
+                    </h6>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <img alt="Foodzy"
+        class="hero1-shape-start position-absolute"
+        src="{{ asset('assets/landing/img/home-1/home-shape-start.png') }}">
+
+    <img alt="Foodzy"
+        class="hero1-shape-end position-absolute d-sm-block d-none"
+        src="{{ asset('assets/landing/img/home-1/home-shape-end.png') }}">
+
 </section>
+{{-- HERO SECTION END --}}
+
+
+{{-- ==============================
+     PILIHAN KATEGORI FOODZY
+============================== --}}
 <section class="offer-section position-relative pt-80 pb-80 fix">
-<div class="container">
-<div class="row g-4">
-<a class="col-sm-6 col-lg-4" href="{{ url('/kontak') }}">
-<div class="offer-card fix h-100 rounded-20 p-4 bg-cover wow fadeInUp" data-wow-delay="0.7s" style="background-image: url({{ asset('{{ asset('assets/landing/landing/img/home-1/offer-bg1.jpg);') }}') }}">
-<div class="cont p-2">
-<p class="theme2-bg fs-15 d-inline-block text-center rounded-pill py-1 px-3 text-black fw-semibold mb-3">
-                                10% Off: FEASTA10</p>
-<h3 class="text-uppercase lh-1 fs-30 heading-font-bhalo fw-bold mb-2">
-                                Tango <br/>
-                                Bruger
-                            </h3>
-<img alt="img" class="position-absolute bottom-0 end-0 float-bob-y me-3" src="{{ asset('assets/landing/img/home-1/offer-burger.png') }}"/>
-<img alt="img" src="{{ asset('assets/landing/img/home-1/text-price11.png') }}"/>
-</div>
-</div>
-</a>
-<a class="col-sm-6 col-lg-4" href="{{ url('/kontak') }}">
-<div class="offer-card fix text-center h-100 rounded-20 p-4 bg-cover wow fadeInUp" data-wow-delay="0.9s" style="background-image: url({{ asset('{{ asset('assets/landing/landing/img/home-1/offer-bg2.jpg);') }}') }}">
-<div class="cont p-2">
-<p class="theme2-bg fs-15 d-inline-block text-center rounded-pill py-1 px-3 text-black fw-semibold mb-3">
-                                15% off: BOGO-Mojo</p>
-<h3 class="text-uppercase lh-1 fs-30 heading-font-bhalo fw-bold mb-2">
-                                Creamy Pasta
-                            </h3>
-<img alt="img" src="{{ asset('assets/landing/img/home-1/text-price15.png') }}"/>
-</div>
-</div>
-</a>
-<a class="col-sm-12 col-md-6 col-lg-4" href="{{ url('/kontak') }}">
-<div class="offer-card z-1 fix h-100 position-relative rounded-20 p-4 bg-cover wow fadeInUp" data-wow-delay="1s" style="background-image: url({{ asset('{{ asset('assets/landing/landing/img/home-1/offer-bg3.png);') }}') }}">
-<div class="cont p-2">
-<p class="theme2-bg fs-15 d-inline-block text-center rounded-pill py-1 px-3 text-black fw-semibold mb-3">
-                                12%Off: FRIE12</p>
-<h3 class="text-uppercase lh-1 fs-30 heading-font-bhalo fw-bold mb-2">
-                                Cheesy <br/>
-                                Pizza!
-                            </h3>
-<img alt="img" src="{{ asset('assets/landing/img/home-1/text-price12.png') }}"/>
-</div>
-<img alt="img" class="ani-circle position-absolute cir36" src="{{ asset('assets/landing/img/home-1/offer-pizza.png') }}"/>
-</div>
-</a>
-</div>
-</div>
-</section>
-<section class="restaurant-section position-relative pb-80 fix">
-<div class="container">
-<div class="d-flex align-items-end justify-content-between gap-3 flex-wrap mb-30 pb-xl-0 pb-2">
-<div class="section-title-style1 wow fadeInRight" data-wow-delay="0.7s">
-<div class="d-flex flex-column gap-2">
-<h3 class="white-clr text-black fs-30 lh-1 fw-semibold">
-                            Most Visited Restaurants
-                        </h3>
-<span class="w-32px section-badge1"></span>
-</div>
-</div>
-<a class="theme-btn btn-outline-blak heading-font" href="{{ url('/menu') }}">
-                    See all Restaurant <i class="fa-solid fa-arrow-right"></i>
-</a>
-</div>
-<div class="row g-4">
-<div class="col-sm-6 col-lg-4 col-xl-3">
-<div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp" data-wow-delay="0.3s">
-<div class="thumb rounded-top-3 d-block position-relative">
-<img alt="img" class="w-100" src="{{ asset('assets/landing/img/home-1/restaurant-thumb1.jpg') }}"/>
-<div class="position-absolute start-0 bottom-0 mb-xxl-3 mb-2 ms-xxl-4 ms-xl-3 ms-2 top-badge bg6 fs-10 rounded-1 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1 z-1">
-<img alt="img" src="{{ asset('assets/landing/img/icons/top-badge.svg') }}"/> Top Rated
-                            </div>
-</div>
-<div class="position-absolute z-1 top-0 mt-xxl-4 mt-3 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-<img alt="img" src="{{ asset('assets/landing/img/icons/badge-off.svg') }}"/> Flat 15% Off
-                        </div>
-<div class="cont py-3 px-xxl-4 px-3">
-<div class="d-flex gap-2 align-items-center mb-1">
-<div class="d-flex align-items-center gap-1 fs-14 text-clr">
-<div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px"><i class="fa-solid fa-star"></i></div><span><span class="text-black">4.8</span> (32)</span>
-</div>
-<span class="" style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-<div class="d-flex align-items-center gap-1 fs-14 text-clr">
-<i class="fa-regular fa-clock"></i> 20-30 mins
-                                </div>
-</div>
-<h6 class="mb-2"><a class="text-black link-effect" data-bs-target="#exampleModal" data-bs-toggle="modal" href="{{ url('/menu') }}">Burger
-                                    Express</a>
-</h6>
-<p class="d-block text-clr fs-15 mb-2 lh-1">Rice, Chicken</p>
-<div class="d-flex align-items-center gap-2 fs-14 text-clr">
-<i class="fa-solid fa-location-dot"></i> 6391 Elgin St. Celina
-                            </div>
-</div>
-</div>
-</div>
-<div class="col-sm-6 col-lg-4 col-xl-3">
-<div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp" data-wow-delay="0.5s">
-<div class="thumb rounded-top-3 d-block position-relative">
-<img alt="img" class="w-100" src="{{ asset('assets/landing/img/home-1/restaurant-thumb2.jpg') }}"/>
-<div class="position-absolute start-0 bottom-0 mb-xxl-3 mb-2 ms-xxl-4 ms-xl-3 ms-2 top-badge bg6 fs-10 rounded-1 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1 z-1">
-<img alt="img" src="{{ asset('assets/landing/img/icons/top-badge.svg') }}"/> Top Rated
-                            </div>
-</div>
-<div class="position-absolute z-1 top-0 mt-xxl-4 mt-3 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-<img alt="img" src="{{ asset('assets/landing/img/icons/badge-off.svg') }}"/> Flat 15% Off
-                        </div>
-<div class="cont py-3 px-xxl-4 px-3">
-<div class="d-flex gap-2 align-items-center mb-1">
-<div class="d-flex align-items-center gap-1 fs-14 text-clr">
-<div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px">
-<i class="fa-solid fa-star"></i>
-</div>
-<span>
-<span class="text-black">4.8</span>
-                                        (32)
-                                    </span>
-</div>
-<span class="" style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-<div class="d-flex align-items-center gap-1 fs-14 text-clr">
-<i class="fa-regular fa-clock"></i> 20-30 mins
-                                </div>
-</div>
-<h6 class="mb-2"><a class="text-black link-effect" data-bs-target="#exampleModal" data-bs-toggle="modal" href="{{ url('/menu') }}">north Wind
-                                    Restaurant</a></h6>
-<p class="d-block text-clr fs-15 mb-2 lh-1">Rice, Chicken</p>
-<div class="d-flex align-items-center gap-2 fs-14 text-clr">
-<i class="fa-solid fa-location-dot"></i> 6391 Elgin St. Celina
-                            </div>
-</div>
-</div>
-</div>
-<div class="col-sm-6 col-lg-4 col-xl-3">
-<div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp" data-wow-delay="0.6s">
-<div class="thumb rounded-top-3 d-block position-relative">
-<img alt="img" class="w-100" src="{{ asset('assets/landing/img/home-1/restaurant-thumb3.jpg') }}"/>
-<div class="position-absolute start-0 bottom-0 mb-xxl-3 mb-2 ms-xxl-4 ms-xl-3 ms-2 top-badge bg6 fs-10 rounded-1 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1 z-1">
-<img alt="img" src="{{ asset('assets/landing/img/icons/top-badge.svg') }}"/> Top Rated
-                            </div>
-</div>
-<div class="position-absolute z-1 top-0 mt-xxl-4 mt-3 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-<img alt="img" src="{{ asset('assets/landing/img/icons/badge-off.svg') }}"/> Flat 15% Off
-                        </div>
-<div class="cont py-3 px-xxl-4 px-3">
-<div class="d-flex gap-2 align-items-center mb-1">
-<div class="d-flex align-items-center gap-1 fs-14 text-clr">
-<div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px">
-<i class="fa-solid fa-star"></i>
-</div>
-<span>
-<span class="text-black">4.8</span>
-                                        (32)
-                                    </span>
-</div>
-<span class="" style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-<div class="d-flex align-items-center gap-1 fs-14 text-clr">
-<i class="fa-regular fa-clock"></i> 20-30 mins
-                                </div>
-</div>
-<h6 class="mb-2"><a class="text-black link-effect" data-bs-target="#exampleModal" data-bs-toggle="modal" href="{{ url('/menu') }}">KFG Cafe
-                                    Shop</a>
-</h6>
-<p class="d-block text-clr fs-15 mb-2 lh-1">Rice, Chicken</p>
-<div class="d-flex align-items-center gap-2 fs-14 text-clr">
-<i class="fa-solid fa-location-dot"></i> 6391 Elgin St. Celina
-                            </div>
-</div>
-</div>
-</div>
-<div class="col-sm-6 col-lg-4 col-xl-3">
-<div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp" data-wow-delay="0.7s">
-<div class="thumb rounded-top-3 d-block position-relative">
-<img alt="img" class="w-100" src="{{ asset('assets/landing/img/home-1/restaurant-thumb4.jpg') }}"/>
-<div class="position-absolute start-0 bottom-0 mb-xxl-3 mb-2 ms-xxl-4 ms-xl-3 ms-2 top-badge bg6 fs-10 rounded-1 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1 z-1">
-<img alt="img" src="{{ asset('assets/landing/img/icons/top-badge.svg') }}"/> Top Rated
-                            </div>
-</div>
-<div class="position-absolute z-1 top-0 mt-xxl-4 mt-3 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-<img alt="img" src="{{ asset('assets/landing/img/icons/badge-off.svg') }}"/> Flat 15% Off
-                        </div>
-<div class="cont py-3 px-xxl-4 px-3">
-<div class="d-flex gap-2 align-items-center mb-1">
-<div class="d-flex align-items-center gap-1 fs-14 text-clr">
-<div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px">
-<i class="fa-solid fa-star"></i>
-</div>
-<span>
-<span class="text-black">4.8</span>
-                                        (32)
-                                    </span>
-</div>
-<span class="" style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-<div class="d-flex align-items-center gap-1 fs-14 text-clr">
-<i class="fa-regular fa-clock"></i> 20-30 mins
-                                </div>
-</div>
-<h6 class="mb-2"><a class="text-black link-effect" data-bs-target="#exampleModal" data-bs-toggle="modal" href="{{ url('/menu') }}">Food
-                                    Station99</a>
-</h6>
-<p class="d-block text-clr fs-15 mb-2 lh-1">Rice, Chicken</p>
-<div class="d-flex align-items-center gap-2 fs-14 text-clr">
-<i class="fa-solid fa-location-dot"></i> 6391 Elgin St. Celina
-                            </div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="restaurant-section position-relative pb-80 fix">
-<div class="container">
-<div class="d-flex align-items-end justify-content-between gap-3 flex-wrap mb-30 pb-xl-0 pb-2">
-<div class="section-title-style1">
-<div class="d-flex flex-column gap-2">
-<h3 class="wow fadeInRight white-clr text-black fs-30 lh-1 fw-semibold" data-wow-delay=".3s">
-                            Super Delicious Deals
-                        </h3>
-<span class="w-32px section-badge1"></span>
-</div>
-</div>
-<div class="d-flex align-items-center gap-1">
-<button class="theme-btn p-0 w-40px h-40px d-center btn-outline-blak array-prev" type="button">
-<i class="fa-solid fa-arrow-left"></i>
-</button>
-<button class="theme-btn p-0 w-40px h-40px d-center btn-outline-blak array-next" type="button">
-<i class="fa-solid fa-arrow-right"></i>
-</button>
-</div>
-</div>
-<div class="swiper superDeals-slider">
-<div class="swiper-wrapper">
-<div class="swiper-slide">
-<div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp" data-wow-delay="0.3s">
-<div class="thumb rounded-top-3 d-block position-relative">
-<img alt="img" class="w-100" src="{{ asset('assets/landing/img/home-1/super-deals1.jpg') }}"/>
-</div>
-<div class="position-absolute z-1 top-0 mt-xxl-4 mt-3 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-<img alt="img" src="{{ asset('assets/landing/img/icons/badge-off.svg') }}"/> BOGO
-                            </div>
-<div class="position-absolute z-1 top-0 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1" style="margin-top: 54px;">
-<img alt="img" src="{{ asset('assets/landing/img/icons/badge-off.svg') }}"/> Flat 15% Off
-                            </div>
-<div class="cont py-3 px-xxl-4 px-3">
-<div class="d-flex gap-2 align-items-center mb-1">
-<div class="d-flex align-items-center gap-1 fs-14 text-clr">
-<div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px"><i class="fa-solid fa-star"></i></div> <span><span class="text-black">4.8</span> (32)</span>
-</div>
-<span class="" style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-<div class="d-flex align-items-center gap-1 fs-14 text-clr">
-<i class="fa-regular fa-clock"></i> 20-30 mins
-                                    </div>
-</div>
-<h6 class="mb-2"><a class="text-black link-effect" data-bs-target="#exampleModal" data-bs-toggle="modal" href="{{ url('/menu') }}">Oven
-                                        Baked
-                                        Pasta</a>
-</h6>
-<p class="d-block text-clr fs-15 mb-2 lh-1">Rice, Chicken</p>
-<div class="d-flex align-items-center gap-2 fs-14 text-clr">
-<i class="fa-solid fa-location-dot"></i> 6391 Elgin St. Celina
-                                </div>
-</div>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp" data-wow-delay="0.3s">
-<div class="thumb rounded-top-3 d-block position-relative">
-<img alt="img" class="w-100" src="{{ asset('assets/landing/img/home-1/super-deals2.jpg') }}"/>
-<div class="position-absolute start-0 bottom-0 mb-xxl-3 mb-2 ms-xxl-4 ms-xl-3 ms-2 top-badge bg6 fs-10 rounded-1 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1 z-1">
-<img alt="img" src="{{ asset('assets/landing/img/icons/top-badge.svg') }}"/> Top Rated
-                                </div>
-</div>
-<div class="position-absolute z-1 top-0 mt-xxl-4 mt-3 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-<img alt="img" src="{{ asset('assets/landing/img/icons/badge-off.svg') }}"/> BOGOBuy 1 Get 2
-                            </div>
-<div class="position-absolute z-1 top-0 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1" style="margin-top: 54px;">
-<img alt="img" src="{{ asset('assets/landing/img/icons/badge-off.svg') }}"/> Flat 15% Off
-                            </div>
-<div class="cont py-3 px-xxl-4 px-3">
-<div class="d-flex gap-2 align-items-center mb-1">
-<div class="d-flex align-items-center gap-1 fs-14 text-clr">
-<div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px"><i class="fa-solid fa-star"></i></div> <span><span class="text-black">4.8</span>
-                                            (32)</span>
-</div>
-<span class="" style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-<div class="d-flex align-items-center gap-1 fs-14 text-clr">
-<i class="fa-regular fa-clock"></i> 20-30 mins
-                                    </div>
-</div>
-<h6 class="mb-2"><a class="text-black link-effect" data-bs-target="#exampleModal" data-bs-toggle="modal" href="{{ url('/menu') }}">
-                                        Cheshunt Salad</a>
-</h6>
-<p class="d-block text-clr fs-15 mb-2 lh-1">Rice, Chicken</p>
-<div class="d-flex align-items-center gap-2 fs-14 text-clr">
-<i class="fa-solid fa-location-dot"></i> 6391 Elgin St. Celina
-                                </div>
-</div>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp" data-wow-delay="0.3s">
-<div class="thumb rounded-top-3 d-block position-relative">
-<img alt="img" class="w-100" src="{{ asset('assets/landing/img/home-1/super-deals3.jpg') }}"/>
-<div class="position-absolute start-0 bottom-0 mb-xxl-3 mb-2 ms-xxl-4 ms-xl-3 ms-2 top-badge bg6 fs-10 rounded-1 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1 z-1">
-<img alt="img" src="{{ asset('assets/landing/img/icons/top-badge.svg') }}"/> Top Rated
-                                </div>
-</div>
-<div class="position-absolute z-1 top-0 mt-xxl-4 mt-3 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-<img alt="img" src="{{ asset('assets/landing/img/icons/badge-off.svg') }}"/> BOGO
-                            </div>
-<div class="position-absolute z-1 top-0 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1" style="margin-top: 54px;">
-<img alt="img" src="{{ asset('assets/landing/img/icons/badge-off.svg') }}"/> Flat 15% Off
-                            </div>
-<div class="cont py-3 px-xxl-4 px-3">
-<div class="d-flex gap-2 align-items-center mb-1">
-<div class="d-flex align-items-center gap-1 fs-14 text-clr">
-<div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px"><i class="fa-solid fa-star"></i></div> <span><span class="text-black">4.8</span>
-                                            (32)</span>
-</div>
-<span class="" style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-<div class="d-flex align-items-center gap-1 fs-14 text-clr">
-<i class="fa-regular fa-clock"></i> 20-30 mins
-                                    </div>
-</div>
-<h6 class="mb-2"><a class="text-black link-effect" data-bs-target="#exampleModal" data-bs-toggle="modal" href="{{ url('/menu') }}">
-                                        Smoky Sandwich</a>
-</h6>
-<p class="d-block text-clr fs-15 mb-2 lh-1">Rice, Chicken</p>
-<div class="d-flex align-items-center gap-2 fs-14 text-clr">
-<i class="fa-solid fa-location-dot"></i> 6391 Elgin St. Celina
-                                </div>
-</div>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp" data-wow-delay="0.3s">
-<div class="thumb rounded-top-3 d-block position-relative">
-<img alt="img" class="w-100" src="{{ asset('assets/landing/img/home-1/super-deals4.jpg') }}"/>
-<div class="position-absolute start-0 bottom-0 mb-xxl-3 mb-2 ms-xxl-4 ms-xl-3 ms-2 top-badge bg6 fs-10 rounded-1 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1 z-1">
-<img alt="img" src="{{ asset('assets/landing/img/icons/top-badge.svg') }}"/> Top Rated
-                                </div>
-</div>
-<div class="position-absolute z-1 top-0 mt-xxl-4 mt-3 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-<img alt="img" src="{{ asset('assets/landing/img/icons/badge-off.svg') }}"/> Buy 1 Get 2
-                            </div>
-<div class="position-absolute z-1 top-0 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1" style="margin-top: 54px;">
-<img alt="img" src="{{ asset('assets/landing/img/icons/badge-off.svg') }}"/> Flat 10% Off
-                            </div>
-<div class="cont py-3 px-xxl-4 px-3">
-<div class="d-flex gap-2 align-items-center mb-1">
-<div class="d-flex align-items-center gap-1 fs-14 text-clr">
-<div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px"><i class="fa-solid fa-star"></i></div> <span><span class="text-black">4.8</span>
-                                            (32)</span>
-</div>
-<span class="" style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-<div class="d-flex align-items-center gap-1 fs-14 text-clr">
-<i class="fa-regular fa-clock"></i> 20-30 mins
-                                    </div>
-</div>
-<h6 class="mb-2"><a class="text-black link-effect" data-bs-target="#exampleModal" data-bs-toggle="modal" href="{{ url('/menu') }}">
-                                        The BBQ Chicken Burger</a>
-</h6>
-<p class="d-block text-clr fs-15 mb-2 lh-1">Rice, Chicken</p>
-<div class="d-flex align-items-center gap-2 fs-14 text-clr">
-<i class="fa-solid fa-location-dot"></i> 6391 Elgin St. Celina
-                                </div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="restaurant-near-section position-relative pt-80 pb-80 fix">
-<div class="container">
-<div class="d-flex align-items-end justify-content-between gap-3 flex-wrap mb-30 pb-xl-0 pb-2">
-<div class="section-title-style1">
-<div class="d-flex flex-column gap-2">
-<h3 class="wow fadeInUp white-clr text-black fs-30 lh-1 fw-semibold" data-wow-delay=".3s">
-                            Restaurant Near at you
-                        </h3>
-<span class="w-32px section-badge1"></span>
-</div>
-</div>
-<a class="theme-btn btn-outline-blak heading-font" href="{{ url('/menu') }}">
-                    See all Menu <i class="fa-solid fa-arrow-right"></i>
-</a>
-</div>
-<div class="row g-4">
-<div class="col-sm-6 col-lg-3 col-xl-3">
-<div class="restaurant-card fix position-relative card-scale rounded-12 wow fadeInUp" data-wow-delay="0.3s">
-<div class="thumb thumb-overlay d-block position-relative">
-<img alt="img" class="w-100" src="{{ asset('assets/landing/img/home-1/near1.jpg') }}"/>
-<div class="con z-2 position-absolute bottom-0 start-0 mb-30 ms-30">
-<h5 class="mb-3">
-<a class="text-white link-effect" href="{{ url('/menu') }}">California</a>
-</h5>
-<div class="theme-bg rounded py-1 px-3 fs-14 text-white">
-                                    25 Restaurants
-                                </div>
-</div>
-</div>
-</div>
-</div>
-<div class="col-sm-6 col-lg-3 col-xl-3">
-<div class="restaurant-card fix position-relative card-scale rounded-12 wow fadeInUp" data-wow-delay="0.5s">
-<div class="thumb thumb-overlay d-block position-relative">
-<img alt="img" class="w-100" src="{{ asset('assets/landing/img/home-1/near2.jpg') }}"/>
-<div class="con z-2 position-absolute bottom-0 start-0 mb-30 ms-30">
-<h5 class="mb-3">
-<a class="text-white link-effect" href="{{ url('/menu') }}">Indonesia</a>
-</h5>
-<div class="theme-bg rounded py-1 px-3 fs-14 text-white">
-                                    25 Restaurants
-                                </div>
-</div>
-</div>
-</div>
-</div>
-<div class="col-sm-6 col-lg-3 col-xl-3">
-<div class="restaurant-card fix position-relative card-scale rounded-12 wow fadeInUp" data-wow-delay="0.7s">
-<div class="thumb thumb-overlay d-block position-relative">
-<img alt="img" class="w-100" src="{{ asset('assets/landing/img/home-1/near3.jpg') }}"/>
-<div class="con z-2 position-absolute bottom-0 start-0 mb-30 ms-30">
-<h5 class="mb-3">
-<a class="text-white link-effect" href="{{ url('/menu') }}">Thailand</a>
-</h5>
-<div class="theme-bg rounded py-1 px-3 fs-14 text-white">
-                                    25 Restaurants
-                                </div>
-</div>
-</div>
-</div>
-</div>
-<div class="col-sm-6 col-lg-3 col-xl-3">
-<div class="restaurant-card fix position-relative card-scale rounded-12 wow fadeInUp" data-wow-delay="0.9s">
-<div class="thumb thumb-overlay d-block position-relative">
-<img alt="img" class="w-100" src="{{ asset('assets/landing/img/home-1/near4.jpg') }}"/>
-<div class="con z-2 position-absolute bottom-0 start-0 mb-30 ms-30">
-<h5 class="mb-3">
-<a class="text-white link-effect" href="{{ url('/menu') }}">Bangkok</a>
-</h5>
-<div class="theme-bg rounded py-1 px-3 fs-14 text-white">
-                                    25 Restaurants
-                                </div>
-</div>
-</div>
-</div>
-</div>
-<div class="col-md-6 col-lg-6">
-<div class="restaurant-card fix position-relative card-scale rounded-12 wow fadeInUp" data-wow-delay="1s">
-<div class="thumb thumb-overlay d-block position-relative">
-<img alt="img" class="w-100" src="{{ asset('assets/landing/img/home-1/near5.jpg') }}"/>
-<div class="con z-2 position-absolute bottom-0 start-0 mb-30 ms-30">
-<h5 class="mb-3">
-<a class="text-white link-effect" href="{{ url('/menu') }}">Chiang Mai</a>
-</h5>
-<div class="theme-bg rounded py-1 px-3 fs-14 text-white">
-                                    25 Restaurants
-                                </div>
-</div>
-</div>
-</div>
-</div>
-<div class="col-md-6 col-lg-6">
-<div class="restaurant-card fix position-relative card-scale rounded-12 wow fadeInUp" data-wow-delay="0.7s">
-<div class="thumb thumb-overlay d-block position-relative">
-<img alt="img" class="w-100" src="{{ asset('assets/landing/img/home-1/near6.jpg') }}"/>
-<div class="con z-2 position-absolute bottom-0 start-0 mb-30 ms-30">
-<h5 class="mb-3">
-<a class="text-white link-effect" href="{{ url('/menu') }}">Phuket</a>
-</h5>
-<div class="theme-bg rounded py-1 px-3 fs-14 text-white">
-                                    25 Restaurants
-                                </div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="big-burger-section position-relative section-padding fix bg-cover" style="background-image: url({{ asset('{{ asset('assets/landing/landing/img/home-1/big-burger-bg.jpg); background-attachment: fixed;') }}') }}">
-<div class="container pt-xl-5">
-<div class="row g-4">
-<div class="col-lg-6">
-<div class="big-burger-thumb position-relative">
-<img alt="img" class="w-100 wow fadeInUp" src="{{ asset('assets/landing/img/home-1/big-burger.png') }}"/>
-<!----- price -->
-<img alt="img" class="position-absolute end-0 top-0 me-30 price" src="{{ asset('assets/landing/img/home-1/price-bik-burger.png') }}"/>
-</div>
-</div>
-<div class="col-lg-6">
-<div class="big-burger-content">
-<div class="d-flex gap-1 flex-column mb-xl-3 mb-lg-3 mb-2">
-<h2 class="text-white heading-font-edensor position-relative">
-                                Big Burger
-                            </h2>
-<h2 class="text-white heading-font-edensor">Cheese</h2>
-</div>
-<a class="theme-btn btn-outline-white heading-font" href="{{ url('/kontak') }}">
-                            See Details &amp; Offers <i class="fa-solid fa-arrow-right"></i>
-</a>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="popular-section position-relative pt-80 pb-80 fix">
-<div class="container">
-<div class="row g-4">
-<div class="col-xl-8 col-lg-8">
-<div class="d-flex align-items-end justify-content-between gap-3 flex-wrap mb-30 pb-xl-2 pb-2">
-<div class="section-title-style1">
-<div class="d-flex flex-column gap-2">
-<h3 class="wow fadeInUp white-clr text-black fs-30 lh-1 fw-semibold" data-wow-delay=".3s">
-                                    Most Popular Items
-                                </h3>
-<span class="w-32px section-badge1"></span>
-</div>
-</div>
-<a class="theme-btn btn-outline-blak heading-font" href="{{ url('/kategori') }}">
-                            See all Menu <i class="fa-solid fa-arrow-right"></i>
-</a>
-</div>
-<div class="row g-3">
-<div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
-<div class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
-<div class="cont">
-<h6 class="mb-lg-1 mb-1"><a class="link-effect" href="{{ url('/menu') }}">Breakfast Grilled
-                                            Platter</a></h6>
-<p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">Consists of grilled grilled
-                                        mushroom, fried egg...</p>
-<h6 class="theme-clr fs-16 fw-bold">$15.00</h6>
-</div>
-<div class="thumb rounded-2 position-relative w-90px h-90px">
-<img alt="img" class="rounded-2" height="90" src="{{ asset('assets/landing/img/home-1/popular-items1.jpg') }}" width="90"/>
-<a class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14" href="{{ url('/menu') }}">
-<i class="fa-solid fa-plus"></i>
-</a>
-</div>
-</div>
-</div>
-<div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-<div class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
-<div class="cont">
-<h6 class="mb-lg-1 mb-1"><a class="link-effect" href="{{ url('/menu') }}">Appetizer</a></h6>
-<p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">Consists of grilled grilled
-                                        mushroom, fried egg...</p>
-<h6 class="theme-clr fs-16 fw-bold">$19.00</h6>
-</div>
-<div class="thumb rounded-2 position-relative w-90px h-90px">
-<img alt="img" class="rounded-2" height="90" src="{{ asset('assets/landing/img/home-1/popular-items2.jpg') }}" width="90"/>
-<a class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14" href="{{ url('/menu') }}">
-<i class="fa-solid fa-plus"></i>
-</a>
-</div>
-</div>
-</div>
-<div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
-<div class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
-<div class="cont">
-<h6 class="mb-lg-1 mb-1"><a class="link-effect" href="{{ url('/menu') }}">Chicken
-                                            Somucha</a></h6>
-<p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">Consists of grilled grilled
-                                        mushroom, fried egg...</p>
-<h6 class="theme-clr fs-16 fw-bold">$11.00</h6>
-</div>
-<div class="thumb rounded-2 position-relative w-90px h-90px">
-<img alt="img" class="rounded-2" height="90" src="{{ asset('assets/landing/img/home-1/popular-items3.jpg') }}" width="90"/>
-<a class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14" href="{{ url('/menu') }}">
-<i class="fa-solid fa-plus"></i>
-</a>
-</div>
-</div>
-</div>
-<div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-<div class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
-<div class="cont">
-<h6 class="mb-lg-1 mb-1"><a class="link-effect" href="{{ url('/menu') }}">Peri
-                                            Peri Pasta</a></h6>
-<p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">Consists of grilled grilled
-                                        mushroom, fried egg...</p>
-<h6 class="theme-clr fs-16 fw-bold">$11.00</h6>
-</div>
-<div class="thumb rounded-2 position-relative w-90px h-90px">
-<img alt="img" class="rounded-2" height="90" src="{{ asset('assets/landing/img/home-1/popular-items4.jpg') }}" width="90"/>
-<a class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14" href="{{ url('/menu') }}">
-<i class="fa-solid fa-plus"></i>
-</a>
-</div>
-</div>
-</div>
-<div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.6s">
-<div class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
-<div class="cont">
-<h6 class="mb-lg-1 mb-1"><a class="link-effect" href="{{ url('/menu') }}">Hot
-                                            Chocolate Coffee</a>
-</h6>
-<p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">Consists of grilled grilled
-                                        mushroom, fried egg...</p>
-<h6 class="theme-clr fs-16 fw-bold">$11.00</h6>
-</div>
-<div class="thumb rounded-2 position-relative w-90px h-90px">
-<img alt="img" class="rounded-2" height="90" src="{{ asset('assets/landing/img/home-1/popular-items5.jpg') }}" width="90"/>
-<a class="w-28px h-28px z-1 card-effect position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14" href="{{ url('/menu') }}">
-<i class="fa-solid fa-plus"></i>
-</a>
-</div>
-</div>
-</div>
-<div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
-<div class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
-<div class="cont">
-<h6 class="mb-lg-1 mb-1"><a class="link-effect" href="{{ url('/menu') }}">Mixed
-                                            Fruits Salad</a>
-</h6>
-<p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">Consists of grilled grilled
-                                        mushroom, fried egg...</p>
-<h6 class="theme-clr fs-16 fw-bold">$11.00</h6>
-</div>
-<div class="thumb rounded-2 position-relative w-90px h-90px">
-<img alt="img" class="rounded-2" height="90" src="{{ asset('assets/landing/img/home-1/popular-items6.jpg') }}" width="90"/>
-<a class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14" href="{{ url('/menu') }}">
-<i class="fa-solid fa-plus"></i>
-</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="col-xl-4 col-lg-4">
-<div class="popular-thumb-most position-relative rounded-20 overflow-hidden h-100">
-<img alt="img" class="w-100" src="{{ asset('assets/landing/img/home-1/popular-price.jpg') }}"/>
-<div class="price-badge position-absolute top-0 start-0 ms-2 mt-5 pt-5">
-<img alt="img" src="{{ asset('assets/landing/img/home-1/price-badge-black.png') }}"/>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="app-section position-relative py-lg-0 py-5 fix bg-cover" style="background-image: url({{ asset('{{ asset('assets/landing/landing/img/apps-bg.jpg);') }}') }}">
-<div class="container position-relative py-lg-5">
-<div class="row g-4 align-items-center justify-content-between py-5">
-<div class="col-lg-5 col-md-6">
-<h3 class="text-white mb-lg-3 mb-2 fw-semibold wow fadeInUp" data-wow-delay="0.3s">Download the app
-                    </h3>
-<h2 class="text-white mb-30 fw-light wow fadeInUp" data-wow-delay="0.4s">
-                        Get <strong class="fw-bold">20% Discount</strong> of
-                        your First Order
-                    </h2>
-<div class="d-flex align-items-center gap-xl-3 gap-2 wow fadeInUp" data-wow-delay="0.5s">
-<img alt="img" src="{{ asset('assets/landing/img/google.png') }}"/>
-<img alt="img" src="{{ asset('assets/landing/img/app-store.png') }}"/>
-</div>
-</div>
-<div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.6s">
-<div class="app-thumb1" style="margin-bottom: -140px;">
-<img alt="" src="{{ asset('assets/landing/img/apps.png') }}"/>
-</div>
-</div>
-</div>
-</div>
-<img alt="img" class="app-buger position-absolute bounce-x" src="{{ asset('assets/landing/img/fresh-beef.png') }}"/>
-</section>
-<section class="blog-section section-bg2 pt-100 pb-100">
-<div class="container">
-<div class="section-title-style1 mx-auto mb-40 max-w-450 text-center">
-<h3 class="wow fadeInUp mb-sm-3 fw-bold mb-2 white-clr text-black fs-30 lh-1 fw-semibold text-capitalize" data-wow-delay=".3s">
-                    Latest blog posts
+
+    <div class="container">
+
+        <div class="section-title-style1 mb-30">
+            <div class="d-flex flex-column gap-2">
+                <h3 class="text-black fs-30 lh-1 fw-semibold">
+                    Pilihan Kategori Foodzy
                 </h3>
-<p class="fs-16 wow fadeInUp" data-wow-delay="0.5s">dolor sit amet consectetur. Massa a of est sit
-                    commodo
-                    convallis auctor aliquet ready works</p>
-</div>
-<div class="row g-md-4 g-4">
-<div class="col-sm-6 col-lg-4">
-<div class="blog-single-item card-effect position-relative rounded-16 overflow-hidden wow fadeInUp" data-wow-delay=".4s">
-<div class="thumb d-block w-100 overflow-hidden">
-<img alt="img" class="w-100 overflow-hidden" src="{{ asset('assets/landing/img/home-1/blog1.png') }}"/>
-</div>
-<div class="content position-absolute bottom-0 z-1 bg-white rounded-12 p-lg-4 p-3 mb-3" style="width: 90%; left: 50%; transform: translateX(-50%);">
-<div class="p-xxl-2">
-<ul class="blog-admin mb-1 d-flex align-items-center gap-2">
-<li class="d-flex align-items-center gap-2 text-clr">
-<i class="fa-regular fa-calendar text-clr"></i> 25 May, 2025 / Food
-                                    </li>
-</ul>
-<h4>
-<a class="fw-semibold lh-base" href="{{ url('/ulasan') }}">
-                                        Chef’s specialty Food for
-                                        personal and all staff
-                                    </a>
-</h4>
-</div>
-</div>
-</div>
-</div>
-<div class="col-sm-6 col-lg-4">
-<div class="blog-single-item card-effect position-relative rounded-16 overflow-hidden wow fadeInUp" data-wow-delay=".6s">
-<div class="thumb d-block w-100 overflow-hidden">
-<img alt="img" class="w-100 overflow-hidden" src="{{ asset('assets/landing/img/home-1/blog2.jpg') }}"/>
-</div>
-<div class="content position-absolute bottom-0 z-1 bg-white rounded-12 p-lg-4 p-3 mb-3" style="width: 90%; left: 50%; transform: translateX(-50%);">
-<div class="p-xxl-2">
-<ul class="blog-admin mb-1 d-flex align-items-center gap-2">
-<li class="d-flex align-items-center gap-2 text-clr">
-<i class="fa-regular fa-calendar text-clr"></i> 25 May, 2025 / Food
-                                    </li>
-</ul>
-<h4>
-<a class="fw-semibold lh-base" href="{{ url('/ulasan') }}">
-                                        Marinate chicken Mango
-                                        achiote, a Yucatecan
-                                    </a>
-</h4>
-</div>
-</div>
-</div>
-</div>
-<div class="col-sm-6 col-lg-4">
-<div class="blog-single-item card-effect position-relative rounded-16 overflow-hidden wow fadeInUp" data-wow-delay=".8s">
-<div class="thumb d-block w-100 overflow-hidden">
-<img alt="img" class="w-100 overflow-hidden" src="{{ asset('assets/landing/img/home-1/blog3.jpg') }}"/>
-</div>
-<div class="content position-absolute bottom-0 z-1 bg-white rounded-12 p-lg-4 p-3 mb-3" style="width: 90%; left: 50%; transform: translateX(-50%);">
-<div class="p-xxl-2">
-<ul class="blog-admin mb-1 d-flex align-items-center gap-2">
-<li class="d-flex align-items-center gap-2 text-clr">
-<i class="fa-regular fa-calendar text-clr"></i> 25 May, 2025 / Food
-                                    </li>
-</ul>
-<h4>
-<a class="fw-semibold lh-base" href="{{ url('/ulasan') }}">
-                                        Preparation the best of
-                                        vegetables, and starches
-                                    </a>
-</h4>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+                <span class="w-32px section-badge1"></span>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            {{-- MAKANAN --}}
+            <div class="col-sm-6 col-lg-4">
+                <a href="{{ route('menu') }}?category=Makanan">
+                    <div class="foodzy-category-card p-4"
+                        style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900')">
+
+                        <div class="cont">
+                            <p class="theme2-bg fs-15 d-inline-block text-center rounded-pill py-1 px-3 fw-semibold mb-3">
+                                BANYAK PILIHAN MENU
+                            </p>
+
+                            <h3 class="text-uppercase fs-30 heading-font-bhalo fw-bold mb-2">
+                                Makanan
+                            </h3>
+
+                            <span class="fw-semibold">
+                                Lihat Menu →
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            {{-- MINUMAN --}}
+            <div class="col-sm-6 col-lg-4">
+                <a href="{{ route('menu') }}?category=Minuman">
+                    <div class="foodzy-category-card p-4"
+                        style="background-image: url('https://images.unsplash.com/photo-1544145945-f90425340c7e?w=900')">
+
+                        <div class="cont">
+                            <p class="theme2-bg fs-15 d-inline-block text-center rounded-pill py-1 px-3 fw-semibold mb-3">
+                                BANYAK PILIHAN MENU
+                            </p>
+
+                            <h3 class="text-uppercase fs-30 heading-font-bhalo fw-bold mb-2">
+                                Minuman
+                            </h3>
+
+                            <span class="fw-semibold">
+                                Lihat Menu →
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            {{-- CEMILAN DAN DESSERT --}}
+            <div class="col-sm-12 col-md-6 col-lg-4">
+                <a href="{{ route('menu') }}?category=Cemilan%20%26%20Dessert">
+                    <div class="foodzy-category-card p-4"
+                        style="background-image: url('https://images.unsplash.com/photo-1488477181946-6428a0291777?w=900')">
+
+                        <div class="cont">
+                            <p class="theme2-bg fs-15 d-inline-block text-center rounded-pill py-1 px-3 fw-semibold mb-3">
+                                BANYAK PILIHAN MENU
+                            </p>
+
+                            <h3 class="text-uppercase fs-30 heading-font-bhalo fw-bold mb-2">
+                                Cemilan & Dessert
+                            </h3>
+
+                            <span class="fw-semibold">
+                                Lihat Menu →
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
 </section>
-<section class="team-partner-section position-relative z-1 section-bg2 pb-100">
-<div class="container">
-<div class="row g-md-4 g-4">
-<div class="col-md-6 col-lg-6">
-<div class="partner-single-item p-lg-4 p-3 bg7 card-effect position-relative rounded-16 overflow-hidden wow fadeInUp" data-wow-delay=".3s">
-<div class="d-flex flex-sm-nowrap flex-wrap align-items-xl-center align-items-start gap-xxl-4 gap-xl-3 gap-3 py-xxl-2 px-xxl-3">
-<div class="thumb min-w-110 d-block max-w-150 overflow-hidden rounded-12">
-<img alt="img" class="w-100 overflow-hidden rounded-12" src="{{ asset('assets/landing/img/home-1/partner-thum1.png') }}"/>
-</div>
-<div class="content max-w-350">
-<div class="p-xxl-2">
-<h4 class="mb-1">
-<a class="fw-semibold lh-base" href="{{ url('/pesanan') }}">
-                                            List Your Restaurant
-                                        </a>
-</h4>
-<p class="fs-16 mb-xxl-3 mb-2">dolor sitmet consecte Massa areestery
-                                        sit commodo convallis auctor.</p>
-<a class="theme-btn py-2 heading-font" href="{{ url('/pesanan') }}">
-                                        Become a Partner <i class="fa-solid fa-arrow-right"></i>
-</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="col-md-6 col-lg-6">
-<div class="partner-single-item p-lg-4 p-3 bg7 card-effect position-relative rounded-16 overflow-hidden wow fadeInUp" data-wow-delay=".5s">
-<div class="d-flex flex-sm-nowrap flex-wrap align-items-xl-center align-items-start gap-xxl-4 gap-xl-3 gap-3 py-xxl-2 px-xxl-3">
-<div class="thumb min-w-110 d-block max-w-150 overflow-hidden rounded-12">
-<img alt="img" class="w-100 overflow-hidden rounded-12" src="{{ asset('assets/landing/img/home-1/partner-thum2.png') }}"/>
-</div>
-<div class="content max-w-350">
-<div class="p-xxl-2">
-<h4 class="mb-1">
-<a class="fw-semibold lh-base" href="{{ url('/pesanan') }}">
-                                            Become a food Hero!
-                                        </a>
-</h4>
-<p class="fs-16 mb-xxl-3 mb-2">dolor sitmet consecte Massa areestery
-                                        sit commodo convallis auctor.</p>
-<a class="theme-btn py-2 heading-font" href="{{ url('/pesanan') }}">
-                                        Become a Hero <i class="fa-solid fa-arrow-right"></i>
-</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+{{-- CATEGORY SECTION END --}}
+
+
+{{-- ==============================
+     MENU PILIHAN FOODZY
+============================== --}}
+<section class="restaurant-section position-relative pb-80 fix">
+
+    <div class="container">
+
+        <div class="d-flex align-items-end justify-content-between gap-3 flex-wrap mb-30 pb-xl-0 pb-2">
+
+            <div class="section-title-style1">
+                <div class="d-flex flex-column gap-2">
+                    <h3 class="text-black fs-30 lh-1 fw-semibold">
+                        Menu Pilihan Foodzy
+                    </h3>
+                    <span class="w-32px section-badge1"></span>
+                </div>
+            </div>
+
+            <a class="theme-btn btn-outline-blak heading-font"
+                href="{{ route('menu') }}">
+                Lihat Semua Menu
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <div class="row g-4">
+
+            @forelse($menus as $menu)
+
+                <div class="col-sm-6 col-lg-4 col-xl-3">
+
+                    <div class="foodzy-menu-card">
+
+                        {{-- GAMBAR MENU --}}
+                        <div class="foodzy-menu-image-wrap">
+
+                            @if($menu->image)
+
+                                @if(\Illuminate\Support\Str::startsWith($menu->image, ['http://', 'https://']))
+                                    <img
+                                        alt="{{ $menu->name }}"
+                                        class="foodzy-menu-image"
+                                        src="{{ $menu->image }}"
+                                        loading="lazy">
+                                @else
+                                    <img
+                                        alt="{{ $menu->name }}"
+                                        class="foodzy-menu-image"
+                                        src="{{ asset('storage/' . $menu->image) }}"
+                                        loading="lazy">
+                                @endif
+
+                            @else
+
+                                <img
+                                    alt="{{ $menu->name }}"
+                                    class="foodzy-menu-image"
+                                    src="{{ asset('assets/landing/img/home-1/restaurant-thumb1.jpg') }}"
+                                    loading="lazy">
+
+                            @endif
+
+                        </div>
+
+                        {{-- INFORMASI MENU --}}
+                        <div class="foodzy-menu-content">
+
+                            <span class="fs-14 text-clr mb-2">
+                                {{ $menu->category }}
+                            </span>
+
+                            <h6 class="mb-2">
+                                <a class="text-black link-effect"
+                                    href="{{ route('menu') }}?search={{ urlencode($menu->name) }}">
+                                    {{ $menu->name }}
+                                </a>
+                            </h6>
+
+                            <p class="foodzy-menu-description text-clr fs-15 mb-3">
+                                {{ \Illuminate\Support\Str::limit($menu->description, 65) }}
+                            </p>
+
+                            <div class="d-flex align-items-center justify-content-between gap-2 mt-auto">
+
+                                <h6 class="foodzy-price fs-16 fw-bold mb-0">
+                                    Rp{{ number_format($menu->price, 0, ',', '.') }}
+                                </h6>
+
+                                <a class="theme-btn py-2 px-3"
+                                    href="{{ route('menu') }}?search={{ urlencode($menu->name) }}">
+                                    Pilih
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            @empty
+
+                <div class="col-12 text-center py-5">
+                    <p>Belum ada menu yang tersedia.</p>
+                </div>
+
+            @endforelse
+
+        </div>
+
+    </div>
+
 </section>
+{{-- MENU SECTION END --}}
+
+
+{{-- ==============================
+     KENAPA MEMILIH FOODZY
+============================== --}}
+<section class="restaurant-near-section position-relative pt-80 pb-80 fix">
+
+    <div class="container">
+
+        <div class="section-title-style1 mb-30">
+            <div class="d-flex flex-column gap-2">
+                <h3 class="text-black fs-30 lh-1 fw-semibold">
+                    Kenapa Memilih Foodzy?
+                </h3>
+                <span class="w-32px section-badge1"></span>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            {{-- PILIHAN MENU --}}
+            <div class="col-sm-6 col-lg-4">
+                <div class="foodzy-info-card">
+
+                    <div class="thumb">
+                        <img
+                            alt="Beragam pilihan makanan Foodzy"
+                            class="foodzy-info-image"
+                            src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700"
+                            loading="lazy">
+                    </div>
+
+                    <div class="cont">
+                        <h5 class="mb-2">
+                            Pilihan Menu Beragam
+                        </h5>
+
+                        <p>
+                            Tersedia banyak pilihan makanan, minuman,
+                            dan cemilan untuk menemani aktivitasmu.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            {{-- PEMESANAN PRAKTIS --}}
+            <div class="col-sm-6 col-lg-4">
+                <div class="foodzy-info-card">
+
+                    <div class="thumb">
+                        <img
+                            alt="Pemesanan makanan melalui ponsel"
+                            class="foodzy-info-image"
+                            src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=700&q=700"
+                            loading="lazy">
+                    </div>
+
+                    <div class="cont">
+                        <h5 class="mb-2">
+                            Pemesanan Praktis
+                        </h5>
+
+                        <p>
+                            Pilih menu, masukkan ke keranjang,
+                            dan lakukan checkout dengan mudah.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            {{-- STATUS PESANAN --}}
+            <div class="col-sm-6 col-lg-4">
+                <div class="foodzy-info-card">
+
+                    <div class="thumb">
+                        <img
+                            alt="Pengantaran pesanan Foodzy"
+                            class="foodzy-info-image"
+                            src="https://images.unsplash.com/photo-1526367790999-0150786686a2?w=700"
+                            loading="lazy">
+                    </div>
+
+                    <div class="cont">
+                        <h5 class="mb-2">
+                            Status Pesanan
+                        </h5>
+
+                        <p>
+                            Pantau pesanan mulai dari menunggu konfirmasi,
+                            disiapkan, hingga diterima.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+{{-- FOODZY INFORMATION SECTION END --}}
+
 @endsection

@@ -3,27 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Menu;
+use App\Models\Order;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class FoodController extends Controller
 {
-    // Halaman beranda
-    public function home()
-    {
-        $menus = Menu::latest()->take(8)->get();
-
-        $categories = Menu::select('category')
-            ->distinct()
-            ->whereNotNull('category')
-            ->pluck('category');
-
-        return view('landing.beranda', compact(
-            'menus',
-            'categories'
-        ));
-    }
-
-    // Menampilkan semua menu dan pencarian
+    // Menampilkan daftar menu dan pencarian
     public function index(Request $request)
     {
         $query = Menu::query();
@@ -36,17 +22,14 @@ class FoodController extends Controller
             $query->where('category', $request->category);
         }
 
-        $menus = $query->latest()->paginate(12);
+        $menus = $query->latest()->paginate(12)->withQueryString();
 
         $categories = Menu::select('category')
-            ->distinct()
             ->whereNotNull('category')
+            ->distinct()
             ->pluck('category');
 
-        return view('landing.menu', compact(
-            'menus',
-            'categories'
-        ));
+        return view('landing.menu', compact('menus', 'categories'));
     }
 
     // Menampilkan menu berdasarkan kategori
@@ -57,8 +40,8 @@ class FoodController extends Controller
             ->paginate(12);
 
         $categories = Menu::select('category')
-            ->distinct()
             ->whereNotNull('category')
+            ->distinct()
             ->pluck('category');
 
         return view('landing.kategori', compact(
@@ -67,12 +50,33 @@ class FoodController extends Controller
             'category'
         ));
     }
+      
+    // Menampilkan detail menu
+    
+public function show($id)
+{
+    $menu = Menu::with('reviews.user')->findOrFail($id);
 
-    // Detail makanan
-    public function show($id)
-    {
-        $menu = Menu::with('reviews.user')->findOrFail($id);
+    $reviewOrders = collect();
 
-        return view('landing.detail-menu', compact('menu'));
+    if (Auth::check()) {
+        $reviewOrders = Order::where('user_id', Auth::id())
+            ->where('status', 'Selesai')
+            ->whereHas('details', function ($query) use ($menu) {
+                $query->where('menu_id', $menu->id);
+            })
+            ->whereDoesntHave('reviews', function ($query) use ($menu) {
+                $query->where('user_id', Auth::id())
+                    ->where('menu_id', $menu->id);
+            })
+            ->get();
     }
+
+    return view('landing.detail-menu', [
+        'menu' => $menu,
+        'reviewOrders' => $reviewOrders,
+    ]);
+}
+
+
 }

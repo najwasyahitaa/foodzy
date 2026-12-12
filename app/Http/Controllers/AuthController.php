@@ -9,10 +9,29 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    // Menampilkan halaman registrasi
-    public function register()
+    // Mengambil alamat halaman tujuan yang aman
+    private function getRedirect(Request $request)
     {
-        return view('landing.register');
+        $redirect = $request->input('redirect')
+            ?? $request->query('redirect');
+
+        if (
+            is_string($redirect) &&
+            str_starts_with($redirect, '/') &&
+            !str_starts_with($redirect, '//')
+        ) {
+            return $redirect;
+        }
+
+        return null;
+    }
+
+    // Menampilkan halaman registrasi
+    public function register(Request $request)
+    {
+        return view('landing.auth.register', [
+            'redirect' => $this->getRedirect($request),
+        ]);
     }
 
     // Menyimpan akun pelanggan
@@ -34,20 +53,39 @@ class AuthController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'role' => 'pelanggan',
         ]);
 
         Auth::login($user);
-
         $request->session()->regenerate();
+
+        $redirect = $this->getRedirect($request);
+
+        if ($redirect) {
+            return redirect()->to($redirect)
+                ->with('success', 'Registrasi berhasil. Selamat datang!');
+        }
 
         return redirect()->route('home')
             ->with('success', 'Registrasi berhasil. Selamat datang!');
     }
 
     // Menampilkan halaman login
-    public function login()
+    public function login(Request $request)
     {
-        return view('landing.login');
+        if ($request->filled('menu_id')) {
+            $request->validate([
+                'menu_id' => 'required|integer|exists:menu,id',
+                'quantity' => 'required|integer|min:1|max:99',
+            ]);
+
+            session()->put('pending_cart', [
+                'menu_id' => $request->menu_id,
+                'quantity' => $request->quantity,
+            ]);
+        }
+
+        return view('landing.auth.login');
     }
 
     // Memproses login
@@ -60,6 +98,10 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
+
+            if ($request->session()->has('pending_cart')) {
+                return redirect()->route('cart.complete');
+            }
 
             return redirect()->intended(route('home'))
                 ->with('success', 'Berhasil login.');

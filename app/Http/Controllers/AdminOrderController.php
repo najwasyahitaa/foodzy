@@ -3,13 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class AdminOrderController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Order::query()->latest();
+        $query = Order::with('courier')->latest();
 
         if ($request->filled('status')) {
             $query->where('status', $request->status);
@@ -17,15 +18,19 @@ class AdminOrderController extends Controller
 
         if ($request->filled('search')) {
             $search = $request->search;
+
             $query->where(function ($q) use ($search) {
                 $q->where('order_code', 'like', "%{$search}%")
-                  ->orWhere('customer_name', 'like', "%{$search}%")
-                  ->orWhere('customer_phone', 'like', "%{$search}%");
+                    ->orWhere('customer_name', 'like', "%{$search}%")
+                    ->orWhere('customer_phone', 'like', "%{$search}%");
             });
         }
 
         $orders = $query->paginate(10)->withQueryString();
-        return view('admin.pesanan', compact('orders'));
+
+        $couriers = User::where('role', 'kurir')->get();
+
+        return view('admin.pesanan', compact('orders', 'couriers'));
     }
 
     public function show(Order $order)
@@ -41,6 +46,33 @@ class AdminOrderController extends Controller
 
         $order->update($validated);
 
-        return redirect()->back()->with('success', 'Status pesanan berhasil diperbarui.');
+        return redirect()->back()->with(
+            'success',
+            'Status pesanan berhasil diperbarui.'
+        );
+    }
+
+    public function assignCourier(Request $request, Order $order)
+    {
+        $validated = $request->validate([
+            'courier_id' => 'required|exists:users,id',
+        ]);
+
+        $courier = User::where('id', $validated['courier_id'])
+            ->where('role', 'kurir')
+            ->first();
+
+        if (!$courier) {
+            return back()->with('error', 'Akun yang dipilih bukan kurir.');
+        }
+
+        $order->update([
+            'courier_id' => $courier->id,
+            'status' => $order->status === 'Menunggu Konfirmasi'
+                ? 'Diproses'
+                : $order->status,
+        ]);
+
+        return back()->with('success', 'Kurir berhasil ditugaskan.');
     }
 }

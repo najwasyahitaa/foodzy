@@ -10,7 +10,6 @@ use Illuminate\Support\Facades\Auth;
 
 class CartController extends Controller
 {
-    // Mengambil atau membuat keranjang pelanggan
     private function getCart()
     {
         return Cart::firstOrCreate([
@@ -26,7 +25,7 @@ class CartController extends Controller
         $cart->load('details.menu');
 
         $total = $cart->details->sum(function ($detail) {
-            return $detail->quantity * $detail->menu->price;
+            return $detail->quantity * ($detail->menu?->price ?? 0);
         });
 
         return view('landing.keranjang', compact(
@@ -35,7 +34,7 @@ class CartController extends Controller
         ));
     }
 
-    // Menambahkan makanan ke keranjang
+    // Menambahkan makanan
     public function add(Request $request, $id)
     {
         $request->validate([
@@ -53,16 +52,17 @@ class CartController extends Controller
             'menu_id' => $menu->id,
         ]);
 
-        $detail->quantity = ($detail->exists ? $detail->quantity : 0)
-            + $quantity;
+        $detail->quantity = ($detail->exists
+            ? $detail->quantity
+            : 0) + $quantity;
 
         $detail->save();
 
-        return redirect()->route('cart')
-            ->with('success', 'Makanan berhasil ditambahkan ke keranjang.');
+        return redirect()->route('cart.index')
+            ->with('success', 'Menu berhasil ditambahkan ke keranjang.');
     }
 
-    // Mengubah jumlah makanan
+    // Mengubah jumlah
     public function update(Request $request, $id)
     {
         $request->validate([
@@ -78,11 +78,11 @@ class CartController extends Controller
             'quantity' => $request->quantity,
         ]);
 
-        return redirect()->route('cart')
-            ->with('success', 'Jumlah makanan berhasil diperbarui.');
+        return redirect()->route('cart.index')
+            ->with('success', 'Jumlah menu berhasil diperbarui.');
     }
 
-    // Menghapus makanan dari keranjang
+    // Menghapus menu
     public function remove($id)
     {
         $cart = $this->getCart();
@@ -91,7 +91,38 @@ class CartController extends Controller
             ->findOrFail($id)
             ->delete();
 
-        return redirect()->route('cart')
-            ->with('success', 'Makanan berhasil dihapus dari keranjang.');
+        return redirect()->route('cart.index')
+            ->with('success', 'Menu berhasil dihapus.');
+    }
+
+    public function completePending()
+    {
+        $pending = session()->pull('pending_cart');
+
+        if (!$pending) {
+            return redirect()->route('cart.index');
+        }
+
+        $menu = Menu::find($pending['menu_id']);
+
+        if (!$menu) {
+            return redirect()->route('menu')
+                ->with('error', 'Menu tidak ditemukan.');
+        }
+
+        $cart = $this->getCart();
+
+        $detail = CartDetail::firstOrNew([
+            'cart_id' => $cart->id,
+            'menu_id' => $menu->id,
+        ]);
+
+        $detail->quantity = ($detail->exists ? $detail->quantity : 0)
+            + $pending['quantity'];
+
+        $detail->save();
+
+        return redirect()->route('cart.index')
+            ->with('success', 'Menu berhasil ditambahkan ke keranjang.');
     }
 }

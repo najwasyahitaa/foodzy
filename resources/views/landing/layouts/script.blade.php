@@ -11,7 +11,7 @@
 <script src="{{ asset('assets/landing/js/jquery.nice-select.min.js') }}"></script>
 
 <!-- Waypoints Js -->
-<script src="{{ asset('assets/landing/js/jquery.waypoints.min.js') }}"></script>
+<script src="{{ asset('assets/landing/js/jquery.waypoints.js') }}"></script>
 
 <!-- Counterup Js -->
 <script src="{{ asset('assets/landing/js/jquery.counterup.min.js') }}"></script>
