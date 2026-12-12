@@ -99,12 +99,17 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            if ($request->session()->has('pending_cart')) {
+            if ($request->session()->has('pending_cart') && Auth::user()->role === 'pelanggan') {
                 return redirect()->route('cart.complete');
             }
 
-            return redirect()->intended(route('home'))
-                ->with('success', 'Berhasil login.');
+            $destination = match (Auth::user()->role) {
+                'admin' => route('admin.dashboard'),
+                'kurir' => route('courier.pesanan.index'),
+                default => route('home'),
+            };
+
+            return redirect()->to($destination)->with('success', 'Berhasil login.');
         }
 
         return back()

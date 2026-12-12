@@ -22,6 +22,10 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
 
 
+// Midtrans server-to-server notification (tidak memerlukan login)
+Route::post('/midtrans/notification', [CheckoutController::class, 'notification'])
+    ->name('midtrans.notification');
+
 // LOGIN DAN REGISTRASI
 Route::get('/login', [AuthController::class, 'login'])
     ->name('login');
@@ -97,6 +101,7 @@ Route::middleware('auth')->group(function () {
 });
 
 
+
 // =========================
 // ADMIN
 // =========================
@@ -105,6 +110,11 @@ Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
+
+        // Jika membuka /admin, langsung masuk dashboard
+        Route::get('/', function () {
+            return redirect()->route('admin.dashboard');
+        })->name('index');
 
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])
             ->name('dashboard');
@@ -128,8 +138,11 @@ Route::middleware(['auth', 'role:admin'])
 
         Route::post('/pesanan/{order}/kurir', [AdminOrderController::class, 'assignCourier'])
             ->name('pesanan.assign-courier');
-    
+
+        Route::post('/kurir', [AdminOrderController::class, 'storeCourier'])
+            ->name('kurir.store');
     });
+
 
 // =========================
 // KURIR

@@ -13,7 +13,7 @@ class AdminDashboardController extends Controller
         $totalMenu = Menu::count();
         $totalPesanan = Order::count();
 
-        $totalPendapatan = Order::where('status', 'Selesai')
+        $totalPendapatan = Order::whereIn('status', ['Selesai', 'Pesanan Diterima'])
             ->sum('total_price');
 
         $pesananTerbaru = Order::latest()

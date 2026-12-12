@@ -26,6 +26,20 @@
         </div>
     @endif
 
+    <div class="card mb-4">
+        <div class="card-header"><h4 class="card-title mb-0">Tambah Akun Kurir</h4></div>
+        <div class="card-body">
+            <form method="POST" action="{{ route('admin.kurir.store') }}" class="row g-3">
+                @csrf
+                <div class="col-md-3"><input class="form-control" name="name" placeholder="Nama kurir" value="{{ old('name') }}" required></div>
+                <div class="col-md-3"><input class="form-control" type="email" name="email" placeholder="Email kurir" value="{{ old('email') }}" required></div>
+                <div class="col-md-2"><input class="form-control" type="password" name="password" placeholder="Password (min. 8)" required></div>
+                <div class="col-md-2"><input class="form-control" type="password" name="password_confirmation" placeholder="Ulangi password" required></div>
+                <div class="col-md-2"><button type="submit" class="btn btn-success w-100">Buat Akun</button></div>
+            </form>
+        </div>
+    </div>
+
     <div class="card">
         <div class="card-body">
 
@@ -44,7 +58,7 @@
                 <div class="col-md-4 mb-2">
                     <select name="status" class="form-control">
                         <option value="">Semua Status</option>
-                        @foreach(['Menunggu Konfirmasi', 'Diproses', 'Sedang Diantar', 'Selesai', 'Dibatalkan'] as $status)
+                        @foreach(['Menunggu Pembayaran', 'Menunggu Konfirmasi', 'Sedang Disiapkan', 'Diproses', 'Dalam Perjalanan', 'Pesanan Diterima', 'Dibatalkan'] as $status)
                             <option value="{{ $status }}" {{ request('status') == $status ? 'selected' : '' }}>
                                 {{ $status }}
                             </option>

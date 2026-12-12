@@ -1,14 +1,9 @@
-
 @extends('landing.layouts.app')
-
 @section('title', 'Beranda | Foodzy')
-
 @section('content')
 
 <style>
-    /* ==============================
-       HERO FOODZY
-    ============================== */
+
     .foodzy-hero {
         position: relative;
         background-position: center;
@@ -26,7 +21,6 @@
         width: 100%;
     }
 
-    /* KATEGORI HERO */
     .foodzy-hero-categories {
         width: 100%;
         max-width: 650px;
@@ -57,6 +51,14 @@
         display: block;
     }
 
+    .foodzy-hero-category img {
+         transition: transform 0.35s ease;
+    }
+
+    .foodzy-hero-category a:hover img {
+         transform: scale(1.12);
+    }
+
     .foodzy-hero-category h6 {
         width: 100%;
         min-height: 48px;
@@ -75,9 +77,6 @@
         text-decoration: none;
     }
 
-    /* ==============================
-       PILIHAN KATEGORI
-    ============================== */
     .foodzy-category-card {
         position: relative;
         min-height: 300px;
@@ -130,9 +129,6 @@
         line-height: 1.6;
     }
 
-    /* ==============================
-       MENU FOODZY
-    ============================== */
     .foodzy-menu-card {
         height: 100%;
         overflow: hidden;
@@ -186,9 +182,6 @@
         color: #f58220;
     }
 
-    /* ==============================
-       KENAPA MEMILIH FOODZY
-    ============================== */
     .foodzy-info-card {
         height: 100%;
         overflow: hidden;
@@ -225,9 +218,6 @@
         margin-bottom: 0;
     }
 
-    /* ==============================
-       RESPONSIVE
-    ============================== */
     @media (max-width: 767px) {
         .foodzy-hero .hero-content1 {
             padding-top: 70px;
@@ -262,10 +252,6 @@
     }
 </style>
 
-
-{{-- ==============================
-     HERO SECTION
-============================== --}}
 <section class="hero-section fix hero-style1 bg-cover foodzy-hero"
     style="background-image: url('{{ asset('assets/landing/img/home-1/element/hero-bg1.jpg') }}');">
 
@@ -282,7 +268,6 @@
                 Cepat dan Mudah!
             </h2>
 
-            {{-- PENCARIAN MENU --}}
             <div class="search-adjust1 bg-white rounded-pill d-flex align-items-center justify-content-between gap-2 foodzy-search mx-auto p-2 mb-md-5 mb-4">
 
                 <form action="{{ route('menu') }}"
@@ -307,10 +292,7 @@
                 </form>
             </div>
 
-            {{-- KATEGORI FOODZY --}}
             <div class="foodzy-hero-categories pt-3">
-
-                {{-- MAKANAN --}}
                 <div class="foodzy-hero-category">
                     <a href="{{ route('menu') }}?category=Makanan">
                         <img
@@ -325,8 +307,6 @@
                         </a>
                     </h6>
                 </div>
-
-                {{-- MINUMAN --}}
                 <div class="foodzy-hero-category">
                     <a href="{{ route('menu') }}?category=Minuman">
                         <img
@@ -341,8 +321,6 @@
                         </a>
                     </h6>
                 </div>
-
-                {{-- CEMILAN DAN DESSERT --}}
                 <div class="foodzy-hero-category">
                     <a href="{{ route('menu') }}?category=Cemilan%20%26%20Dessert">
                         <img
@@ -372,12 +350,6 @@
         src="{{ asset('assets/landing/img/home-1/home-shape-end.png') }}">
 
 </section>
-{{-- HERO SECTION END --}}
-
-
-{{-- ==============================
-     PILIHAN KATEGORI FOODZY
-============================== --}}
 <section class="offer-section position-relative pt-80 pb-80 fix">
 
     <div class="container">
@@ -392,8 +364,6 @@
         </div>
 
         <div class="row g-4">
-
-            {{-- MAKANAN --}}
             <div class="col-sm-6 col-lg-4">
                 <a href="{{ route('menu') }}?category=Makanan">
                     <div class="foodzy-category-card p-4"
@@ -415,8 +385,6 @@
                     </div>
                 </a>
             </div>
-
-            {{-- MINUMAN --}}
             <div class="col-sm-6 col-lg-4">
                 <a href="{{ route('menu') }}?category=Minuman">
                     <div class="foodzy-category-card p-4"
@@ -438,8 +406,6 @@
                     </div>
                 </a>
             </div>
-
-            {{-- CEMILAN DAN DESSERT --}}
             <div class="col-sm-12 col-md-6 col-lg-4">
                 <a href="{{ route('menu') }}?category=Cemilan%20%26%20Dessert">
                     <div class="foodzy-category-card p-4"
@@ -466,12 +432,6 @@
     </div>
 
 </section>
-{{-- CATEGORY SECTION END --}}
-
-
-{{-- ==============================
-     MENU PILIHAN FOODZY
-============================== --}}
 <section class="restaurant-section position-relative pb-80 fix">
 
     <div class="container">
@@ -502,8 +462,6 @@
                 <div class="col-sm-6 col-lg-4 col-xl-3">
 
                     <div class="foodzy-menu-card">
-
-                        {{-- GAMBAR MENU --}}
                         <div class="foodzy-menu-image-wrap">
 
                             @if($menu->image)
@@ -533,8 +491,6 @@
                             @endif
 
                         </div>
-
-                        {{-- INFORMASI MENU --}}
                         <div class="foodzy-menu-content">
 
                             <span class="fs-14 text-clr mb-2">
@@ -584,12 +540,6 @@
     </div>
 
 </section>
-{{-- MENU SECTION END --}}
-
-
-{{-- ==============================
-     KENAPA MEMILIH FOODZY
-============================== --}}
 <section class="restaurant-near-section position-relative pt-80 pb-80 fix">
 
     <div class="container">
@@ -604,8 +554,6 @@
         </div>
 
         <div class="row g-4">
-
-            {{-- PILIHAN MENU --}}
             <div class="col-sm-6 col-lg-4">
                 <div class="foodzy-info-card">
 
@@ -630,8 +578,6 @@
 
                 </div>
             </div>
-
-            {{-- PEMESANAN PRAKTIS --}}
             <div class="col-sm-6 col-lg-4">
                 <div class="foodzy-info-card">
 
@@ -656,8 +602,6 @@
 
                 </div>
             </div>
-
-            {{-- STATUS PESANAN --}}
             <div class="col-sm-6 col-lg-4">
                 <div class="foodzy-info-card">
 
@@ -688,6 +632,4 @@
     </div>
 
 </section>
-{{-- FOODZY INFORMATION SECTION END --}}
-
 @endsection

@@ -24,8 +24,8 @@ class AdminReportController extends Controller
 
         $orders = (clone $query)->latest()->paginate(10)->withQueryString();
         $totalOrders = (clone $query)->count();
-        $totalRevenue = (clone $query)->where('status', 'Selesai')->sum('total_price');
-        $completedOrders = (clone $query)->where('status', 'Selesai')->count();
+        $totalRevenue = (clone $query)->whereIn('status', ['Selesai', 'Pesanan Diterima'])->sum('total_price');
+        $completedOrders = (clone $query)->whereIn('status', ['Selesai', 'Pesanan Diterima'])->count();
         $pendingOrders = (clone $query)->whereIn('status', ['Menunggu Konfirmasi', 'Diproses'])->count();
 
         return view('admin.laporan', compact(

@@ -68,11 +68,33 @@ class AdminOrderController extends Controller
 
         $order->update([
             'courier_id' => $courier->id,
-            'status' => $order->status === 'Menunggu Konfirmasi'
-                ? 'Diproses'
+            'status' => in_array($order->status, ['Menunggu Konfirmasi', 'Menunggu Pembayaran'], true)
+                ? 'Sedang Disiapkan'
                 : $order->status,
         ]);
 
         return back()->with('success', 'Kurir berhasil ditugaskan.');
     }
+
+    public function storeCourier(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email',
+            'password' => 'required|string|min:8|confirmed',
+        ], [
+            'email.unique' => 'Email sudah digunakan.',
+            'password.confirmed' => 'Konfirmasi password tidak cocok.',
+        ]);
+
+        User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => $validated['password'],
+            'role' => 'kurir',
+        ]);
+
+        return back()->with('success', 'Akun kurir berhasil dibuat. Kurir sekarang bisa login.');
+    }
+
 }

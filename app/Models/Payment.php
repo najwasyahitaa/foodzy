@@ -15,6 +15,11 @@ class Payment extends Model
         'proof',
         'status',
         'paid_at',
+        'snap_token',
+        'transaction_id',
+        'payment_type',
+        'transaction_status',
+        'fraud_status',
     ];
 
     protected $casts = [

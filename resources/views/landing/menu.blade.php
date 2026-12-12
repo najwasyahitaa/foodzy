@@ -1,8 +1,5 @@
-
 @extends('landing.layouts.app')
-
 @section('title', 'Menu Makanan | Foodzy')
-
 @section('content')
 
 {{-- BREADCRUMB --}}

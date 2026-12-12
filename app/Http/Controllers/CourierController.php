@@ -10,47 +10,40 @@ class CourierController extends Controller
 {
     public function index()
     {
-        $orders = Order::where('courier_id', Auth::id())
-            ->latest()
-            ->paginate(10);
+        $base = Order::where('courier_id', Auth::id());
+        $totalOrders = (clone $base)->count();
+        $readyOrders = (clone $base)->whereIn('status', ['Diproses', 'Sedang Disiapkan'])->count();
+        $deliveryOrders = (clone $base)->where('status', 'Dalam Perjalanan')->count();
+        $completedOrders = (clone $base)->where('status', 'Pesanan Diterima')->count();
 
-        return view('courier.pesanan', compact('orders'));
+        $orders = (clone $base)->latest()->paginate(10);
+
+        return view('admin.courier.dashboard', compact(
+            'orders', 'totalOrders', 'readyOrders', 'deliveryOrders', 'completedOrders'
+        ));
     }
 
     public function updateStatus(Request $request, Order $order)
     {
-        if ((int) $order->courier_id !== (int) Auth::id()) {
-            abort(403, 'Kamu tidak memiliki akses ke pesanan ini.');
-        }
+        abort_unless((int) $order->courier_id === (int) Auth::id(), 403,
+            'Kamu tidak memiliki akses ke pesanan ini.');
 
-        $request->validate([
-            'status' => 'required|in:Sedang Diantar,Selesai',
+        $validated = $request->validate([
+            'status' => 'required|in:Dalam Perjalanan,Pesanan Diterima',
         ]);
 
-        if (
-            $order->status === 'Diproses' &&
-            $request->status === 'Sedang Diantar'
-        ) {
-            $order->update([
-                'status' => 'Sedang Diantar',
-            ]);
-        } elseif (
-            $order->status === 'Sedang Diantar' &&
-            $request->status === 'Selesai'
-        ) {
-            $order->update([
-                'status' => 'Selesai',
-            ]);
-        } else {
-            return back()->with(
-                'error',
-                'Perubahan status pesanan tidak valid.'
-            );
+        $allowed = [
+            'Diproses' => 'Dalam Perjalanan',
+            'Sedang Disiapkan' => 'Dalam Perjalanan',
+            'Dalam Perjalanan' => 'Pesanan Diterima',
+        ];
+
+        if (($allowed[$order->status] ?? null) !== $validated['status']) {
+            return back()->with('error', 'Perubahan status pesanan tidak valid.');
         }
 
-        return back()->with(
-            'success',
-            'Status pengantaran berhasil diperbarui.'
-        );
+        $order->update(['status' => $validated['status']]);
+
+        return back()->with('success', 'Status pengantaran berhasil diperbarui.');
     }
 }

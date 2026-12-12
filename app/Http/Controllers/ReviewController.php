@@ -10,6 +10,15 @@ use Illuminate\Support\Facades\Auth;
 
 class ReviewController extends Controller
 {
+    public function index()
+    {
+        $reviews = Review::with(['user', 'menu'])
+            ->latest()
+            ->paginate(10);
+
+        return view('landing.ulasan', compact('reviews'));
+    }
+
     public function store(Request $request, Menu $menu)
     {
         $validated = $request->validate([
@@ -20,7 +29,7 @@ class ReviewController extends Controller
 
         $order = Order::where('id', $validated['order_id'])
             ->where('user_id', Auth::id())
-            ->where('status', 'Selesai')
+            ->whereIn('status', ['Selesai', 'Pesanan Diterima'])
             ->whereHas('details', function ($query) use ($menu) {
                 $query->where('menu_id', $menu->id);
             })
@@ -28,11 +37,10 @@ class ReviewController extends Controller
 
         $alreadyReviewed = Review::where('user_id', Auth::id())
             ->where('menu_id', $menu->id)
-            ->where('order_id', $order->id)
             ->exists();
 
         if ($alreadyReviewed) {
-            return back()->with('error', 'Kamu sudah memberikan ulasan untuk menu ini pada pesanan tersebut.');
+            return back()->with('error', 'Kamu sudah memberikan ulasan untuk menu ini.');
         }
 
         Review::create([

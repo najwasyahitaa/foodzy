@@ -24,7 +24,11 @@
     </div>
 
     <!-- Header -->
-    @include('landing.layouts.header')
+    @if (request()->routeIs('home'))
+        @include('landing.layouts.header-home')
+    @else
+        @include('landing.layouts.header')
+    @endif
 
     <!-- Content -->
     @yield('content')
