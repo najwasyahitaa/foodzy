@@ -4,13 +4,16 @@
         <div class="footer-widget-wrapper pt-md-0">
             <div class="row g-4">
 
+                <!-- Logo dan Deskripsi Foodzy -->
                 <div class="col-xl-3 col-lg-3 col-md-5 col-sm-6">
-                    <div class="single-footer-widget pt-0 pb-0">
+                    <div class="single-footer-widget pt-0 pb-0"
+                        style="padding-top: 35px !important;">
 
                         <div class="widget-head">
                             <a href="{{ route('home') }}">
-                                <img src="{{ asset('assets/landing/img/logo/logo-theme.png') }}"
-                                    alt="Foodzy">
+                                <img src="{{ asset('assets/landing/img/logo/logo-bawah.png') }}"
+                                    alt="Foodzy"
+                                    style="width: 160px; max-width: 100%; height: auto; object-fit: contain; display: block;">
                             </a>
                         </div>
 
@@ -32,8 +35,10 @@
                     </div>
                 </div>
 
+                <!-- Menu Utama -->
                 <div class="d-flex justify-content-sm-center col-xl-2 col-lg-2 col-md-5 col-sm-6">
-                    <div class="single-footer-widget pt-0 pb-0">
+                    <div class="single-footer-widget pt-0 pb-0"
+                        style="padding-top: 35px !important;">
 
                         <h5 class="widget-head text-white text-uppercase fs-20 white-clr fw-semibold">
                             Menu Utama
@@ -72,8 +77,10 @@
                     </div>
                 </div>
 
+                <!-- Informasi -->
                 <div class="d-flex justify-content-lg-center col-xl-3 col-lg-3 col-md-5 col-sm-6">
-                    <div class="single-footer-widget pt-0 pb-0">
+                    <div class="single-footer-widget pt-0 pb-0"
+                        style="padding-top: 35px !important;">
 
                         <div class="widget-head text-white text-uppercase fs-20 white-clr fw-semibold">
                             Informasi
@@ -105,8 +112,10 @@
                     </div>
                 </div>
 
+                <!-- Tentang Foodzy -->
                 <div class="d-flex justify-content-sm-center col-xl-4 col-lg-4 col-md-5 col-sm-6">
-                    <div class="single-footer-widget pt-0 pb-0">
+                    <div class="single-footer-widget pt-0 pb-0"
+                        style="padding-top: 35px !important;">
 
                         <div class="widget-head text-white text-uppercase fs-20 white-clr fw-semibold">
                             Tentang Foodzy

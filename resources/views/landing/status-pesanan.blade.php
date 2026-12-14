@@ -129,13 +129,6 @@
                     </strong>
                 </div>
 
-                <div class="mt-4">
-                    <a href="{{ route('orders.status', $order->id) }}"
-                        class="theme-btn rounded-2">
-                        <i class="fa-solid fa-truck-fast me-2"></i>
-                        Detail Status Pesanan
-                    </a>
-                </div>
             </div>
         @endif
 

@@ -258,9 +258,6 @@
     <div class="container">
         <div class="hero-content1 z-1 text-center">
 
-            <p class="fs-20 mb-lg-3 mb-2 text-white heading-font-bhalo">
-                Selamat Datang di Foodzy
-            </p>
 
             <h2 class="mb-sm-4 mb-3 text-white heading-font-bhalo">
                 Pesan Makanan Favoritmu.
