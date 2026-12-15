@@ -19,3 +19,10 @@
 <link rel="stylesheet" href="{{ asset('assets/landing/css/nice-select.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/landing/css/expose.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/landing/css/main.css') }}">
+
+<!-- CSS Sego -->
+@if (request()->routeIs('login', 'register'))
+    <link rel="stylesheet" href="{{ asset('assets/admin/css/style.css') }}">
+@endif
+
+@stack('styles')

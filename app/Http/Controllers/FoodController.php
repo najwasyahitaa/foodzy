@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Auth;
 
 class FoodController extends Controller
 {
-    // Menampilkan daftar menu dan pencarian
     public function index(Request $request)
     {
         $query = Menu::query();
@@ -32,7 +31,6 @@ class FoodController extends Controller
         return view('landing.menu', compact('menus', 'categories'));
     }
 
-    // Menampilkan menu berdasarkan kategori
     public function category($category)
     {
         $menus = Menu::where('category', $category)
@@ -50,11 +48,9 @@ class FoodController extends Controller
             'category'
         ));
     }
-      
-    // Menampilkan detail menu
-    
-public function show($id)
-{
+          
+    public function show($id)
+    {
     $menu = Menu::with('reviews.user')->findOrFail($id);
 
     $reviewOrders = collect();

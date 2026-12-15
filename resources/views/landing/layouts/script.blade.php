@@ -30,3 +30,10 @@
 
 <!-- Main.js -->
 <script src="{{ asset('assets/landing/js/main.js') }}"></script>
+
+@if (request()->routeIs('login', 'register'))
+    <!-- Sego Template Scripts -->
+    <script src="{{ asset('assets/admin/vendor/global/global.min.js') }}"></script>
+    <script src="{{ asset('assets/admin/js/custom.min.js') }}"></script>
+    <script src="{{ asset('assets/admin/js/deznav-init.js') }}"></script>
+@endif
