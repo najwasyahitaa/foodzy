@@ -97,11 +97,12 @@
                     <div class="tab-content">
                         <div class="tab-pane fade show active" id="all-categories">
                             <div class="row">
+                                @foreach ($fav['all'] as $item)
                                 <div class="col-lg-6">
                                     <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic4.jpg') }}" />
+                                        <img alt="/" class="rounded me-3 food-img" src="{{ $item['img'] }}" style="width:130px!important;height:130px!important;object-fit:cover;" />
                                         <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Es Teh</a></h5>
+                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">{{ $item['name'] }}</a></h5>
                                             <div class="d-flex mb-2">
                                                 <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
                                                     <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
@@ -109,318 +110,26 @@
                                                     <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
                                                     <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
                                                 </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">1.250</strong> Total Penjualan</span>
+                                                <span class="fs-14 text-black"><strong class="me-1">{{ number_format($item['total'], 0, ',', '.') }}</strong> Total Penjualan</span>
                                             </div>
                                         </div>
                                         <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>14/100</span>
-                                            <small>14%</small>
+                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>{{ $item['percent'] }}/100</span>
+                                            <small>{{ number_format($item['percent'], 1, ',', '.') }}%</small>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic11.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Ayam Geprek</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">980</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>11/100</span>
-                                            <small>11%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic9.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Nasgor Seafood</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">860</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>9/100</span>
-                                            <small>9%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic9.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Kopi</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">820</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>9/100</span>
-                                            <small>9%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic8.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Bakso</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">760</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>8/100</span>
-                                            <small>8%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic4.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Kwetiau</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">640</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>7/100</span>
-                                            <small>7%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic9.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Kentang Goreng</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">590</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>6/100</span>
-                                            <small>6%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic11.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Es Dawet</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">540</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>6/100</span>
-                                            <small>6%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic2.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Smoothies</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">480</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>5/100</span>
-                                            <small>5%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic2.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Miago</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">450</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>5/100</span>
-                                            <small>5%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic2.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Pisang Goreng</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">420</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>5/100</span>
-                                            <small>5%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic11.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Donat</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">380</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>4/100</span>
-                                            <small>4%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic8.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Sop Buah</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">350</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>4/100</span>
-                                            <small>4%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic8.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Croissant</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">310</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>3/100</span>
-                                            <small>3%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic4.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Cookies</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">290</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>3/100</span>
-                                            <small>3%</small>
-                                        </div>
-                                    </div>
-                                </div>
+                                @endforeach
                             </div>
                         </div>
                         <div class="tab-pane fade" id="main-course">
                             <div class="row">
+                                @foreach ($fav['makanan'] as $item)
                                 <div class="col-lg-6">
                                     <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic11.jpg') }}" />
+                                        <img alt="/" class="rounded me-3 food-img" src="{{ $item['img'] }}" style="width:130px!important;height:130px!important;object-fit:cover;" />
                                         <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Ayam Geprek</a></h5>
+                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">{{ $item['name'] }}</a></h5>
                                             <div class="d-flex mb-2">
                                                 <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
                                                     <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
@@ -428,108 +137,26 @@
                                                     <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
                                                     <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
                                                 </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">980</strong> Total Penjualan</span>
+                                                <span class="fs-14 text-black"><strong class="me-1">{{ number_format($item['total'], 0, ',', '.') }}</strong> Total Penjualan</span>
                                             </div>
                                         </div>
                                         <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>11/100</span>
-                                            <small>11%</small>
+                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>{{ $item['percent'] }}/100</span>
+                                            <small>{{ number_format($item['percent'], 1, ',', '.') }}%</small>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic9.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Nasgor Seafood</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">860</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>9/100</span>
-                                            <small>9%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic8.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Bakso</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">760</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>8/100</span>
-                                            <small>8%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic4.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Kwetiau</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">640</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>7/100</span>
-                                            <small>7%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic2.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Miago</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">450</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>5/100</span>
-                                            <small>5%</small>
-                                        </div>
-                                    </div>
-                                </div>
+                                @endforeach
                             </div>
                         </div>
                         <div class="tab-pane fade" id="drink">
                             <div class="row">
+                                @foreach ($fav['minuman'] as $item)
                                 <div class="col-lg-6">
                                     <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic4.jpg') }}" />
+                                        <img alt="/" class="rounded me-3 food-img" src="{{ $item['img'] }}" style="width:130px!important;height:130px!important;object-fit:cover;" />
                                         <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Es Teh</a></h5>
+                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">{{ $item['name'] }}</a></h5>
                                             <div class="d-flex mb-2">
                                                 <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
                                                     <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
@@ -537,108 +164,26 @@
                                                     <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
                                                     <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
                                                 </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">1.250</strong> Total Penjualan</span>
+                                                <span class="fs-14 text-black"><strong class="me-1">{{ number_format($item['total'], 0, ',', '.') }}</strong> Total Penjualan</span>
                                             </div>
                                         </div>
                                         <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>14/100</span>
-                                            <small>14%</small>
+                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>{{ $item['percent'] }}/100</span>
+                                            <small>{{ number_format($item['percent'], 1, ',', '.') }}%</small>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic9.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Kopi</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">820</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>9/100</span>
-                                            <small>9%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic11.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Es Dawet</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">540</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>6/100</span>
-                                            <small>6%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic2.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Smoothies</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">480</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>5/100</span>
-                                            <small>5%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic8.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Sop Buah</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">350</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>4/100</span>
-                                            <small>4%</small>
-                                        </div>
-                                    </div>
-                                </div>
+                                @endforeach
                             </div>
                         </div>
                         <div class="tab-pane fade" id="dessert">
                             <div class="row">
+                                @foreach ($fav['dessert'] as $item)
                                 <div class="col-lg-6">
                                     <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic9.jpg') }}" />
+                                        <img alt="/" class="rounded me-3 food-img" src="{{ $item['img'] }}" style="width:130px!important;height:130px!important;object-fit:cover;" />
                                         <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Kentang Goreng</a></h5>
+                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">{{ $item['name'] }}</a></h5>
                                             <div class="d-flex mb-2">
                                                 <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
                                                     <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
@@ -646,99 +191,16 @@
                                                     <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
                                                     <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
                                                 </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">590</strong> Total Penjualan</span>
+                                                <span class="fs-14 text-black"><strong class="me-1">{{ number_format($item['total'], 0, ',', '.') }}</strong> Total Penjualan</span>
                                             </div>
                                         </div>
                                         <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>6/100</span>
-                                            <small>6%</small>
+                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>{{ $item['percent'] }}/100</span>
+                                            <small>{{ number_format($item['percent'], 1, ',', '.') }}%</small>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic2.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Pisang Goreng</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">420</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>5/100</span>
-                                            <small>5%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic11.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Donat</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">380</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>4/100</span>
-                                            <small>4%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic8.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Croissant</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">310</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>3/100</span>
-                                            <small>3%</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="media mb-4 align-items-center">
-                                        <img alt="/" class="rounded me-3 food-img" src="{{ asset('assets/admin/images/card/pic4.jpg') }}" />
-                                        <div class="media-body">
-                                            <h5 class="mb-sm-4 mb-3"><a class="text-black" href="ecom-product-detail.html">Cookies</a></h5>
-                                            <div class="d-flex mb-2">
-                                                <svg class="me-2" fill="none" height="15" viewbox="0 0 15 15" width="15" xmlns="http://www.w3.org/2000/svg">
-                                                    <rect fill="#EA7A9A" height="15" rx="1.02273" width="2.04545" x="0.500488"></rect>
-                                                    <rect fill="#EA7A9A" height="10.9091" rx="1.02273" width="2.04545" x="4.59131" y="4.09082"></rect>
-                                                    <rect fill="#EA7A9A" height="4.77273" rx="1.02273" width="2.04545" x="8.68213" y="10.2271"></rect>
-                                                    <rect fill="#EA7A9A" height="12.9545" rx="1.02273" width="2.04545" x="12.7729" y="2.04541"></rect>
-                                                </svg>
-                                                <span class="fs-14 text-black"><strong class="me-1">290</strong> Total Penjualan</span>
-                                            </div>
-                                        </div>
-                                        <div class="d-inline-block relative donut-chart-sale">
-                                            <span class="donut" data-peity='{ "fill": ["rgb(234, 122, 154)", "rgba(236, 236, 236, 1)"],   "innerRadius": 24, "radius": 30}'>3/100</span>
-                                            <small>3%</small>
-                                        </div>
-                                    </div>
-                                </div>
+                                @endforeach
                             </div>
                         </div>
                     </div>
@@ -777,57 +239,19 @@
                         <p class="fs-14 mb-0 text-black">Berdasarkan jumlah pesanan hari ini</p>
                     </div>
                 </div>
-                <div class="card-body dz-scroll height500" id="dailyMenus">
-                    <div class="d-flex pb-3 mb-3 border-bottom tr-row align-items-center">
-                        <span class="num">#1</span>
+                <div class="card-body dz-scroll height500" id="dailyMenus" style="height:auto!important;max-height:500px;">
+                    @foreach ($harian as $t)
+                    <div class="d-flex {{ $loop->last ? '' : 'pb-3 mb-3 border-bottom ' }}tr-row align-items-center">
+                        <span class="num">#{{ $loop->iteration }}</span>
                         <div class="me-auto pe-3">
                             <a href="post-details.html">
-                                <h2 class="text-black fs-14">Es Teh</h2>
+                                <h2 class="text-black fs-14">{{ $t['name'] }}</h2>
                             </a>
-                            <span class="text-black font-w600 d-inline-block me-3">Rp5.000 </span> <span class="fs-14">Pesanan 45x</span>
+                            <span class="text-black font-w600 d-inline-block me-3">Rp{{ number_format($t['price'], 0, ',', '.') }} </span> <span class="fs-14">Pesanan {{ number_format($t['total'], 0, ',', '.') }}x</span>
                         </div>
-                        <img alt="/" class="rounded" src="{{ asset('assets/admin/images/menus/9.png') }}" width="60" />
+                        <img alt="/" class="rounded" src="{{ $t['img'] }}" width="60" style="height:60px;object-fit:cover;" />
                     </div>
-                    <div class="d-flex pb-3 mb-3 border-bottom tr-row align-items-center">
-                        <span class="num">#2</span>
-                        <div class="me-auto pe-3">
-                            <a href="post-details.html">
-                                <h2 class="text-black fs-14">Ayam Geprek</h2>
-                            </a>
-                            <span class="text-black font-w600 d-inline-block me-3">Rp24.000 </span> <span class="fs-14">Pesanan 38x</span>
-                        </div>
-                        <img alt="/" class="rounded" src="{{ asset('assets/admin/images/menus/10.png') }}" width="60" />
-                    </div>
-                    <div class="d-flex pb-3 mb-3 border-bottom tr-row align-items-center">
-                        <span class="num">#3</span>
-                        <div class="me-auto pe-3">
-                            <a href="post-details.html">
-                                <h2 class="text-black fs-14">Nasgor Seafood</h2>
-                            </a>
-                            <span class="text-black font-w600 d-inline-block me-3">Rp30.000 </span> <span class="fs-14">Pesanan 34x</span>
-                        </div>
-                        <img alt="/" class="rounded" src="{{ asset('assets/admin/images/menus/11.png') }}" width="60" />
-                    </div>
-                    <div class="d-flex pb-3 mb-3 border-bottom tr-row align-items-center">
-                        <span class="num">#4</span>
-                        <div class="me-auto pe-3">
-                            <a href="post-details.html">
-                                <h2 class="text-black fs-14">Kopi</h2>
-                            </a>
-                            <span class="text-black font-w600 d-inline-block me-3">Rp12.000 </span> <span class="fs-14">Pesanan 32x</span>
-                        </div>
-                        <img alt="/" class="rounded" src="{{ asset('assets/admin/images/menus/12.png') }}" width="60" />
-                    </div>
-                    <div class="d-flex tr-row align-items-center">
-                        <span class="num">#5</span>
-                        <div class="me-auto pe-3">
-                            <a href="post-details.html">
-                                <h2 class="text-black fs-14">Bakso</h2>
-                            </a>
-                            <span class="text-black font-w600 d-inline-block me-3">Rp20.000 </span> <span class="fs-14">Pesanan 27x</span>
-                        </div>
-                        <img alt="/" class="rounded" src="{{ asset('assets/admin/images/menus/9.png') }}" width="60" />
-                    </div>
+                    @endforeach
                 </div>
                 <div class="card-footer border-0 pt-0">
                 </div>
@@ -864,20 +288,20 @@
                         </div>
                         <div class="card-body p-0 tab-content">
                             <div class="tab-pane fade show active" id="monthly">
-                                <div class="height500 dz-scroll my-4 px-4 loadmore-content" id="sellingItemsContent">
+                                <div class="height500 dz-scroll my-4 px-4 loadmore-content" id="sellingItemsContent" style="height:auto!important;max-height:500px;">
+                                    @foreach ($terlaris['bulanan'] as $t)
                                     <div class="media p-0 mb-4 alert alert-dismissible items-list-2 border-0">
-                                        <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="./images/dish/pic5.jpg" width="85" /></a>
+                                        <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="{{ $t['img'] }}" width="85" style="height:85px!important;object-fit:cover;" /></a>
                                         <div class="media-body col-6 px-0">
-                                            <h5 class="mt-0 mb-1"><a class="text-black" href="ecom-product-detail.html">Es Teh</a></h5>
-                                            <small class="font-w500 mb-3"><a class="text-primary" href="javascript:void(0);">MINUMAN</a></small>
+                                            <h5 class="mt-0 mb-1"><a class="text-black" href="ecom-product-detail.html">{{ $t['name'] }}</a></h5>
+                                            <small class="font-w500 mb-3"><a class="text-primary" href="javascript:void(0);">{{ $t['category'] }}</a></small>
                                             <span class="text-secondary me-2 fo"></span>
                                             <ul class="fs-14 list-inline">
-                                                <li class="me-3">Untuk 4 Orang</li>
-                                                <li>24 menit</li>
+                                                <li class="me-3">Terjual {{ number_format($t['total'], 0, ',', '.') }}x</li>
                                             </ul>
                                         </div>
                                         <div class="media-footer align-self-center ms-auto d-block align-items-center d-sm-flex">
-                                            <h3 class="mb-0 font-w600 text-secondary">Rp5.000</h3>
+                                            <h3 class="mb-0 font-w600 text-secondary" style="font-size:22px!important;">Rp{{ number_format($t['price'], 0, ',', '.') }}</h3>
                                             <div class="dropdown ms-3">
                                                 <button class="btn btn-secondary sharp tp-btn-light" data-bs-toggle="dropdown" type="button">
                                                     <svg height="24px" version="1.1" viewbox="0 0 24 24" width="24px">
@@ -896,150 +320,27 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="media p-0 mb-4 alert alert-dismissible items-list-2 border-0">
-                                        <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="./images/dish/pic4.jpg" width="85" /></a>
-                                        <div class="media-body col-6 px-0">
-                                            <h5 class="mt-0 mb-1"><a class="text-black" href="ecom-product-detail.html">Ayam Geprek</a></h5>
-                                            <small class="font-w500 mb-3"><a class="text-primary" href="javascript:void(0);">MAKANAN</a></small>
-                                            <span class="text-secondary me-2 fo"></span>
-                                            <ul class="fs-14 list-inline">
-                                                <li class="me-3">Untuk 4 Orang</li>
-                                                <li>24 menit</li>
-                                            </ul>
-                                        </div>
-                                        <div class="media-footer align-self-center ms-auto d-block align-items-center d-sm-flex">
-                                            <h3 class="mb-0 font-w600 text-secondary">Rp24.000</h3>
-                                            <div class="dropdown ms-3">
-                                                <button class="btn btn-secondary sharp tp-btn-light" data-bs-toggle="dropdown" type="button">
-                                                    <svg height="24px" version="1.1" viewbox="0 0 24 24" width="24px">
-                                                        <g fill="none" fill-rule="evenodd" stroke="none" stroke-width="1">
-                                                            <rect height="24" width="24" x="0" y="0"></rect>
-                                                            <circle cx="5" cy="12" fill="#000000" r="2"></circle>
-                                                            <circle cx="12" cy="12" fill="#000000" r="2"></circle>
-                                                            <circle cx="19" cy="12" fill="#000000" r="2"></circle>
-                                                        </g>
-                                                    </svg>
-                                                </button>
-                                                <div class="dropdown-menu dropdown-menu-end">
-                                                    <a class="dropdown-item" href="javascript:void(0);">Ubah</a>
-                                                    <a aria-label="Close" class="dropdown-item" data-bs-dismiss="alert" href="javascript:void(0);">Hapus</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="media p-0 mb-4 alert alert-dismissible items-list-2 border-0">
-                                        <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="./images/dish/pic3.jpg" width="85" /></a>
-                                        <div class="media-body col-6 px-0">
-                                            <h5 class="mt-0 mb-1"><a class="text-black" href="ecom-product-detail.html">Nasgor Seafood</a></h5>
-                                            <small class="font-w500 mb-3"><a class="text-primary" href="javascript:void(0);">MAKANAN</a></small>
-                                            <span class="text-secondary me-2 fo"></span>
-                                            <ul class="fs-14 list-inline">
-                                                <li class="me-3">Untuk 4 Orang</li>
-                                                <li>24 menit</li>
-                                            </ul>
-                                        </div>
-                                        <div class="media-footer align-self-center ms-auto d-block align-items-center d-sm-flex">
-                                            <h3 class="mb-0 font-w600 text-secondary">Rp30.000</h3>
-                                            <div class="dropdown ms-3">
-                                                <button class="btn btn-secondary sharp tp-btn-light" data-bs-toggle="dropdown" type="button">
-                                                    <svg height="24px" version="1.1" viewbox="0 0 24 24" width="24px">
-                                                        <g fill="none" fill-rule="evenodd" stroke="none" stroke-width="1">
-                                                            <rect height="24" width="24" x="0" y="0"></rect>
-                                                            <circle cx="5" cy="12" fill="#000000" r="2"></circle>
-                                                            <circle cx="12" cy="12" fill="#000000" r="2"></circle>
-                                                            <circle cx="19" cy="12" fill="#000000" r="2"></circle>
-                                                        </g>
-                                                    </svg>
-                                                </button>
-                                                <div class="dropdown-menu dropdown-menu-end">
-                                                    <a class="dropdown-item" href="javascript:void(0);">Ubah</a>
-                                                    <a aria-label="Close" class="dropdown-item" data-bs-dismiss="alert" href="javascript:void(0);">Hapus</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="media p-0 mb-4 alert alert-dismissible items-list-2 border-0">
-                                        <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="./images/dish/pic2.jpg" width="85" /></a>
-                                        <div class="media-body col-6 px-0">
-                                            <h5 class="mt-0 mb-1"><a class="text-black" href="ecom-product-detail.html">Kopi</a></h5>
-                                            <small class="font-w500 mb-3"><a class="text-primary" href="javascript:void(0);">MINUMAN</a></small>
-                                            <span class="text-secondary me-2 fo"></span>
-                                            <ul class="fs-14 list-inline">
-                                                <li class="me-3">Untuk 4 Orang</li>
-                                                <li>24 menit</li>
-                                            </ul>
-                                        </div>
-                                        <div class="media-footer align-self-center ms-auto d-block align-items-center d-sm-flex">
-                                            <h3 class="mb-0 font-w600 text-secondary">Rp12.000</h3>
-                                            <div class="dropdown ms-3">
-                                                <button class="btn btn-secondary sharp tp-btn-light" data-bs-toggle="dropdown" type="button">
-                                                    <svg height="24px" version="1.1" viewbox="0 0 24 24" width="24px">
-                                                        <g fill="none" fill-rule="evenodd" stroke="none" stroke-width="1">
-                                                            <rect height="24" width="24" x="0" y="0"></rect>
-                                                            <circle cx="5" cy="12" fill="#000000" r="2"></circle>
-                                                            <circle cx="12" cy="12" fill="#000000" r="2"></circle>
-                                                            <circle cx="19" cy="12" fill="#000000" r="2"></circle>
-                                                        </g>
-                                                    </svg>
-                                                </button>
-                                                <div class="dropdown-menu dropdown-menu-end">
-                                                    <a class="dropdown-item" href="javascript:void(0);">Ubah</a>
-                                                    <a aria-label="Close" class="dropdown-item" data-bs-dismiss="alert" href="javascript:void(0);">Hapus</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="media p-0 mb-4 alert alert-dismissible items-list-2 border-0">
-                                        <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="./images/dish/pic1.jpg" width="85" /></a>
-                                        <div class="media-body col-6 px-0">
-                                            <h5 class="mt-0 mb-1"><a class="text-black" href="ecom-product-detail.html">Bakso</a></h5>
-                                            <small class="font-w500 mb-3"><a class="text-primary" href="javascript:void(0);">MAKANAN</a></small>
-                                            <span class="text-secondary me-2 fo"></span>
-                                            <ul class="fs-14 list-inline">
-                                                <li class="me-3">Untuk 4 Orang</li>
-                                                <li>24 menit</li>
-                                            </ul>
-                                        </div>
-                                        <div class="media-footer align-self-center ms-auto d-block align-items-center d-sm-flex">
-                                            <h3 class="mb-0 font-w600 text-secondary">Rp20.000</h3>
-                                            <div class="dropdown ms-3">
-                                                <button class="btn btn-secondary sharp tp-btn-light" data-bs-toggle="dropdown" type="button">
-                                                    <svg height="24px" version="1.1" viewbox="0 0 24 24" width="24px">
-                                                        <g fill="none" fill-rule="evenodd" stroke="none" stroke-width="1">
-                                                            <rect height="24" width="24" x="0" y="0"></rect>
-                                                            <circle cx="5" cy="12" fill="#000000" r="2"></circle>
-                                                            <circle cx="12" cy="12" fill="#000000" r="2"></circle>
-                                                            <circle cx="19" cy="12" fill="#000000" r="2"></circle>
-                                                        </g>
-                                                    </svg>
-                                                </button>
-                                                <div class="dropdown-menu dropdown-menu-end">
-                                                    <a class="dropdown-item" href="javascript:void(0);">Ubah</a>
-                                                    <a aria-label="Close" class="dropdown-item" data-bs-dismiss="alert" href="javascript:void(0);">Hapus</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    @endforeach
                                 </div>
                                 <div class="text-center bg-white pt-3 pb-3">
                                     <a class="btn-link dz-load-more text-primary" href="javascript:void(0);" id="sellingItems" rel="ajax/selling-items.html">Lihat selengkapnya <i class="fa-solid fa-angle-down ms-2 scale-1 align-middle"></i></a>
                                 </div>
                             </div>
                             <div class="tab-pane fade" id="weekly">
-                                <div class="height500 dz-scroll my-4 px-4 loadmore-content" id="sellingItems2Content">
+                                <div class="height500 dz-scroll my-4 px-4 loadmore-content" id="sellingItems2Content" style="height:auto!important;max-height:500px;">
+                                    @foreach ($terlaris['mingguan'] as $t)
                                     <div class="media p-0 mb-4 alert alert-dismissible items-list-2 border-0">
-                                        <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="./images/dish/pic3.jpg" width="85" /></a>
+                                        <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="{{ $t['img'] }}" width="85" style="height:85px!important;object-fit:cover;" /></a>
                                         <div class="media-body col-6 px-0">
-                                            <h5 class="mt-0 mb-1"><a class="text-black" href="ecom-product-detail.html">Es Teh</a></h5>
-                                            <small class="font-w500 mb-3"><a class="text-primary" href="javascript:void(0);">MINUMAN</a></small>
+                                            <h5 class="mt-0 mb-1"><a class="text-black" href="ecom-product-detail.html">{{ $t['name'] }}</a></h5>
+                                            <small class="font-w500 mb-3"><a class="text-primary" href="javascript:void(0);">{{ $t['category'] }}</a></small>
                                             <span class="text-secondary me-2 fo"></span>
                                             <ul class="fs-14 list-inline">
-                                                <li class="me-3">Untuk 4 Orang</li>
-                                                <li>24 menit</li>
+                                                <li class="me-3">Terjual {{ number_format($t['total'], 0, ',', '.') }}x</li>
                                             </ul>
                                         </div>
                                         <div class="media-footer align-self-center ms-auto d-block align-items-center d-sm-flex">
-                                            <h3 class="mb-0 font-w600 text-secondary">Rp5.000</h3>
+                                            <h3 class="mb-0 font-w600 text-secondary" style="font-size:22px!important;">Rp{{ number_format($t['price'], 0, ',', '.') }}</h3>
                                             <div class="dropdown ms-3">
                                                 <button class="btn btn-secondary sharp tp-btn-light" data-bs-toggle="dropdown" type="button">
                                                     <svg height="24px" version="1.1" viewbox="0 0 24 24" width="24px">
@@ -1058,88 +359,27 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="media p-0 mb-4 alert alert-dismissible items-list-2 border-0">
-                                        <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="./images/dish/pic2.jpg" width="85" /></a>
-                                        <div class="media-body col-6 px-0">
-                                            <h5 class="mt-0 mb-1"><a class="text-black" href="ecom-product-detail.html">Ayam Geprek</a></h5>
-                                            <small class="font-w500 mb-3"><a class="text-primary" href="javascript:void(0);">MAKANAN</a></small>
-                                            <span class="text-secondary me-2 fo"></span>
-                                            <ul class="fs-14 list-inline">
-                                                <li class="me-3">Untuk 4 Orang</li>
-                                                <li>24 menit</li>
-                                            </ul>
-                                        </div>
-                                        <div class="media-footer align-self-center ms-auto d-block align-items-center d-sm-flex">
-                                            <h3 class="mb-0 font-w600 text-secondary">Rp24.000</h3>
-                                            <div class="dropdown ms-3">
-                                                <button class="btn btn-secondary sharp tp-btn-light" data-bs-toggle="dropdown" type="button">
-                                                    <svg height="24px" version="1.1" viewbox="0 0 24 24" width="24px">
-                                                        <g fill="none" fill-rule="evenodd" stroke="none" stroke-width="1">
-                                                            <rect height="24" width="24" x="0" y="0"></rect>
-                                                            <circle cx="5" cy="12" fill="#000000" r="2"></circle>
-                                                            <circle cx="12" cy="12" fill="#000000" r="2"></circle>
-                                                            <circle cx="19" cy="12" fill="#000000" r="2"></circle>
-                                                        </g>
-                                                    </svg>
-                                                </button>
-                                                <div class="dropdown-menu dropdown-menu-end">
-                                                    <a class="dropdown-item" href="javascript:void(0);">Ubah</a>
-                                                    <a aria-label="Close" class="dropdown-item" data-bs-dismiss="alert" href="javascript:void(0);">Hapus</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="media p-0 mb-4 alert alert-dismissible items-list-2 border-0">
-                                        <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="./images/dish/pic1.jpg" width="85" /></a>
-                                        <div class="media-body col-6 px-0">
-                                            <h5 class="mt-0 mb-1"><a class="text-black" href="ecom-product-detail.html">Nasgor Seafood</a></h5>
-                                            <small class="font-w500 mb-3"><a class="text-primary" href="javascript:void(0);">MAKANAN</a></small>
-                                            <span class="text-secondary me-2 fo"></span>
-                                            <ul class="fs-14 list-inline">
-                                                <li class="me-3">Untuk 4 Orang</li>
-                                                <li>24 menit</li>
-                                            </ul>
-                                        </div>
-                                        <div class="media-footer align-self-center ms-auto d-block align-items-center d-sm-flex">
-                                            <h3 class="mb-0 font-w600 text-secondary">Rp30.000</h3>
-                                            <div class="dropdown ms-3">
-                                                <button class="btn btn-secondary sharp tp-btn-light" data-bs-toggle="dropdown" type="button">
-                                                    <svg height="24px" version="1.1" viewbox="0 0 24 24" width="24px">
-                                                        <g fill="none" fill-rule="evenodd" stroke="none" stroke-width="1">
-                                                            <rect height="24" width="24" x="0" y="0"></rect>
-                                                            <circle cx="5" cy="12" fill="#000000" r="2"></circle>
-                                                            <circle cx="12" cy="12" fill="#000000" r="2"></circle>
-                                                            <circle cx="19" cy="12" fill="#000000" r="2"></circle>
-                                                        </g>
-                                                    </svg>
-                                                </button>
-                                                <div class="dropdown-menu dropdown-menu-end">
-                                                    <a class="dropdown-item" href="javascript:void(0);">Ubah</a>
-                                                    <a aria-label="Close" class="dropdown-item" data-bs-dismiss="alert" href="javascript:void(0);">Hapus</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    @endforeach
                                 </div>
                                 <div class="text-center bg-white pt-3 pb-3">
                                     <a class="btn-link dz-load-more text-primary" href="javascript:void(0);" id="sellingItems2" rel="ajax/selling-items.html">Lihat selengkapnya <i class="fa-solid fa-angle-down ms-2 scale-1 align-middle"></i></a>
                                 </div>
                             </div>
                             <div class="tab-pane fade" id="today">
-                                <div class="height500 dz-scroll my-4 px-4 loadmore-content" id="sellingItems3Content">
+                                <div class="height500 dz-scroll my-4 px-4 loadmore-content" id="sellingItems3Content" style="height:auto!important;max-height:500px;">
+                                    @foreach ($terlaris['harian'] as $t)
                                     <div class="media p-0 mb-4 alert alert-dismissible items-list-2 border-0">
-                                        <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="./images/dish/pic2.jpg" width="85" /></a>
+                                        <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="{{ $t['img'] }}" width="85" style="height:85px!important;object-fit:cover;" /></a>
                                         <div class="media-body col-6 px-0">
-                                            <h5 class="mt-0 mb-1"><a class="text-black" href="ecom-product-detail.html">Es Teh</a></h5>
-                                            <small class="font-w500 mb-3"><a class="text-primary" href="javascript:void(0);">MINUMAN</a></small>
+                                            <h5 class="mt-0 mb-1"><a class="text-black" href="ecom-product-detail.html">{{ $t['name'] }}</a></h5>
+                                            <small class="font-w500 mb-3"><a class="text-primary" href="javascript:void(0);">{{ $t['category'] }}</a></small>
                                             <span class="text-secondary me-2 fo"></span>
                                             <ul class="fs-14 list-inline">
-                                                <li class="me-3">Untuk 4 Orang</li>
-                                                <li>24 menit</li>
+                                                <li class="me-3">Terjual {{ number_format($t['total'], 0, ',', '.') }}x</li>
                                             </ul>
                                         </div>
                                         <div class="media-footer align-self-center ms-auto d-block align-items-center d-sm-flex">
-                                            <h3 class="mb-0 font-w600 text-secondary">Rp5.000</h3>
+                                            <h3 class="mb-0 font-w600 text-secondary" style="font-size:22px!important;">Rp{{ number_format($t['price'], 0, ',', '.') }}</h3>
                                             <div class="dropdown ms-3">
                                                 <button class="btn btn-secondary sharp tp-btn-light" data-bs-toggle="dropdown" type="button">
                                                     <svg height="24px" version="1.1" viewbox="0 0 24 24" width="24px">
@@ -1158,37 +398,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="media p-0 mb-4 alert alert-dismissible items-list-2 border-0">
-                                        <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="./images/dish/pic1.jpg" width="85" /></a>
-                                        <div class="media-body col-6 px-0">
-                                            <h5 class="mt-0 mb-1"><a class="text-black" href="ecom-product-detail.html">Ayam Geprek</a></h5>
-                                            <small class="font-w500 mb-3"><a class="text-primary" href="javascript:void(0);">MAKANAN</a></small>
-                                            <span class="text-secondary me-2 fo"></span>
-                                            <ul class="fs-14 list-inline">
-                                                <li class="me-3">Untuk 4 Orang</li>
-                                                <li>24 menit</li>
-                                            </ul>
-                                        </div>
-                                        <div class="media-footer align-self-center ms-auto d-block align-items-center d-sm-flex">
-                                            <h3 class="mb-0 font-w600 text-secondary">Rp24.000</h3>
-                                            <div class="dropdown ms-3">
-                                                <button class="btn btn-secondary sharp tp-btn-light" data-bs-toggle="dropdown" type="button">
-                                                    <svg height="24px" version="1.1" viewbox="0 0 24 24" width="24px">
-                                                        <g fill="none" fill-rule="evenodd" stroke="none" stroke-width="1">
-                                                            <rect height="24" width="24" x="0" y="0"></rect>
-                                                            <circle cx="5" cy="12" fill="#000000" r="2"></circle>
-                                                            <circle cx="12" cy="12" fill="#000000" r="2"></circle>
-                                                            <circle cx="19" cy="12" fill="#000000" r="2"></circle>
-                                                        </g>
-                                                    </svg>
-                                                </button>
-                                                <div class="dropdown-menu dropdown-menu-end">
-                                                    <a class="dropdown-item" href="javascript:void(0);">Ubah</a>
-                                                    <a aria-label="Close" class="dropdown-item" data-bs-dismiss="alert" href="javascript:void(0);">Hapus</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    @endforeach
                                 </div>
                                 <div class="text-center bg-white pt-3 pb-3">
                                     <a class="btn-link dz-load-more text-primary" href="javascript:void(0);" id="sellingItems3" rel="ajax/selling-items.html">Lihat selengkapnya <i class="fa-solid fa-angle-down ms-2 scale-1 align-middle"></i></a>
@@ -1218,12 +428,12 @@
                             <div class="d-flex align-items-end ps-3">
                                 <div class="me-4">
                                     <h3 class="font-w600 mb-0"><img alt="/" class="me-2 mb-1" height="22" src="{{ asset('assets/admin/images/svg/ic_stat3.svg') }}" width="22" />
-                                        <span class="counter">257</span>k
+                                        <span class="counter">{{ number_format($chart['bulanan']['total']) }}</span>
                                     </h3>
                                     <small class="text-dark fs-14">Total Penjualan</small>
                                 </div>
                                 <div>
-                                    <h3 class="font-w600 mb-0"><img alt="/" class="me-2 mb-1" height="22" src="{{ asset('assets/admin/images/svg/ic_stat3.svg') }}" width="22" /><span class="counter">1,245</span></h3>
+                                    <h3 class="font-w600 mb-0"><img alt="/" class="me-2 mb-1" height="22" src="{{ asset('assets/admin/images/svg/ic_stat3.svg') }}" width="22" /><span class="counter">{{ number_format($chart['bulanan']['avg'], 1) }}</span></h3>
                                     <small class="text-dark fs-14">Rata-rata Penjualan per Hari</small>
                                 </div>
                             </div>
@@ -1245,106 +455,28 @@
                             </select>
                         </div>
                         <div class="card-body p-0 pt-3">
+                            @foreach ($trending['bulanan'] as $t)
                             <div class="media items-list-1">
-                                <span class="number col-1 px-0 align-self-center">#1</span>
-                                <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="./images/dish/pic1.jpg" width="85" /></a>
+                                <span class="number col-1 px-0 align-self-center">#{{ $loop->iteration }}</span>
+                                <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="{{ $t['img'] }}" width="85" style="height:85px!important;object-fit:cover;" /></a>
                                 <div class="media-body col-sm-4 col-xxl-5 px-0">
-                                    <h5 class="mt-0 mb-3"><a class="text-black" href="ecom-product-detail.html">Es Teh</a></h5>
-                                    <small class="font-w500"><strong class="text-secondary me-2">Rp5.000</strong> <a class="text-primary" href="javascript:void(0);">MINUMAN</a></small>
+                                    <h5 class="mt-0 mb-3"><a class="text-black" href="ecom-product-detail.html">{{ $t['name'] }}</a></h5>
+                                    <small class="font-w500"><strong class="text-secondary me-2">Rp{{ number_format($t['price'], 0, ',', '.') }}</strong> <a class="text-primary" href="javascript:void(0);">{{ $t['category'] }}</a></small>
                                 </div>
                                 <div class="media-footer ms-auto col-sm-3 mt-sm-0 mt-3 px-0 d-flex align-self-center align-items-center">
                                     <div class="me-3">
-                                        <span class="peity-success" data-style="width:100%;" style="display: none;">0,2,1,4</span><svg class="peity" height="30" width="47">
-                                            <polygon fill="rgba(48, 194, 89, .2)" points="0 28.5 0 28.5 15.666666666666666 15 31.333333333333332 21.75 47 1.5 47 28.5"></polygon>
-                                            <polyline fill="none" points="0 28.5 15.666666666666666 15 31.333333333333332 21.75 47 1.5" stroke="#30c259" stroke-linecap="square" stroke-width="3"></polyline>
+                                        <span class="{{ $t['up'] ? 'peity-success' : 'peity-danger' }}" data-style="width:100%;" style="display: none;">{{ $t['spark'] }}</span><svg class="peity" height="30" width="47">
+                                            <polygon fill="{{ $t['up'] ? 'rgba(48, 194, 89, .2)' : 'rgba(248, 79, 78, .2)' }}" points="0 28.5 {{ $t['spark_line'] }} 47 28.5"></polygon>
+                                            <polyline fill="none" points="{{ $t['spark_line'] }}" stroke="{{ $t['up'] ? '#30c259' : '#f84f4e' }}" stroke-linecap="square" stroke-width="3"></polyline>
                                         </svg>
                                     </div>
                                     <div>
-                                        <h3 class="mb-0 font-w600 text-black">1.250</h3>
-                                        <span class="fs-14">Penjualan (14%)</span>
+                                        <h3 class="mb-0 font-w600 text-black">{{ number_format($t['total'], 0, ',', '.') }}</h3>
+                                        <span class="fs-14">Penjualan ({{ number_format($t['percent'], 1, ',', '.') }}%)</span>
                                     </div>
                                 </div>
                             </div>
-                            <div class="media items-list-1">
-                                <span class="number col-1 px-0 align-self-center">#2</span>
-                                <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="./images/dish/pic2.jpg" width="85" /></a>
-                                <div class="media-body col-sm-4 col-xxl-5 px-0">
-                                    <h5 class="mt-0 mb-3 text-black"><a class="text-black" href="ecom-product-detail.html">Ayam Geprek</a></h5>
-                                    <small class="font-w500"><strong class="text-secondary me-2">Rp24.000</strong> <a class="text-primary" href="javascript:void(0);">MAKANAN</a></small>
-                                </div>
-                                <div class="media-footer ms-auto col-sm-3 mt-sm-0 mt-3 px-0 d-flex align-self-center align-items-center">
-                                    <div class="me-3">
-                                        <span class="peity-danger" data-style="width:100%;" style="display: none;">4,1,2,0</span><svg class="peity" height="30" width="47">
-                                            <polygon fill="rgba(248, 79, 78, .2)" points="0 28.5 0 1.5 15.666666666666666 21.75 31.333333333333332 15 47 28.5 47 28.5"></polygon>
-                                            <polyline fill="none" points="0 1.5 15.666666666666666 21.75 31.333333333333332 15 47 28.5" stroke="#f84f4e" stroke-linecap="square" stroke-width="3"></polyline>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <h3 class="mb-0 font-w600 text-black">980</h3>
-                                        <span class="fs-14">Penjualan (11%)</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="media items-list-1">
-                                <span class="number col-1 px-0 align-self-center">#3</span>
-                                <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="./images/dish/pic3.jpg" width="85" /></a>
-                                <div class="media-body col-sm-4 col-xxl-5 px-0">
-                                    <h5 class="mt-0 mb-3 text-black"><a class="text-black" href="ecom-product-detail.html">Nasgor Seafood</a></h5>
-                                    <small class="font-w500"><strong class="text-secondary me-2">Rp30.000</strong> <a class="text-primary" href="javascript:void(0);">MAKANAN</a></small>
-                                </div>
-                                <div class="media-footer ms-auto col-sm-3 mt-sm-0 mt-3 px-0 d-flex align-self-center align-items-center">
-                                    <div class="me-3">
-                                        <span class="peity-success" data-style="width:100%;" style="display: none;">0,2,1,4</span><svg class="peity" height="30" width="47">
-                                            <polygon fill="rgba(48, 194, 89, .2)" points="0 28.5 0 28.5 15.666666666666666 15 31.333333333333332 21.75 47 1.5 47 28.5"></polygon>
-                                            <polyline fill="none" points="0 28.5 15.666666666666666 15 31.333333333333332 21.75 47 1.5" stroke="#30c259" stroke-linecap="square" stroke-width="3"></polyline>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <h3 class="mb-0 font-w600 text-black">860</h3>
-                                        <span class="fs-14">Penjualan (9%)</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="media items-list-1">
-                                <span class="number col-1 px-0 align-self-center">#4</span>
-                                <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="./images/dish/pic4.jpg" width="85" /></a>
-                                <div class="media-body col-sm-4 col-xxl-5 px-0">
-                                    <h5 class="mt-0 mb-3 text-black"><a class="text-black" href="ecom-product-detail.html">Kopi</a></h5>
-                                    <small class="font-w500"><strong class="text-secondary me-2">Rp12.000</strong> <a class="text-primary" href="javascript:void(0);">MINUMAN</a></small>
-                                </div>
-                                <div class="media-footer ms-auto col-sm-3 mt-sm-0 mt-3 px-0 d-flex align-self-center align-items-center">
-                                    <div class="me-3">
-                                        <span class="peity-success" data-style="width:100%;" style="display: none;">0,2,1,4</span><svg class="peity" height="30" width="47">
-                                            <polygon fill="rgba(48, 194, 89, .2)" points="0 28.5 0 28.5 15.666666666666666 15 31.333333333333332 21.75 47 1.5 47 28.5"></polygon>
-                                            <polyline fill="none" points="0 28.5 15.666666666666666 15 31.333333333333332 21.75 47 1.5" stroke="#30c259" stroke-linecap="square" stroke-width="3"></polyline>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <h3 class="mb-0 font-w600 text-black">820</h3>
-                                        <span class="fs-14">Penjualan (9%)</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="media items-list-1">
-                                <span class="number col-1 px-0 align-self-center">#5</span>
-                                <a href="ecom-product-detail.html"><img alt="DexignZone" class="img-fluid rounded me-3" src="./images/dish/pic5.jpg" width="85" /></a>
-                                <div class="media-body col-sm-4 col-xxl-5 px-0">
-                                    <h5 class="mt-0 mb-3 text-black"><a class="text-black" href="ecom-product-detail.html">Bakso</a></h5>
-                                    <small class="font-w500"><strong class="text-secondary me-2">Rp20.000</strong> <a class="text-primary" href="javascript:void(0);">MAKANAN</a></small>
-                                </div>
-                                <div class="media-footer ms-auto col-sm-3 mt-sm-0 mt-3 px-0 d-flex align-self-center align-items-center">
-                                    <div class="me-3">
-                                        <span class="peity-danger" data-style="width:100%;" style="display: none;">4,1,2,0</span><svg class="peity" height="30" width="47">
-                                            <polygon fill="rgba(248, 79, 78, .2)" points="0 28.5 0 1.5 15.666666666666666 21.75 31.333333333333332 15 47 28.5 47 28.5"></polygon>
-                                            <polyline fill="none" points="0 1.5 15.666666666666666 21.75 31.333333333333332 15 47 28.5" stroke="#f84f4e" stroke-linecap="square" stroke-width="3"></polyline>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <h3 class="mb-0 font-w600 text-black">760</h3>
-                                        <span class="fs-14">Penjualan (8%)</span>
-                                    </div>
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
                     </div>
                 </div>

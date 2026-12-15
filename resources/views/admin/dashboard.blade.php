@@ -5,9 +5,33 @@
 @section('page_title', 'Dashboard')
 @section('page_subtitle', 'Selamat Datang Di Foodzy!')
 
+
 @push('styles')
     <link rel="stylesheet" href="{{ asset('assets/admin/vendor/chartist/css/chartist.min.css') }}">
+
+    <style>
+        /* Khusus mengubah empat kotak dashboard */
+        .grd-card {
+            background: linear-gradient(
+                120deg,
+                #EA7A9A 0%,
+                #D96C8D 100%
+            ) !important;
+        }
+
+        /* Mempertahankan tulisan berwarna putih */
+        .grd-card h2,
+        .grd-card span {
+            color: #FFFFFF !important;
+        }
+
+        /* Mempertahankan lingkaran putih */
+        .grd-card .circle {
+            background-color: #FFFFFF !important;
+        }
+    </style>
 @endpush
+
 
 @section('content')
 <div class="container-fluid">
