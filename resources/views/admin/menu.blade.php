@@ -62,10 +62,9 @@
                                     <label class="form-label">Kategori <span class="text-danger">*</span></label>
                                     <select name="category" class="form-control default-select" required>
                                         <option value="">Pilih Kategori</option>
-                                        <option value="makanan" {{ old('category') == 'makanan' ? 'selected' : '' }}>Makanan</option>
-                                        <option value="minuman" {{ old('category') == 'minuman' ? 'selected' : '' }}>Minuman</option>
-                                        <option value="dessert" {{ old('category') == 'dessert' ? 'selected' : '' }}>Dessert</option>
-                                    </select>
+                                        <<option value="makanan">Makanan</option>
+                                        <option value="minuman">Minuman</option>
+                                        <option value="Cemilan & Dessert">Cemilan & Dessert</option>                                    </select>
                                 </div>
 
                                 <div class="col-xl-4 mb-3">

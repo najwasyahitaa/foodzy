@@ -9,25 +9,28 @@ use Illuminate\Support\Facades\Storage;
 class AdminMenuController extends Controller
 {
     public function index()
-    {
-        $menuMakanan = Menu::whereRaw('LOWER(category) = ?', ['makanan'])
-            ->orderBy('name')
-            ->get();
+{
+    $menuMakanan = Menu::whereRaw(
+        'LOWER(TRIM(category)) = ?',
+        ['makanan']
+    )->orderBy('name')->get();
 
-        $menuMinuman = Menu::whereRaw('LOWER(category) = ?', ['minuman'])
-            ->orderBy('name')
-            ->get();
+    $menuMinuman = Menu::whereRaw(
+        'LOWER(TRIM(category)) = ?',
+        ['minuman']
+    )->orderBy('name')->get();
 
-        $menuDessert = Menu::whereRaw('LOWER(category) = ?', ['dessert'])
-            ->orderBy('name')
-            ->get();
+    $menuDessert = Menu::whereRaw(
+        'LOWER(TRIM(category)) = ?',
+        ['cemilan & dessert']
+    )->orderBy('name')->get();
 
-        return view('admin.menu', compact(
-            'menuMakanan',
-            'menuMinuman',
-            'menuDessert'
-        ));
-    }
+    return view('admin.menu', compact(
+        'menuMakanan',
+        'menuMinuman',
+        'menuDessert'
+    ));
+}
 
     public function create()
     {
@@ -39,7 +42,7 @@ class AdminMenuController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'category' => 'required|in:makanan,minuman,dessert',
+            'category' => 'required|in:makanan,minuman,,Cemilan & Dessert',
             'price' => 'required|integer|min:0',
             'stock' => 'required|integer|min:0',
             'description' => 'nullable|string',
@@ -74,7 +77,6 @@ class AdminMenuController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-
             // Hapus gambar lama jika merupakan file lokal
             if (
                 $menu->image &&

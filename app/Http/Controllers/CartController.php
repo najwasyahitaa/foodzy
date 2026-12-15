@@ -17,7 +17,6 @@ class CartController extends Controller
         ]);
     }
 
-    // Menampilkan keranjang
     public function index()
     {
         $cart = $this->getCart();
@@ -34,7 +33,6 @@ class CartController extends Controller
         ));
     }
 
-    // Menambahkan makanan
     public function add(Request $request, $id)
     {
         $request->validate([
@@ -62,7 +60,6 @@ class CartController extends Controller
             ->with('success', 'Menu berhasil ditambahkan ke keranjang.');
     }
 
-    // Mengubah jumlah
     public function update(Request $request, $id)
     {
         $request->validate([
@@ -82,7 +79,6 @@ class CartController extends Controller
             ->with('success', 'Jumlah menu berhasil diperbarui.');
     }
 
-    // Menghapus menu
     public function remove($id)
     {
         $cart = $this->getCart();

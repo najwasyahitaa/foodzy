@@ -9,8 +9,7 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    // Mengambil alamat halaman tujuan yang aman
-    private function getRedirect(Request $request)
+        private function getRedirect(Request $request)
     {
         $redirect = $request->input('redirect')
             ?? $request->query('redirect');
@@ -26,7 +25,6 @@ class AuthController extends Controller
         return null;
     }
 
-    // Menampilkan halaman registrasi
     public function register(Request $request)
     {
         return view('landing.auth.register', [
@@ -34,7 +32,6 @@ class AuthController extends Controller
         ]);
     }
 
-    // Menyimpan akun pelanggan
     public function registerStore(Request $request)
     {
         $request->validate([
@@ -70,7 +67,6 @@ class AuthController extends Controller
             ->with('success', 'Registrasi berhasil. Selamat datang!');
     }
 
-    // Menampilkan halaman login
     public function login(Request $request)
     {
         if ($request->filled('menu_id')) {
@@ -88,7 +84,6 @@ class AuthController extends Controller
         return view('landing.auth.login');
     }
 
-    // Memproses login
     public function loginStore(Request $request)
     {
         $credentials = $request->validate([
@@ -119,7 +114,6 @@ class AuthController extends Controller
             ->onlyInput('email');
     }
 
-    // Logout pelanggan
     public function logout(Request $request)
     {
         Auth::logout();

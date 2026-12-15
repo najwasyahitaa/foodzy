@@ -9,9 +9,17 @@ use Illuminate\Support\Facades\Auth;
 
 class FoodController extends Controller
 {
-    // Menampilkan daftar menu dan pencarian
     public function index(Request $request)
     {
+        // Ambil kategori menu yang tersedia
+        $categories = Menu::query()
+            ->whereNotNull('category')
+            ->whereRaw("TRIM(category) != ''")
+            ->selectRaw('MIN(TRIM(category)) as category')
+            ->groupByRaw('LOWER(TRIM(category))')
+            ->pluck('category');
+
+        // Ambil daftar menu
         $query = Menu::query();
 
         if ($request->filled('search')) {
@@ -19,29 +27,29 @@ class FoodController extends Controller
         }
 
         if ($request->filled('category')) {
-            $query->where('category', $request->category);
+            $query->whereRaw('LOWER(TRIM(category)) = ?', [
+                strtolower(trim($request->category))
+            ]);
         }
 
         $menus = $query->latest()->paginate(12)->withQueryString();
 
-        $categories = Menu::select('category')
-            ->whereNotNull('category')
-            ->distinct()
-            ->pluck('category');
-
         return view('landing.menu', compact('menus', 'categories'));
     }
 
-    // Menampilkan menu berdasarkan kategori
     public function category($category)
     {
-        $menus = Menu::where('category', $category)
-            ->latest()
-            ->paginate(12);
+        $menus = Menu::whereRaw('LOWER(TRIM(category)) = ?', [
+            strtolower(trim($category))
+        ])
+        ->latest()
+        ->paginate(12);
 
-        $categories = Menu::select('category')
+        $categories = Menu::query()
             ->whereNotNull('category')
-            ->distinct()
+            ->whereRaw("TRIM(category) != ''")
+            ->selectRaw('MIN(TRIM(category)) as category')
+            ->groupByRaw('LOWER(TRIM(category))')
             ->pluck('category');
 
         return view('landing.kategori', compact(
@@ -50,33 +58,29 @@ class FoodController extends Controller
             'category'
         ));
     }
-      
-    // Menampilkan detail menu
-    
-public function show($id)
-{
-    $menu = Menu::with('reviews.user')->findOrFail($id);
 
-    $reviewOrders = collect();
+    public function show($id)
+    {
+        $menu = Menu::with('reviews.user')->findOrFail($id);
 
-    if (Auth::check()) {
-        $reviewOrders = Order::where('user_id', Auth::id())
-            ->where('status', 'Selesai')
-            ->whereHas('details', function ($query) use ($menu) {
-                $query->where('menu_id', $menu->id);
-            })
-            ->whereDoesntHave('reviews', function ($query) use ($menu) {
-                $query->where('user_id', Auth::id())
-                    ->where('menu_id', $menu->id);
-            })
-            ->get();
+        $reviewOrders = collect();
+
+        if (Auth::check()) {
+            $reviewOrders = Order::where('user_id', Auth::id())
+                ->where('status', 'Selesai')
+                ->whereHas('details', function ($query) use ($menu) {
+                    $query->where('menu_id', $menu->id);
+                })
+                ->whereDoesntHave('reviews', function ($query) use ($menu) {
+                    $query->where('user_id', Auth::id())
+                        ->where('menu_id', $menu->id);
+                })
+                ->get();
+        }
+
+        return view('landing.detail-menu', [
+            'menu' => $menu,
+            'reviewOrders' => $reviewOrders,
+        ]);
     }
-
-    return view('landing.detail-menu', [
-        'menu' => $menu,
-        'reviewOrders' => $reviewOrders,
-    ]);
-}
-
-
 }

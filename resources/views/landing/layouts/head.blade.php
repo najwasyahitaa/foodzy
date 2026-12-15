@@ -9,7 +9,6 @@
 
 <link rel="shortcut icon" href="{{ asset('assets/landing/img/logo/favicon.png') }}">
 
-<!-- CSS Mozzo -->
 <link rel="stylesheet" href="{{ asset('assets/landing/css/bootstrap.min.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/landing/css/all.min.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/landing/css/animate.css') }}">
@@ -19,3 +18,10 @@
 <link rel="stylesheet" href="{{ asset('assets/landing/css/nice-select.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/landing/css/expose.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/landing/css/main.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/landing/css/foodzy-home.css') }}">
+
+@if (request()->routeIs('login', 'register'))
+    <link rel="stylesheet" href="{{ asset('assets/admin/css/style.css') }}">
+@endif
+
+@stack('styles')

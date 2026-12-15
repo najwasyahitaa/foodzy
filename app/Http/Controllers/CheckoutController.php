@@ -104,7 +104,6 @@ class CheckoutController extends Controller
             return redirect()->route('orders.index')->with('success', 'Pesanan COD berhasil dibuat.');
         }
 
-        // Snap Redirect: token dibuat di backend menggunakan Server Key.
         $serverKey = config('services.midtrans.server_key');
         $baseUrl = config('services.midtrans.is_production')
             ? 'https://app.midtrans.com'
@@ -179,7 +178,6 @@ class CheckoutController extends Controller
         }
     }
 
-    /** Endpoint notifikasi server-to-server dari Midtrans. */
     public function notification(Request $request)
     {
         $notification = $request->all();
@@ -235,7 +233,6 @@ class CheckoutController extends Controller
             $payment = $order->payment()->lockForUpdate()->first();
             $alreadyPaid = $payment && $payment->status === 'Berhasil';
 
-            // Abaikan notifikasi lama yang berpotensi menurunkan status transaksi yang sudah lunas.
             if (!$alreadyPaid || $paymentStatus === 'Berhasil') {
                 $order->payment()->updateOrCreate(
                     ['order_id' => $order->id],

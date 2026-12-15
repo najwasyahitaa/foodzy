@@ -6485,3 +6485,18 @@ input.main-search-input::placeholder {
     padding: 24px;
   }
 }/*# sourceMappingURL=main.css.map */
+
+/* Warna pink untuk tombol Login dan Register Sego */
+.authincation .btn-primary,
+.authincation .btn-primary:focus,
+.authincation .btn-primary:active {
+    background-color: #ea7a9a !important;
+    border-color: #ea7a9a !important;
+    color: #fff !important;
+}
+
+.authincation .btn-primary:hover {
+    background-color: #d96586 !important;
+    border-color: #d96586 !important;
+    color: #fff !important;
+}
