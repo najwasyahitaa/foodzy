@@ -54,10 +54,9 @@
                                 <div class="col-xl-6 mb-3">
                                     <label class="form-label">Kategori</label>
                                     <select name="category" class="form-control" required>
-                                        <option value="makanan" {{ strtolower($menu->category) == 'makanan' ? 'selected' : '' }}>Makanan</option>
-                                        <option value="minuman" {{ strtolower($menu->category) == 'minuman' ? 'selected' : '' }}>Minuman</option>
-                                        <option value="dessert" {{ strtolower($menu->category) == 'dessert' ? 'selected' : '' }}>Dessert</option>
-                                    </select>
+                                        <option value="makanan">Makanan</option>
+                                        <option value="minuman">Minuman</option>
+                                        <option value="Cemilan & Dessert">Cemilan & Dessert</option>                                    </select>
                                 </div>
 
                                 <div class="col-xl-6 mb-3">

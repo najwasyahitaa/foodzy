@@ -60,17 +60,25 @@
                 <div class="row g-4">
                     @forelse ($menus as $menu)
                         <div class="col-sm-6 col-xl-4">
-                            <div class="restaurant-card position-relative border card-scale h-100 rounded-12">
-                                <div class="thumb rounded-top-3 d-block position-relative">
+                        <div class="restaurant-card position-relative border h-100 rounded-12 d-flex flex-column overflow-hidden">                                <div class="thumb rounded-top-3 d-block position-relative"
+                                    style="width:100%; height:220px; overflow:hidden; flex-shrink:0;">
+
                                     @if ($menu->image)
                                         @if (\Illuminate\Support\Str::startsWith($menu->image, ['http://', 'https://']))
-                                            <img src="{{ $menu->image }}" alt="{{ $menu->name }}" class="w-100">
+                                            <img src="{{ $menu->image }}"
+                                                alt="{{ $menu->name }}"
+                                                style="width:100%; height:100%; object-fit:cover; object-position:center; display:block;">
                                         @else
-                                            <img src="{{ asset('storage/' . $menu->image) }}" alt="{{ $menu->name }}" class="w-100">
+                                            <img src="{{ asset('storage/' . $menu->image) }}"
+                                                alt="{{ $menu->name }}"
+                                                style="width:100%; height:100%; object-fit:cover; object-position:center; display:block;">
                                         @endif
                                     @else
-                                        <img src="{{ asset('assets/landing/img/inner/shop-grilled1.jpg') }}" alt="{{ $menu->name }}" class="w-100">
+                                        <img src="{{ asset('assets/landing/img/inner/shop-grilled1.jpg') }}"
+                                            alt="{{ $menu->name }}"
+                                            style="width:100%; height:100%; object-fit:cover; object-position:center; display:block;">
                                     @endif
+
                                 </div>
                                 <div class="cont py-3 px-3">
                                     <span class="fs-14 text-clr">{{ $menu->category }}</span>
