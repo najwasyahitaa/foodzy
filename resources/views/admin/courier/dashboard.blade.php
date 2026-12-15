@@ -1,146 +1,74 @@
-
 @extends('landing.layouts.app')
-
 @section('title', 'Dashboard Kurir | Foodzy')
-
 @section('content')
 
 <style>
-    /* ==============================
-       BREADCRUMB MOZzo
-    ============================== */
-    .courier-breadcrumb {
-        position: relative;
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        padding: 110px 0 100px;
-        text-align: center;
-    }
-
-    .courier-breadcrumb .breadcrumb-content {
-        position: relative;
-        z-index: 2;
-    }
-
-    .courier-breadcrumb h2 {
-        color: #fff;
-        font-size: 38px;
-        font-weight: 800;
-        margin-bottom: 15px;
-    }
-
-    .courier-breadcrumb .breadcrumb {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
-        padding: 0;
-        margin: 0;
-        list-style: none;
-        background: transparent;
-    }
-
-    .courier-breadcrumb .breadcrumb li {
-        color: #fff;
-        font-size: 14px;
-    }
-
-    .courier-breadcrumb .breadcrumb li a {
-        color: #fff;
-        text-decoration: none;
-    }
-
-    .courier-breadcrumb .breadcrumb li a:hover {
-        color: #ff5e00;
-    }
-
-    /* ==============================
-       DASHBOARD
-    ============================== */
     .courier-dashboard {
-        padding: 55px 0 80px;
-        background: #f8f9fb;
+        padding: 45px 0 70px;
+        background: #fff;
     }
 
     .courier-heading {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 16px;
         flex-wrap: wrap;
-        margin-bottom: 30px;
+        gap: 15px;
+        margin-bottom: 28px;
     }
 
     .courier-heading h2 {
-        color: #171717;
-        font-weight: 800;
-        font-size: 27px;
-        margin-bottom: 7px;
+        font-size: 25px;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 5px;
     }
 
     .courier-heading p {
-        color: #777;
-        font-size: 15px;
+        color: #888;
+        font-size: 14px;
+        margin: 0;
     }
 
     .courier-heading .theme-btn {
         border: none;
-        padding: 11px 25px;
-        border-radius: 8px;
+        padding: 10px 23px;
+        border-radius: 5px;
     }
 
-    /* ==============================
-       KARTU STATISTIK
-    ============================== */
+    /* Statistik */
     .courier-stat {
-        position: relative;
         background: #fff;
         border: 1px solid #eee;
-        border-radius: 14px;
-        padding: 23px;
+        padding: 20px;
         height: 100%;
-        overflow: hidden;
-        box-shadow: 0 4px 18px rgba(0,0,0,.035);
-        transition: all .3s ease;
+        border-radius: 8px;
+        transition: .2s ease;
     }
 
     .courier-stat:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 25px rgba(0,0,0,.07);
-        border-color: #ffb184;
-    }
-
-    .courier-stat::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 4px;
-        height: 100%;
-        background: #ff5e00;
+        border-color: #ff5e00;
     }
 
     .courier-stat .stat-label {
         display: block;
-        color: #777;
         font-size: 14px;
-        font-weight: 500;
-        margin-bottom: 9px;
+        color: #777;
+        margin-bottom: 10px;
     }
 
     .courier-stat strong {
         display: block;
-        font-size: 32px;
+        font-size: 29px;
+        font-weight: 700;
+        color: #222;
         line-height: 1.2;
-        color: #171717;
-        font-weight: 800;
     }
 
     .courier-stat .stat-description {
         display: block;
-        color: #aaa;
         font-size: 12px;
+        color: #999;
         margin-top: 8px;
     }
 
@@ -148,82 +76,53 @@
         color: #ff5e00;
     }
 
-    /* ==============================
-       PANEL PESANAN
-    ============================== */
     .courier-panel {
         background: #fff;
         border: 1px solid #eee;
-        border-radius: 15px;
-        padding: 25px;
-        box-shadow: 0 4px 20px rgba(0,0,0,.035);
+        border-radius: 8px;
+        padding: 23px;
     }
 
     .courier-panel-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-bottom: 22px;
+        margin-bottom: 20px;
     }
 
     .courier-panel-header h4 {
-        color: #171717;
-        font-size: 20px;
-        font-weight: 800;
-        margin-bottom: 4px;
+        font-size: 19px;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 5px;
     }
 
     .courier-panel-header p {
-        color: #999;
         font-size: 13px;
-        margin-bottom: 0;
+        color: #999;
+        margin: 0;
     }
 
-    /* ==============================
-       TABEL PESANAN
-    ============================== */
     .courier-table {
         margin-bottom: 0;
-        border-collapse: separate;
-        border-spacing: 0;
     }
 
     .courier-table thead th {
-        background: #fff7f2;
+        background: #fafafa;
         color: #555;
         font-size: 12px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: .4px;
-        padding: 16px 13px;
-        border-bottom: 1px solid #f1e5de;
+        font-weight: 600;
+        padding: 14px 12px;
+        border-bottom: 1px solid #eee;
         white-space: nowrap;
     }
 
-    .courier-table thead th:first-child {
-        border-radius: 8px 0 0 8px;
-    }
-
-    .courier-table thead th:last-child {
-        border-radius: 0 8px 8px 0;
-    }
-
     .courier-table tbody td {
-        padding: 17px 13px;
-        vertical-align: middle;
-        color: #555;
+        padding: 15px 12px;
+        color: #666;
         font-size: 13px;
+        vertical-align: middle;
         border-bottom: 1px solid #f1f1f1;
-    }
-
-    .courier-table tbody tr {
-        transition: background .2s ease;
-    }
-
-    .courier-table tbody tr:hover {
-        background: #fffaf7;
     }
 
     .courier-table tbody tr:last-child td {
@@ -231,14 +130,11 @@
     }
 
     .courier-order-code {
-        color: #171717;
-        font-weight: 800;
-        font-size: 13px;
+        color: #222;
+        font-weight: 600;
     }
 
     .courier-table small {
-        display: inline-block;
-        margin-top: 5px;
         font-size: 11px;
     }
 
@@ -251,35 +147,26 @@
         text-decoration: underline;
     }
 
-    /* ==============================
-       STATUS PESANAN
-    ============================== */
     .courier-status {
         display: inline-block;
-        padding: 7px 12px;
-        border-radius: 30px;
-        background: #fff1e8;
-        color: #d94d00;
+        padding: 6px 10px;
+        border-radius: 4px;
+        background: #fff3eb;
+        color: #e85b0b;
         font-size: 11px;
-        font-weight: 700;
-        white-space: nowrap;
-    }
-
-    /* ==============================
-       TOMBOL AKSI
-    ============================== */
-    .courier-action-btn {
-        border: none;
-        border-radius: 7px;
-        padding: 8px 13px;
-        font-size: 12px;
         font-weight: 600;
         white-space: nowrap;
-        transition: all .2s ease;
     }
 
-    .courier-action-btn:hover {
-        transform: translateY(-2px);
+    .courier-action-btn {
+        border: none;
+        padding: 8px 12px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: .2s;
     }
 
     .courier-btn-orange {
@@ -289,7 +176,6 @@
 
     .courier-btn-orange:hover {
         background: #e65300;
-        color: #fff;
     }
 
     .courier-btn-green {
@@ -299,39 +185,27 @@
 
     .courier-btn-green:hover {
         background: #146c43;
-        color: #fff;
     }
 
-    /* ==============================
-       PESAN KOSONG
-    ============================== */
     .courier-empty {
-        padding: 45px 15px !important;
+        padding: 40px 15px !important;
         text-align: center;
         color: #999 !important;
     }
 
     .courier-empty strong {
         display: block;
-        color: #555;
+        color: #444;
         font-size: 15px;
         margin-bottom: 5px;
     }
 
-    /* ==============================
-       ALERT
-    ============================== */
     .courier-dashboard .alert {
-        border: none;
-        border-radius: 9px;
-        padding: 14px 18px;
-        margin-bottom: 18px;
+        border-radius: 5px;
         font-size: 14px;
+        margin-bottom: 18px;
     }
 
-    /* ==============================
-       PAGINATION
-    ============================== */
     .courier-pagination {
         margin-top: 22px;
     }
@@ -344,8 +218,6 @@
     .courier-pagination .page-link {
         color: #ff5e00;
         border-color: #eee;
-        border-radius: 6px;
-        margin: 0 3px;
         font-size: 13px;
     }
 
@@ -355,45 +227,34 @@
         color: #fff;
     }
 
-    /* ==============================
-       RESPONSIVE
-    ============================== */
     @media(max-width: 767px) {
-        .courier-breadcrumb {
-            padding: 75px 0;
-        }
-
-        .courier-breadcrumb h2 {
-            font-size: 28px;
-        }
-
         .courier-dashboard {
-            padding: 35px 0 55px;
+            padding: 30px 0 50px;
         }
 
         .courier-heading h2 {
-            font-size: 23px;
+            font-size: 22px;
         }
 
         .courier-stat {
-            padding: 17px;
+            padding: 16px;
         }
 
         .courier-stat strong {
-            font-size: 26px;
+            font-size: 25px;
         }
 
         .courier-panel {
-            padding: 17px;
+            padding: 15px;
         }
 
         .courier-panel-header h4 {
-            font-size: 18px;
+            font-size: 17px;
         }
 
         .courier-table thead th,
         .courier-table tbody td {
-            padding: 13px 11px;
+            padding: 12px 10px;
         }
 
         .courier-pagination .pagination {
@@ -402,14 +263,11 @@
     }
 </style>
 
-
-{{-- BREADCRUMB DASHBOARD KURIR --}}
 <section class="breadcrumb-section position-relative fix bg-cover"
     style="background-image: url('{{ asset('assets/landing/img/hero/breadcrumb-banner.jpg') }}')">
 
     <div class="container">
         <div class="breadcrumb-content">
-
             <h2 class="white-clr fw-semibold text-center heading-font mb-2">
                 Dashboard Kurir
             </h2>
@@ -418,14 +276,11 @@
                 <li>
                     <a href="{{ route('home') }}">Beranda</a>
                 </li>
-
                 <li>
                     <i class="fa-solid fa-angle-right"></i>
                 </li>
-
                 <li>Dashboard Kurir</li>
             </ul>
-
         </div>
     </div>
 
@@ -436,13 +291,11 @@
     <img class="bread-shape-end position-absolute d-sm-block d-none"
         src="{{ asset('assets/landing/img/home-1/home-shape-end.png') }}"
         alt="">
-
 </section>
 
 <section class="courier-dashboard">
     <div class="container">
 
-        <!-- Notifikasi -->
         @if(session('success'))
             <div class="alert alert-success">
                 {{ session('success') }}
@@ -461,14 +314,10 @@
             </div>
         @endif
 
-
-        <!-- Heading -->
         <div class="courier-heading">
             <div>
                 <h2>Halo, {{ Auth::user()->name }}!</h2>
-                <p class="mb-0">
-                    Selamat bekerja! Berikut daftar tugas pengantaran kamu.
-                </p>
+                <p>Berikut daftar pesanan yang perlu kamu antarkan.</p>
             </div>
 
             <form method="POST" action="{{ route('logout') }}">
@@ -479,15 +328,13 @@
             </form>
         </div>
 
-
-        <!-- Statistik -->
         <div class="row g-3 mb-4">
 
             <div class="col-6 col-lg-3">
                 <div class="courier-stat">
                     <span class="stat-label">Total Tugas</span>
                     <strong>{{ $totalOrders }}</strong>
-                    <span class="stat-description">Seluruh pesanan ditugaskan</span>
+                    <span class="stat-description">Seluruh pesanan</span>
                 </div>
             </div>
 
@@ -503,7 +350,7 @@
                 <div class="courier-stat">
                     <span class="stat-label">Dalam Perjalanan</span>
                     <strong>{{ $deliveryOrders }}</strong>
-                    <span class="stat-description">Sedang dikirim ke pelanggan</span>
+                    <span class="stat-description">Pesanan sedang dikirim</span>
                 </div>
             </div>
 
@@ -511,20 +358,18 @@
                 <div class="courier-stat">
                     <span class="stat-label">Selesai</span>
                     <strong>{{ $completedOrders }}</strong>
-                    <span class="stat-description">Pengantaran berhasil</span>
+                    <span class="stat-description">Pesanan telah diterima</span>
                 </div>
             </div>
 
         </div>
 
-
-        <!-- Daftar Pesanan -->
         <div class="courier-panel">
 
             <div class="courier-panel-header">
                 <div>
                     <h4>Daftar Pesanan Saya</h4>
-                    <p>Kelola dan pantau tugas pengantaran pelanggan.</p>
+                    <p>Pesanan yang menjadi tanggung jawab pengantaran kamu.</p>
                 </div>
             </div>
 
@@ -620,7 +465,7 @@
 
                                     @elseif($order->status === 'Pesanan Diterima')
 
-                                        <span class="text-success fw-bold">
+                                        <span class="text-success fw-semibold">
                                             Pengantaran selesai
                                         </span>
 
@@ -650,7 +495,6 @@
                 </table>
             </div>
 
-            <!-- Pagination -->
             <div class="courier-pagination">
                 {{ $orders->links() }}
             </div>
