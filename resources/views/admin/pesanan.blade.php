@@ -1,3 +1,4 @@
+
 @extends('admin.layouts.app')
 
 @section('title', 'Data Pesanan')
@@ -5,6 +6,23 @@
 @section('page_subtitle', 'Kelola pesanan pelanggan')
 
 @section('content')
+
+<style>
+    /* Mengubah warna tombol primary menjadi pink */
+    .container-fluid .btn-primary {
+        background-color: #EA7A9A !important;
+        border-color: #EA7A9A !important;
+        color: #ffffff !important;
+    }
+
+    .container-fluid .btn-primary:hover,
+    .container-fluid .btn-primary:focus,
+    .container-fluid .btn-primary:active {
+        background-color: #ed8ea9 !important;
+        border-color: #ed8ea9 !important;
+        color: #ffffff !important;
+    }
+</style>
 
 <div class="container-fluid">
 

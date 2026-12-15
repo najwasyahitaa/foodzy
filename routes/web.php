@@ -46,8 +46,6 @@ Route::post('/logout', [AuthController::class, 'logout'])
 Route::get('/profil', [ProfileController::class, 'index'])
     ->name('profile.index');
 
-Route::post('/menu/{menu}/ulasan', [ReviewController::class, 'store'])
-    ->name('reviews.store');
 
 
 // =========================
@@ -128,7 +126,7 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])
             ->name('dashboard');
 
-        Route::resource('/menu', AdminMenuController::class);
+        Route::resource('/menu', AdminMenuController::class)->names('menu');
 
         Route::get('/pesanan', [AdminOrderController::class, 'index'])
             ->name('pesanan.index');

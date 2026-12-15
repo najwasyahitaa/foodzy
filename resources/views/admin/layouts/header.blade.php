@@ -29,7 +29,7 @@
                     <li class="nav-item">
                         <form action="#" method="GET">
                             <div class="input-group search-area d-xl-inline-flex d-none">
-                                <input class="form-control" type="search" name="q" placeholder="Search here..." aria-label="Search">
+                                <input class="form-control" type="search" name="q" placeholder="Cari disini..." aria-label="Search">
                                 <button class="input-group-text" type="submit" aria-label="Search">
                                     <i class="flaticon-381-search-2"></i>
                                 </button>
@@ -66,7 +66,7 @@
                             <img src="{{ asset('assets/admin/images/profile/17.jpg') }}" width="20" alt="Admin">
                             <div class="header-info">
                                 <span class="text-black"><strong>{{ auth()->user()->name ?? 'Admin' }}</strong></span>
-                                <p class="fs-12 mb-0">Administrator</p>
+                                <p class="fs-12 mb-0">Pengelola</p>
                             </div>
                         </a>
                         <div class="dropdown-menu dropdown-menu-end">

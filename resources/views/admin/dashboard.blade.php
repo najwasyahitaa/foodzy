@@ -1,3 +1,4 @@
+```php
 @extends('admin.layouts.app')
 
 @section('title', 'Dashboard | ' . config('app.name'))
@@ -455,3 +456,4 @@
     <script src="{{ asset('assets/admin/vendor/apexchart/apexchart.js') }}"></script>
     <script src="{{ asset('assets/admin/js/dashboard/dashboard-1.js') }}"></script>
 @endpush
+```
