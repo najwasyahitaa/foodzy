@@ -439,9 +439,6 @@
 
 </section>
 
-<!-- ==============================
-     KONTEN DASHBOARD
-============================== -->
 <section class="courier-dashboard">
     <div class="container">
 
