@@ -1,45 +1,34 @@
 @extends('landing.layouts.app')
 @section('title', 'Beranda | Foodzy')
 @section('content')
-
 <link rel="stylesheet" href="{{ asset('assets/landing/css/foodzy-home.css') }}">
 <section class="hero-section fix hero-style1 bg-cover foodzy-hero"
     style="background-image: url('{{ asset('assets/landing/img/home-1/element/hero-bg1.jpg') }}');">
-
     <div class="container">
         <div class="hero-content1 z-1 text-center">
-
-
             <h2 class="mb-sm-4 mb-3 text-white heading-font-bhalo">
                 Pesan Makanan Favoritmu.
                 <br>
                 Cepat dan Mudah!
             </h2>
-
             <div class="search-adjust1 bg-white rounded-pill d-flex align-items-center justify-content-between gap-2 foodzy-search mx-auto p-2 mb-md-5 mb-4">
-
                 <form action="{{ route('menu') }}"
                     method="GET"
                     class="gap-2 d-flex align-items-center bg-white rounded-pill ps-3 flex-grow-1">
-
                     <i class="fa-solid fa-magnifying-glass"></i>
-
                     <input
                         class="fs-14 w-100 py-2 px-2 border-0"
                         type="search"
                         name="search"
                         placeholder="Cari makanan atau minuman..."
                         value="{{ request('search') }}">
-
                     <button class="theme-btn py-2 px-3 fw-500 text-capitalize d-center gap-2 rounded-pill"
                         type="submit">
                         <i class="fa-solid fa-magnifying-glass fs-14"></i>
                         <span class="fs-16 fw-semibold text-white">Cari</span>
                     </button>
-
                 </form>
             </div>
-
             <div class="foodzy-hero-categories pt-3">
                 <div class="foodzy-hero-category">
                     <a href="{{ route('menu') }}?category=Makanan">
@@ -48,7 +37,6 @@
                             alt="Kategori Makanan"
                             class="foodzy-category-icon">
                     </a>
-
                     <h6>
                         <a href="{{ route('menu') }}?category=Makanan">
                             Makanan
@@ -62,7 +50,6 @@
                             alt="Kategori Minuman"
                             class="foodzy-category-icon">
                     </a>
-
                     <h6>
                         <a href="{{ route('menu') }}?category=Minuman">
                             Minuman
@@ -76,32 +63,24 @@
                             alt="Kategori Cemilan dan Dessert"
                             class="foodzy-category-icon">
                     </a>
-
                     <h6>
                         <a href="{{ route('menu') }}?category=Cemilan%20%26%20Dessert">
                             Cemilan & Dessert
                         </a>
                     </h6>
                 </div>
-
             </div>
-
         </div>
     </div>
-
     <img alt="Foodzy"
         class="hero1-shape-start position-absolute"
         src="{{ asset('assets/landing/img/home-1/home-shape-start.png') }}">
-
     <img alt="Foodzy"
         class="hero1-shape-end position-absolute d-sm-block d-none"
         src="{{ asset('assets/landing/img/home-1/home-shape-end.png') }}">
-
 </section>
 <section class="offer-section position-relative pt-80 pb-80 fix">
-
     <div class="container">
-
         <div class="section-title-style1 mb-30">
             <div class="d-flex flex-column gap-2">
                 <h3 class="text-black fs-30 lh-1 fw-semibold">
@@ -110,22 +89,18 @@
                 <span class="w-32px section-badge1"></span>
             </div>
         </div>
-
         <div class="row g-4">
             <div class="col-sm-6 col-lg-4">
                 <a href="{{ route('menu') }}?category=Makanan">
                     <div class="foodzy-category-card p-4"
                         style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900')">
-
                         <div class="cont">
                             <p class="theme2-bg fs-15 d-inline-block text-center rounded-pill py-1 px-3 fw-semibold mb-3">
                                 BANYAK PILIHAN MENU
                             </p>
-
                             <h3 class="text-uppercase fs-30 heading-font-bhalo fw-bold mb-2">
                                 Makanan
                             </h3>
-
                             <span class="fw-semibold">
                                 Lihat Menu →
                             </span>
@@ -137,16 +112,13 @@
                 <a href="{{ route('menu') }}?category=Minuman">
                     <div class="foodzy-category-card p-4"
                         style="background-image: url('https://images.unsplash.com/photo-1544145945-f90425340c7e?w=900')">
-
                         <div class="cont">
                             <p class="theme2-bg fs-15 d-inline-block text-center rounded-pill py-1 px-3 fw-semibold mb-3">
                                 BANYAK PILIHAN MENU
                             </p>
-
                             <h3 class="text-uppercase fs-30 heading-font-bhalo fw-bold mb-2">
                                 Minuman
                             </h3>
-
                             <span class="fw-semibold">
                                 Lihat Menu →
                             </span>
@@ -175,17 +147,12 @@
                     </div>
                 </a>
             </div>
-
         </div>
     </div>
-
 </section>
 <section class="restaurant-section position-relative pb-80 fix">
-
     <div class="container">
-
         <div class="d-flex align-items-end justify-content-between gap-3 flex-wrap mb-30 pb-xl-0 pb-2">
-
             <div class="section-title-style1">
                 <div class="d-flex flex-column gap-2">
                     <h3 class="text-black fs-30 lh-1 fw-semibold">
@@ -194,26 +161,18 @@
                     <span class="w-32px section-badge1"></span>
                 </div>
             </div>
-
             <a class="theme-btn btn-outline-blak heading-font"
                 href="{{ route('menu') }}">
                 Lihat Semua Menu
                 <i class="fa-solid fa-arrow-right"></i>
             </a>
-
         </div>
-
         <div class="row g-4">
-
             @forelse($menus as $menu)
-
                 <div class="col-sm-6 col-lg-4 col-xl-3">
-
                     <div class="foodzy-menu-card">
                         <div class="foodzy-menu-image-wrap">
-
                             @if($menu->image)
-
                                 @if(\Illuminate\Support\Str::startsWith($menu->image, ['http://', 'https://']))
                                     <img
                                         alt="{{ $menu->name }}"
@@ -227,20 +186,15 @@
                                         src="{{ asset('storage/' . $menu->image) }}"
                                         loading="lazy">
                                 @endif
-
                             @else
-
                                 <img
                                     alt="{{ $menu->name }}"
                                     class="foodzy-menu-image"
                                     src="{{ asset('assets/landing/img/home-1/restaurant-thumb1.jpg') }}"
                                     loading="lazy">
-
                             @endif
-
                         </div>
                         <div class="foodzy-menu-content">
-
                             <span class="fs-14 text-clr mb-2">
                                 {{ $menu->category }}
                             </span>
@@ -251,47 +205,31 @@
                                     {{ $menu->name }}
                                 </a>
                             </h6>
-
                             <p class="foodzy-menu-description text-clr fs-15 mb-3">
                                 {{ \Illuminate\Support\Str::limit($menu->description, 65) }}
                             </p>
-
                             <div class="d-flex align-items-center justify-content-between gap-2 mt-auto">
-
                                 <h6 class="foodzy-price fs-16 fw-bold mb-0">
                                     Rp{{ number_format($menu->price, 0, ',', '.') }}
                                 </h6>
-
                                 <a class="theme-btn py-2 px-3"
                                     href="{{ route('menu') }}?search={{ urlencode($menu->name) }}">
                                     Pilih
                                 </a>
-
                             </div>
-
                         </div>
-
                     </div>
-
                 </div>
-
             @empty
-
                 <div class="col-12 text-center py-5">
                     <p>Belum ada menu yang tersedia.</p>
                 </div>
-
             @endforelse
-
         </div>
-
     </div>
-
 </section>
 <section class="restaurant-near-section position-relative pt-80 pb-80 fix">
-
     <div class="container">
-
         <div class="section-title-style1 mb-30">
             <div class="d-flex flex-column gap-2">
                 <h3 class="text-black fs-30 lh-1 fw-semibold">
@@ -300,7 +238,6 @@
                 <span class="w-32px section-badge1"></span>
             </div>
         </div>
-
         <div class="row g-4">
             <div class="col-sm-6 col-lg-4">
                 <div class="foodzy-info-card">
@@ -312,23 +249,19 @@
                             src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700"
                             loading="lazy">
                     </div>
-
                     <div class="cont">
                         <h5 class="mb-2">
                             Pilihan Menu Beragam
                         </h5>
-
                         <p>
                             Tersedia banyak pilihan makanan, minuman,
                             dan cemilan untuk menemani aktivitasmu.
                         </p>
                     </div>
-
                 </div>
             </div>
             <div class="col-sm-6 col-lg-4">
                 <div class="foodzy-info-card">
-
                     <div class="thumb">
                         <img
                             alt="Pemesanan makanan melalui ponsel"
@@ -336,18 +269,15 @@
                             src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=700&q=700"
                             loading="lazy">
                     </div>
-
                     <div class="cont">
                         <h5 class="mb-2">
                             Pemesanan Praktis
                         </h5>
-
                         <p>
                             Pilih menu, masukkan ke keranjang,
                             dan lakukan checkout dengan mudah.
                         </p>
                     </div>
-
                 </div>
             </div>
             <div class="col-sm-6 col-lg-4">
@@ -360,24 +290,18 @@
                             src="https://images.unsplash.com/photo-1526367790999-0150786686a2?w=700"
                             loading="lazy">
                     </div>
-
                     <div class="cont">
                         <h5 class="mb-2">
                             Status Pesanan
                         </h5>
-
                         <p>
                             Pantau pesanan mulai dari menunggu konfirmasi,
                             disiapkan, hingga diterima.
                         </p>
                     </div>
-
                 </div>
             </div>
-
         </div>
-
     </div>
-
 </section>
 @endsection

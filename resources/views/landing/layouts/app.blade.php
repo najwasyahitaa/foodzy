@@ -1,15 +1,10 @@
 <!DOCTYPE html>
 <html lang="id" class="{{ request()->routeIs('login') ? 'h-100' : '' }}">
-
 <head>
     @include('landing.layouts.head')
 </head>
-
 <body class="{{ request()->routeIs('login') ? 'h-100' : '' }}">
-
     @if (!request()->routeIs('login'))
-
-        <!-- Preloader -->
         <div id="preloader" class="preloader">
             <div class="animation-preloader">
                 <div class="spinner"></div>
@@ -24,26 +19,17 @@
                 <p class="text-center">Loading</p>
             </div>
         </div>
-
-        <!-- Header -->
         @if (request()->routeIs('home'))
             @include('landing.layouts.header-home')
         @else
             @include('landing.layouts.header')
         @endif
-
     @endif
-
-    <!-- Content -->
     @yield('content')
-
     @if (!request()->routeIs('login'))
         <!-- Footer -->
         @include('landing.layouts.footer')
     @endif
-
-    <!-- JavaScript -->
     @include('landing.layouts.script')
-
 </body>
 </html>

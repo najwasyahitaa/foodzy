@@ -1,11 +1,9 @@
 @extends('landing.layouts.app')
 @section('title', 'Detail Menu | Foodzy')
 @section('content')
-
-    {{-- Breadcrumb --}}
-    <section class="breadcrumb-section position-relative fix bg-cover" style="background-image: url('{{ asset('assets/landing/img/hero/breadcrumb-banner.jpg') }}')">
-        <div class="container">
-            <div class="breadcrumb-content">
+<section class="breadcrumb-section position-relative fix bg-cover" style="background-image: url('{{ asset('assets/landing/img/hero/breadcrumb-banner.jpg') }}')">
+    <div class="container">
+        <div class="breadcrumb-content">
                 <h2 class="white-clr fw-semibold text-center heading-font mb-2"> Detail Menu</h2>
                 <ul class="breadcrumb align-items-center justify-content-center flex-wrap gap-3">
                     <li> <a href="{{ route('home') }}">Beranda</a></li>
@@ -19,7 +17,6 @@
         <img src="{{ asset('assets/landing/img/home-1/home-shape-start.png') }}" alt="img"class="bread-shape-start position-absolute">
         <img src="{{ asset('assets/landing/img/home-1/home-shape-end.png') }}" alt="img" class="bread-shape-end position-absolute d-sm-block d-none">
     </section>
-   
     <section class="shop-section position-relative z-1 fix section-padding pb-100">
         <div class="container">
             <div class="row g-4">
@@ -46,9 +43,7 @@
                             <span class="theme3-clr">Tersedia</span>
                         </div>
                         <p class="text-clr mb-30 fs-16"> {{ $menu->description ?: 'Belum ada deskripsi untuk menu ini.' }} </p>
-
                         @if (Auth::check())
-
                             <form action="{{ route('cart.add', $menu->id) }}" method="POST">
                                 @csrf
                                 <div class="mb-30">

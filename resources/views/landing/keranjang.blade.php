@@ -1,7 +1,6 @@
 @extends('landing.layouts.app')
 @section('title', 'Keranjang | Foodzy')
 @section('content')
-{{-- Breadcrumb --}}
 <section class="breadcrumb-section position-relative fix bg-cover" style="background-image: url('{{ asset('assets/landing/img/hero/breadcrumb-banner.jpg') }}')">
     <div class="container">
         <div class="breadcrumb-content">
