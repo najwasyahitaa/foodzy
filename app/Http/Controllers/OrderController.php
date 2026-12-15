@@ -28,7 +28,18 @@ class OrderController extends Controller
         return view('landing.detail-pesanan', compact('order'));
     }
 
-    // Menampilkan status pesanan berdasarkan pesanan yang dipilih
+    // Menampilkan daftar status seluruh pesanan
+    public function statusIndex()
+    {
+        $orders = Order::where('user_id', Auth::id())
+            ->with('details', 'payment')
+            ->latest()
+            ->paginate(10);
+
+        return view('landing.status-pesanan-index', compact('orders'));
+    }
+
+    // Menampilkan status berdasarkan pesanan yang dipilih
     public function status($id)
     {
         $order = Order::where('user_id', Auth::id())

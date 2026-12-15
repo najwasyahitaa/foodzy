@@ -38,7 +38,7 @@
                         Riwayat Pesanan
                     </a>
 
-                    <a href="{{ route('orders.index') }}"
+                    <a href="{{ route('orders.status.index') }}"
                         class="text-white fs-16 fw-semibold">
                         Status Pesanan
                     </a>

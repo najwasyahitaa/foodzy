@@ -92,12 +92,21 @@ Route::middleware('auth')->group(function () {
     Route::post('/checkout', [CheckoutController::class, 'store'])
     ->name('checkout.store');
 
-    Route::get('/pesanan', [OrderController::class, 'index'])->name('orders.index');
+    // RIWAYAT PESANAN
+    Route::get('/pesanan', [OrderController::class, 'index'])
+        ->name('orders.index');
 
-    Route::get('/pesanan/{id}', [OrderController::class, 'show'])->name('orders.show');
+    // DETAIL PESANAN
+    Route::get('/pesanan/{id}', [OrderController::class, 'show'])
+        ->name('orders.show');
 
+    // HALAMAN DAFTAR STATUS PESANAN
+    Route::get('/status-pesanan', [OrderController::class, 'statusIndex'])
+        ->name('orders.status.index');
+
+    // STATUS DETAIL SATU PESANAN
     Route::get('/status-pesanan/{id}', [OrderController::class, 'status'])
-    ->name('orders.status');
+        ->name('orders.status');
 });
 
 
