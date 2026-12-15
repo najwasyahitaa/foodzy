@@ -1,4 +1,4 @@
-<header class="header-1 white-variation" id="header-sticky">
+<header class="header-1 white-variation foodzy-header" id="header-sticky">
     <div class="container">
         <div class="mega-menu-wrapper">
             <div class="header-main d-flex align-items-center justify-content-between">
@@ -7,48 +7,33 @@
                         <img
                             alt="Foodzy"
                             src="{{ asset('assets/landing/img/logo/logo.png') }}"
-                            style="width: 190px; height: auto; max-height: 65px; object-fit: contain; image-rendering: auto;">
+                            style="width: 190px; height: auto; max-height: 65px; object-fit: contain;">
                     </a>
                 </div>
-                <nav class="d-flex align-items-center gap-4">
-                    <a href="{{ route('home') }}"
-                        class="text-white fs-16 fw-semibold">
-                        Beranda
-                    </a>
-                    <a href="{{ route('menu') }}"
-                        class="text-white fs-16 fw-semibold">
-                        Menu Makanan
-                    </a>
-                    <a href="{{ route('orders.index') }}"
-                        class="text-white fs-16 fw-semibold">
-                        Riwayat Pesanan
-                    </a>
-                    <a href="{{ route('orders.status.index') }}"
-                        class="text-white fs-16 fw-semibold">
-                        Status Pesanan
-                    </a>
+                <nav class="foodzy-header-nav d-flex align-items-center gap-4">
+                    <a href="{{ route('home') }}">Beranda</a>
+                    <a href="{{ route('menu') }}">Menu Makanan</a>
+                    <a href="{{ route('orders.index') }}">Riwayat Pesanan</a>
+                    <a href="{{ route('orders.status.index') }}">Status Pesanan</a>
                 </nav>
                 <div class="d-flex align-items-center gap-3">
                     @if (Auth::check())
                         <a href="{{ route('profile.index') }}"
-                            class="bg-white rounded-pill d-center gap-2 fw-bold fs-14 h-40px px-4"
-                            style="color: #ff5700;">
+                            class="foodzy-header-profile">
                             <i class="fa-regular fa-user"></i>
                             Profil Saya
                         </a>
                     @else
                         <a href="{{ route('login') }}"
-                            class="bg-white rounded-pill d-center gap-2 fw-bold fs-14 h-40px px-4"
-                            style="color: #ff5700;">
+                            class="foodzy-header-profile">
                             <i class="fa-regular fa-user"></i>
                             Login
                         </a>
                     @endif
                     <a href="{{ route('cart.index') }}"
-                        class="position-relative bg-white rounded-circle d-center w-40px h-40px"
-                        title="Keranjang"
-                        style="color: #ff5700;">
-                        <i class="fa-solid fa-cart-shopping fs-18"></i>
+                        class="foodzy-header-cart"
+                        title="Keranjang">
+                        <i class="fa-solid fa-cart-shopping"></i>
                     </a>
                 </div>
             </div>

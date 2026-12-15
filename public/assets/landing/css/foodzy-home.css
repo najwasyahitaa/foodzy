@@ -1,4 +1,8 @@
 
+/* ================================
+   HERO SECTION
+================================ */
+
 .foodzy-hero {
     position: relative;
     background-position: center;
@@ -17,6 +21,7 @@
 }
 
 /* HERO CATEGORY */
+
 .foodzy-hero-categories {
     width: 100%;
     max-width: 650px;
@@ -74,6 +79,7 @@
 }
 
 /* CATEGORY CARD */
+
 .foodzy-category-card {
     position: relative;
     min-height: 300px;
@@ -126,7 +132,10 @@
     line-height: 1.6;
 }
 
-/* MENU CARD */
+/* ================================
+   MENU CARD
+================================ */
+
 .foodzy-menu-card {
     height: 100%;
     overflow: hidden;
@@ -144,6 +153,7 @@
 }
 
 /* GAMBAR MENU FOODZY */
+
 .foodzy-menu-image-wrap {
     width: 100%;
     height: 220px;
@@ -181,7 +191,8 @@
     color: #f58220;
 }
 
-/* GAMBAR MENU LANDING - SESUAI BLADE RESTAURANT CARD */
+/* GAMBAR MENU LANDING */
+
 .shop-section .restaurant-card {
     height: 100% !important;
     overflow: hidden !important;
@@ -228,7 +239,10 @@
     line-height: 1.5;
 }
 
-/* INFO CARD */
+/* ================================
+   INFO CARD
+================================ */
+
 .foodzy-info-card {
     height: 100%;
     overflow: hidden;
@@ -265,8 +279,169 @@
     margin-bottom: 0;
 }
 
-/* RESPONSIVE */
+/* ================================
+   PROFIL PELANGGAN
+================================ */
+
+.foodzy-profile-page {
+    padding: 55px 0 75px !important;
+    background: #fff;
+}
+
+.foodzy-profile-page .container {
+    max-width: 1000px;
+}
+
+.foodzy-profile-card {
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 40px 45px;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.foodzy-profile-heading {
+    margin-bottom: 30px;
+}
+
+.foodzy-profile-heading span {
+    color: #f05a00;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.foodzy-profile-heading h2 {
+    margin: 10px 0 !important;
+    color: #222 !important;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.foodzy-profile-heading p {
+    margin: 0;
+    color: #666 !important;
+    font-size: 16px;
+}
+
+.foodzy-profile-info {
+    margin-top: 25px;
+    border-top: 1px solid #eeeeee;
+}
+
+.foodzy-profile-item {
+    padding: 20px 8px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.foodzy-profile-item label {
+    display: block;
+    margin-bottom: 8px;
+    color: #666 !important;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.foodzy-profile-item p {
+    margin: 0;
+    color: #222 !important;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.foodzy-profile-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.foodzy-profile-actions form {
+    margin: 0;
+}
+
+.foodzy-profile-btn {
+    min-height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border: 1px solid #ff5e00;
+    border-radius: 5px;
+    background: #ff5e00;
+    color: #fff !important;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.foodzy-profile-btn:hover {
+    background: #e94f00;
+    color: #fff !important;
+}
+
+.foodzy-profile-btn.logout {
+    background: #fff;
+    color: #ff5e00 !important;
+}
+
+.foodzy-profile-btn.logout:hover {
+    background: #ff5e00;
+    color: #fff !important;
+}
+
+/* ================================
+   BANNER HALAMAN
+================================ */
+
+.foodzy-page-banner {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    text-align: center;
+    position: relative;
+}
+
+.foodzy-page-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.foodzy-page-banner .container {
+    position: relative;
+    z-index: 1;
+}
+
+.foodzy-page-banner-content {
+    padding: 65px 15px;
+}
+
+.foodzy-page-banner h1 {
+    color: #fff !important;
+    font-size: 58px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.foodzy-page-banner p {
+    color: #fff !important;
+    font-size: 18px;
+    margin: 0;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
 @media (max-width: 767px) {
+
     .foodzy-hero .hero-content1 {
         padding-top: 70px;
         padding-bottom: 65px;
@@ -298,10 +473,129 @@
         height: 170px;
     }
 
-    /* GAMBAR MENU LANDING HP */
     .shop-section .restaurant-card .thumb {
         height: 190px !important;
         min-height: 190px !important;
         max-height: 190px !important;
+    }
+
+    .foodzy-page-banner {
+        min-height: 280px;
+    }
+
+    .foodzy-page-banner-content {
+        padding: 45px 10px;
+    }
+
+    .foodzy-page-banner h1 {
+        font-size: 36px;
+    }
+
+    .foodzy-page-banner p {
+        font-size: 15px;
+    }
+
+    .foodzy-profile-page {
+        padding: 40px 0 55px !important;
+    }
+
+    .foodzy-profile-card {
+        padding: 28px 22px;
+        margin: 10px auto;
+    }
+
+    .foodzy-profile-heading h2 {
+        font-size: 25px;
+    }
+
+    .foodzy-profile-item {
+        padding: 18px 5px;
+    }
+
+    .foodzy-profile-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .foodzy-profile-actions form,
+    .foodzy-profile-btn {
+        width: 100%;
+    }
+}
+
+/* HEADER FOODZY */
+.foodzy-header {
+    background: #ff5e00 !important;
+    position: relative;
+    z-index: 999;
+}
+
+.foodzy-header .header-main {
+    min-height: 105px;
+}
+
+.foodzy-header-nav a {
+    color: #fff !important;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.foodzy-header-nav a:hover {
+    color: #ffe0cc !important;
+}
+
+.foodzy-header-profile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 23px;
+    border-radius: 30px;
+    background: #fff;
+    color: #ff5e00 !important;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.foodzy-header-profile:hover {
+    background: #fff0e8;
+    color: #e94f00 !important;
+}
+
+.foodzy-header-cart {
+    width: 45px;
+    height: 45px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff;
+    color: #ff5e00 !important;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.foodzy-header-cart:hover {
+    background: #fff0e8;
+    color: #e94f00 !important;
+}
+
+@media (max-width: 991px) {
+    .foodzy-header .header-main {
+        min-height: 85px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .foodzy-header-nav {
+        flex-wrap: wrap;
+        gap: 15px !important;
+    }
+
+    .foodzy-header-nav a {
+        font-size: 14px;
     }
 }
