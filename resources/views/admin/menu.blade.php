@@ -62,9 +62,10 @@
                                     <label class="form-label">Kategori <span class="text-danger">*</span></label>
                                     <select name="category" class="form-control default-select" required>
                                         <option value="">Pilih Kategori</option>
-                                        <<option value="makanan">Makanan</option>
-                                        <option value="minuman">Minuman</option>
-                                        <option value="Cemilan & Dessert">Cemilan & Dessert</option>                                    </select>
+                                        <option value="Makanan">Makanan</option>
+                                        <option value="Minuman">Minuman</option>
+                                        <option value="Cemilan & Dessert">Cemilan & Dessert</option>
+                                    </select>
                                 </div>
 
                                 <div class="col-xl-4 mb-3">
@@ -88,7 +89,7 @@
                                 </div>
 
                                 <div class="col-xl-12">
-                                    <button type="submit" class="btn btn-primary">
+                                    <button type="submit" class="btn btn-success">
                                         <i class="fa fa-save me-1"></i> Simpan Menu
                                     </button>
                                     <button type="reset" class="btn btn-light ms-2">
@@ -218,7 +219,7 @@
                                         <td>
                                             <div class="d-flex">
 
-                                                <a href="{{ route('admin.menu.edit', $menu->id) }}" class="btn btn-primary shadow btn-xs sharp me-1" title="Edit">
+                                                <a href="{{ route('admin.menu.edit', $menu->id) }}" class="btn btn-success shadow btn-xs sharp me-1" title="Edit">
                                                     <i class="fa fa-pencil"></i>
                                                 </a>
 

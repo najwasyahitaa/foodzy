@@ -4,9 +4,7 @@
 
 @section('content')
 
-{{-- BREADCRUMB --}}
-<section class="breadcrumb-section position-relative fix bg-cover"
-    style="background-image: url('{{ asset('assets/landing/img/hero/breadcrumb-banner.jpg') }}')">
+<section class="breadcrumb-section position-relative fix bg-cover" style="background-image: url('{{ asset('assets/landing/img/hero/breadcrumb-banner.jpg') }}')">
 
     <div class="container">
         <div class="breadcrumb-content">
@@ -21,21 +19,19 @@
         </div>
     </div>
 </section>
-
-{{-- DAFTAR TUGAS KURIR --}}
 <section class="shop-section section-padding">
     <div class="container">
 
         @if(session('success'))
-            <div class="alert alert-success">
-                {{ session('success') }}
-            </div>
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
         @endif
 
         @if(session('error'))
-            <div class="alert alert-danger">
-                {{ session('error') }}
-            </div>
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
         @endif
 
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
@@ -71,60 +67,52 @@
 
                 <tbody>
                     @forelse($orders as $order)
-                        <tr>
-                            <td>{{ $order->order_code }}</td>
-                            <td>{{ $order->customer_name }}</td>
-                            <td>{{ $order->customer_phone }}</td>
-                            <td>{{ $order->customer_address }}</td>
-                            <td>{{ $order->items_summary }}</td>
-                            <td>{{ $order->status }}</td>
+                    <tr>
+                        <td>{{ $order->order_code }}</td>
+                        <td>{{ $order->customer_name }}</td>
+                        <td>{{ $order->customer_phone }}</td>
+                        <td>{{ $order->customer_address }}</td>
+                        <td>{{ $order->items_summary }}</td>
+                        <td>{{ $order->status }}</td>
 
-                            <td>
-                                @if($order->status === 'Sedang Disiapkan')
-                                    <form method="POST"
-                                        action="{{ route('courier.orders.status', $order) }}">
-                                        @csrf
-                                        @method('PATCH')
+                        <td>
+                            @if($order->status === 'Sedang Disiapkan')
+                            <form method="POST" action="{{ route('courier.orders.status', $order) }}">
+                                @csrf
+                                @method('PATCH')
 
-                                        <input type="hidden"
-                                            name="status"
-                                            value="Dalam Perjalanan">
+                                <input type="hidden" name="status" value="Dalam Perjalanan">
 
-                                        <button type="submit"
-                                            class="btn btn-primary btn-sm">
-                                            Mulai Antar
-                                        </button>
-                                    </form>
+                                <button type="submit" class="btn btn-primary btn-sm">
+                                    Mulai Antar
+                                </button>
+                            </form>
 
-                                @elseif($order->status === 'Dalam Perjalanan')
-                                    <form method="POST"
-                                        action="{{ route('courier.orders.status', $order) }}">
-                                        @csrf
-                                        @method('PATCH')
+                            @elseif($order->status === 'Dalam Perjalanan')
+                            <form method="POST" action="{{ route('courier.orders.status', $order) }}">
+                                @csrf
+                                @method('PATCH')
 
-                                        <input type="hidden"
-                                            name="status"
-                                            value="Pesanan Diterima">
+                                <input type="hidden" name="status" value="Pesanan Diterima">
 
-                                        <button type="submit"
-                                            class="btn btn-success btn-sm">
-                                            Tandai Diterima
-                                        </button>
-                                    </form>
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    Tandai Diterima
+                                </button>
+                            </form>
 
-                                @else
-                                    <span class="text-clr">
-                                        Selesai
-                                    </span>
-                                @endif
-                            </td>
-                        </tr>
+                            @else
+                            <span class="text-clr">
+                                Selesai
+                            </span>
+                            @endif
+                        </td>
+                    </tr>
                     @empty
-                        <tr>
-                            <td colspan="7" class="text-center py-4">
-                                Belum ada pesanan yang ditugaskan.
-                            </td>
-                        </tr>
+                    <tr>
+                        <td colspan="7" class="text-center py-4">
+                            Belum ada pesanan yang ditugaskan.
+                        </td>
+                    </tr>
                     @endforelse
                 </tbody>
 

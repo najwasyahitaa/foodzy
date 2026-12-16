@@ -7,20 +7,18 @@
 @section('content')
 
 <div class="container-fluid">
-    <!-- Tambah Menu -->
     <div class="modal fade" id="addOrderModalside">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Tambah Menu</h5>
-                    <button class="btn-close" data-bs-dismiss="modal" type="button">
-                    </button>
+                    <button class="btn-close" data-bs-dismiss="modal" type="button"></button>
                 </div>
                 <div class="modal-body">
                     <form>
                         <div class="form-group mb-3">
                             <label class="form-label">Nama Menu</label>
-                            <input class="form-control" type="text" placeholder="Masukkan nama menu" />
+                            <input class="form-control" type="text" placeholder="Masukkan nama menu">
                         </div>
                         <div class="form-group mb-3">
                             <label class="form-label">Kategori</label>
@@ -33,11 +31,11 @@
                         </div>
                         <div class="form-group mb-3">
                             <label class="form-label">Harga (Rp)</label>
-                            <input class="form-control" type="number" placeholder="Masukkan harga menu" />
+                            <input class="form-control" type="number" placeholder="Masukkan harga menu">
                         </div>
                         <div class="form-group mb-3">
                             <label class="form-label">Jumlah Stok</label>
-                            <input class="form-control" type="number" placeholder="Masukkan jumlah stok" />
+                            <input class="form-control" type="number" placeholder="Masukkan jumlah stok">
                         </div>
                         <div class="form-group">
                             <button class="btn btn-primary" type="button">Simpan Menu</button>
@@ -48,7 +46,6 @@
         </div>
     </div>
 
-    <!-- row -->
     <div class="row">
         <div class="col-12">
             <div class="card">
@@ -245,9 +242,11 @@
                 </div>
             </div>
         </div>
+    </div>
+</div>
 
-        <script src="{{ asset('assets/admin/vendor/datatables/js/jquery.dataTables.min.js') }}"></script>
-        <script src="{{ asset('assets/admin/vendor/datatables/js/dataTables.responsive.min.js') }}"></script>
-        <script src="{{ asset('assets/admin/js/plugins-init/datatables.init.js') }}"></script>
+<script src="{{ asset('assets/admin/vendor/datatables/js/jquery.dataTables.min.js') }}"></script>
+<script src="{{ asset('assets/admin/vendor/datatables/js/dataTables.responsive.min.js') }}"></script>
+<script src="{{ asset('assets/admin/js/plugins-init/datatables.init.js') }}"></script>
 
-        @endsection
+@endsection

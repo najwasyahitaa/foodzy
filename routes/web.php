@@ -85,10 +85,10 @@ Route::middleware('auth')->group(function () {
         ->name('cart.complete');
 
     Route::get('/checkout', [CheckoutController::class, 'index'])
-    ->name('checkout.index');
+        ->name('checkout.index');
 
     Route::post('/checkout', [CheckoutController::class, 'store'])
-    ->name('checkout.store');
+        ->name('checkout.store');
 
     // RIWAYAT PESANAN
     Route::get('/pesanan', [OrderController::class, 'index'])
@@ -125,6 +125,9 @@ Route::middleware(['auth', 'role:admin'])
 
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])
             ->name('dashboard');
+
+        Route::get('/notifikasi', [AdminDashboardController::class, 'notifications'])
+            ->name('notifications');
 
         Route::resource('/menu', AdminMenuController::class)->names('menu');
 

@@ -15,28 +15,41 @@ class AdminReportController extends Controller
         $now = Carbon::now();
 
         // ------------------------------------------------------------
-        // 1. Deteksi otomatis nama tabel & kolom (aman untuk variasi nama)
+        // 1. Deteksi otomatis nama tabel & kolom
         // ------------------------------------------------------------
         $orders = $this->table(['orders', 'pesanan', 'pesanans']);
-        $items  = $this->table(['order_items', 'order_details', 'detail_pesanan', 'detail_pesanans', 'pesanan_items', 'pesanan_detail']);
+        $items  = $this->table([
+            'order_items',
+            'order_details',
+            'detail_pesanan',
+            'detail_pesanans',
+            'pesanan_items',
+            'pesanan_detail'
+        ]);
         $menus  = $this->table(['menus', 'foods', 'menu', 'makanan', 'products']);
         $cats   = $this->table(['categories', 'kategori', 'kategoris', 'category'], false);
 
-        $iOrder  = $this->column($items, ['order_id', 'pesanan_id']);
-        $iMenu   = $this->column($items, ['menu_id', 'food_id', 'product_id', 'makanan_id']);
-        $iQty    = $this->column($items, ['quantity', 'qty', 'jumlah']);
+        $iOrder = $this->column($items, ['order_id', 'pesanan_id']);
+        $iMenu  = $this->column($items, ['menu_id', 'food_id', 'product_id', 'makanan_id']);
+        $iQty   = $this->column($items, ['quantity', 'qty', 'jumlah']);
+
         $oStatus = $this->column($orders, ['status', 'order_status', 'status_pesanan'], false);
-        $mName   = $this->column($menus, ['name', 'nama', 'nama_menu', 'title']);
-        $mPrice  = $this->column($menus, ['price', 'harga'], false);
-        $mImage  = $this->column($menus, ['image', 'gambar', 'foto', 'photo', 'img'], false);
-        $mCatFk  = $this->column($menus, ['category_id', 'kategori_id'], false);
-        $mCatTx  = $this->column($menus, ['category', 'kategori'], false);
-        $cName   = $cats ? $this->column($cats, ['name', 'nama', 'nama_kategori', 'title'], false) : null;
+
+        $mName  = $this->column($menus, ['name', 'nama', 'nama_menu', 'title']);
+        $mPrice = $this->column($menus, ['price', 'harga'], false);
+        $mImage = $this->column($menus, ['image', 'gambar', 'foto', 'photo', 'img'], false);
+        $mCatFk = $this->column($menus, ['category_id', 'kategori_id'], false);
+        $mCatTx = $this->column($menus, ['category', 'kategori'], false);
+
+        $cName = $cats
+            ? $this->column($cats, ['name', 'nama', 'nama_kategori', 'title'], false)
+            : null;
 
         // ------------------------------------------------------------
-        // 2. Data menu (+ nama kategori)
+        // 2. Data menu dan kategori
         // ------------------------------------------------------------
         $menuQuery = DB::table($menus . ' as m');
+
         if ($cats && $mCatFk && $cName) {
             $menuQuery->leftJoin($cats . ' as c', 'c.id', '=', 'm.' . $mCatFk)
                 ->select('m.*', DB::raw('c.' . $cName . ' as cat_name'));
@@ -45,8 +58,10 @@ class AdminReportController extends Controller
         }
 
         $info = [];
+
         foreach ($menuQuery->get() as $m) {
             $cat = $m->cat_name ?? ($mCatTx ? ($m->{$mCatTx} ?? '') : '');
+
             $info[$m->id] = [
                 'id'       => $m->id,
                 'name'     => $m->{$mName},
@@ -58,44 +73,66 @@ class AdminReportController extends Controller
         }
 
         // ------------------------------------------------------------
-        // 3. Semua baris penjualan (pesanan yang tidak dibatalkan)
+        // 3. Semua baris penjualan
         // ------------------------------------------------------------
         $q = DB::table($items . ' as oi')
             ->join($orders . ' as o', 'o.id', '=', 'oi.' . $iOrder)
             ->whereNotNull('o.created_at');
 
         if ($oStatus) {
-            $q->whereNotIn('o.' . $oStatus, ['cancelled', 'canceled', 'dibatalkan', 'batal', 'failed', 'expired', 'gagal']);
+            $q->whereNotIn('o.' . $oStatus, [
+                'cancelled',
+                'canceled',
+                'dibatalkan',
+                'batal',
+                'failed',
+                'expired',
+                'gagal'
+            ]);
         }
 
-        $rows = $q->select('oi.' . $iMenu . ' as menu_id', DB::raw('oi.' . $iQty . ' as qty'), 'o.created_at')
+        $rows = $q->select(
+            'oi.' . $iMenu . ' as menu_id',
+            DB::raw('oi.' . $iQty . ' as qty'),
+            'o.created_at'
+        )
             ->get()
-            ->map(fn ($r) => (object) [
+            ->map(fn($r) => (object) [
                 'menu_id' => $r->menu_id,
                 'qty'     => (int) $r->qty,
                 'at'      => Carbon::parse($r->created_at),
             ])
-            ->filter(fn ($r) => isset($info[$r->menu_id]))
+            ->filter(fn($r) => isset($info[$r->menu_id]))
             ->values();
 
-        $sum = fn ($c) => $c->groupBy('menu_id')->map(fn ($g) => $g->sum('qty'))->sortDesc();
+        $sum = fn($c) => $c->groupBy('menu_id')
+            ->map(fn($g) => $g->sum('qty'))
+            ->sortDesc();
 
         // ------------------------------------------------------------
-        // 4. Menu Paling Favorit (total & persentase asli)
+        // 4. Menu Paling Favorit
         // ------------------------------------------------------------
         $grand = $rows->sum('qty');
-        $fav = ['all' => [], 'makanan' => [], 'minuman' => [], 'dessert' => []];
+
+        $fav = [
+            'all'      => [],
+            'makanan'  => [],
+            'minuman'  => [],
+            'dessert'  => []
+        ];
+
         foreach ($sum($rows) as $id => $qty) {
             $row = $info[$id] + [
                 'total'   => $qty,
                 'percent' => $grand ? round($qty / $grand * 100, 1) : 0,
             ];
+
             $fav['all'][] = $row;
             $fav[$info[$id]['group']][] = $row;
         }
 
         // ------------------------------------------------------------
-        // 5. Periode: 30 hari terakhir / 7 hari terakhir / hari ini
+        // 5. Menu Terlaris berdasarkan periode
         // ------------------------------------------------------------
         $windows = [
             'bulanan'  => $now->copy()->subDays(29)->startOfDay(),
@@ -103,112 +140,178 @@ class AdminReportController extends Controller
             'harian'   => $now->copy()->startOfDay(),
         ];
 
-        // Menu Terlaris (+ Menu Trending Harian)
         $terlaris = [];
+
         foreach ($windows as $key => $start) {
-            $terlaris[$key] = $sum($rows->filter(fn ($r) => $r->at->gte($start)))
-                ->take(10)
-                ->map(fn ($qty, $id) => $info[$id] + ['total' => $qty])
+            $terlaris[$key] = $sum(
+                $rows->filter(fn($r) => $r->at->gte($start))
+            )
+                ->map(fn($qty, $id) => $info[$id] + ['total' => $qty])
                 ->values();
         }
+
         $harian = $terlaris['harian']->take(5);
 
         // ------------------------------------------------------------
-        // 6. Menu Trending (persentase = porsi dari total periode,
-        //    arah grafik = dibanding periode sebelumnya yang sama panjang)
+        // 6. Menu Trending
         // ------------------------------------------------------------
         $trending = [];
+
         foreach ($windows as $key => $start) {
-            $len       = max(1, $now->timestamp - $start->timestamp);
+            $len = max(1, $now->timestamp - $start->timestamp);
             $prevStart = $start->copy()->subSeconds($len);
 
-            $cur  = $rows->filter(fn ($r) => $r->at->gte($start));
-            $prev = $rows->filter(fn ($r) => $r->at->gte($prevStart) && $r->at->lt($start));
+            $cur = $rows->filter(fn($r) => $r->at->gte($start));
 
-            $curSum  = $sum($cur);
+            $prev = $rows->filter(
+                fn($r) => $r->at->gte($prevStart) && $r->at->lt($start)
+            );
+
+            $curSum = $sum($cur);
             $prevSum = $sum($prev);
-            $total   = $cur->sum('qty');
+            $total = $cur->sum('qty');
 
-            $trending[$key] = $curSum->take(5)->map(function ($qty, $id) use ($info, $cur, $prevSum, $start, $len, $total) {
-                $buckets = [0, 0, 0, 0];
-                foreach ($cur->where('menu_id', $id) as $r) {
-                    $i = min(3, (int) floor(($r->at->timestamp - $start->timestamp) / $len * 4));
-                    $buckets[max(0, $i)] += $r->qty;
+            $trending[$key] = $curSum->take(5)->map(
+                function ($qty, $id) use ($info, $cur, $prevSum, $start, $len, $total) {
+                    $buckets = [0, 0, 0, 0];
+
+                    foreach ($cur->where('menu_id', $id) as $r) {
+                        $i = min(
+                            3,
+                            (int) floor(
+                                ($r->at->timestamp - $start->timestamp) / $len * 4
+                            )
+                        );
+
+                        $buckets[max(0, $i)] += $r->qty;
+                    }
+
+                    $mx = max($buckets);
+                    $pts = [];
+
+                    foreach ($buckets as $i => $v) {
+                        $pts[] = round($i * 47 / 3, 2) . ' ' .
+                            ($mx > 0 ? round(28.5 - $v / $mx * 27, 2) : 28.5);
+                    }
+
+                    return $info[$id] + [
+                        'total'      => $qty,
+                        'percent'    => $total ? round($qty / $total * 100, 1) : 0,
+                        'up'         => $qty >= ($prevSum[$id] ?? 0),
+                        'spark'      => implode(',', $buckets),
+                        'spark_line' => implode(' ', $pts),
+                    ];
                 }
-
-                // titik grafik mini (lebar 47, tinggi 30), sama seperti hasil render peity
-                $mx  = max($buckets);
-                $pts = [];
-                foreach ($buckets as $i => $v) {
-                    $pts[] = round($i * 47 / 3, 2) . ' ' . ($mx > 0 ? round(28.5 - $v / $mx * 27, 2) : 28.5);
-                }
-
-                return $info[$id] + [
-                    'total'      => $qty,
-                    'percent'    => $total ? round($qty / $total * 100, 1) : 0,
-                    'up'         => $qty >= ($prevSum[$id] ?? 0),
-                    'spark'      => implode(',', $buckets),
-                    'spark_line' => implode(' ', $pts),
-                ];
-            })->values();
+            )->values();
         }
 
         // ------------------------------------------------------------
-        // 7. Grafik Pesanan: harian (7 hari), mingguan (8 minggu), bulanan (12 bulan)
+        // 7. Grafik Pesanan
         // ------------------------------------------------------------
         $chart = [];
 
         $labels = $data = [];
+
         for ($i = 6; $i >= 0; $i--) {
             $d = $now->copy()->subDays($i);
+
             $labels[] = $d->translatedFormat('d M');
-            $data[]   = $rows->filter(fn ($r) => $r->at->isSameDay($d))->sum('qty');
+
+            $data[] = $rows->filter(
+                fn($r) => $r->at->isSameDay($d)
+            )->sum('qty');
         }
-        $chart['harian'] = $this->pack($labels, $data, $now->copy()->subDays(6)->startOfDay(), $rows, $now);
+
+        $chart['harian'] = $this->pack(
+            $labels,
+            $data,
+            $now->copy()->subDays(6)->startOfDay(),
+            $rows,
+            $now
+        );
 
         $labels = $data = [];
+
         $firstWeek = $now->copy()->startOfWeek()->subWeeks(7);
+
         for ($i = 7; $i >= 0; $i--) {
             $s = $now->copy()->startOfWeek()->subWeeks($i);
             $e = $s->copy()->endOfWeek();
+
             $labels[] = $s->translatedFormat('d M');
-            $data[]   = $rows->filter(fn ($r) => $r->at->between($s, $e))->sum('qty');
+
+            $data[] = $rows->filter(
+                fn($r) => $r->at->between($s, $e)
+            )->sum('qty');
         }
-        $chart['mingguan'] = $this->pack($labels, $data, $firstWeek, $rows, $now);
+
+        $chart['mingguan'] = $this->pack(
+            $labels,
+            $data,
+            $firstWeek,
+            $rows,
+            $now
+        );
 
         $labels = $data = [];
+
         $firstMonth = $now->copy()->startOfMonth()->subMonths(11);
+
         for ($i = 11; $i >= 0; $i--) {
             $s = $now->copy()->startOfMonth()->subMonths($i);
             $e = $s->copy()->endOfMonth();
-            $labels[] = $s->year === $now->year ? $s->translatedFormat('M') : $s->translatedFormat("M 'y");
-            $data[]   = $rows->filter(fn ($r) => $r->at->between($s, $e))->sum('qty');
-        }
-        $chart['bulanan'] = $this->pack($labels, $data, $firstMonth, $rows, $now);
 
-        // Jika controller lama mengirim variabel lain ke view (mis. untuk layout), tambahkan di compact().
-        return view('admin.laporan', compact('fav', 'terlaris', 'harian', 'trending', 'chart'));
+            $labels[] = $s->year === $now->year
+                ? $s->translatedFormat('M')
+                : $s->translatedFormat("M 'y");
+
+            $data[] = $rows->filter(
+                fn($r) => $r->at->between($s, $e)
+            )->sum('qty');
+        }
+
+        $chart['bulanan'] = $this->pack(
+            $labels,
+            $data,
+            $firstMonth,
+            $rows,
+            $now
+        );
+
+        return view('admin.laporan', compact(
+            'fav',
+            'terlaris',
+            'harian',
+            'trending',
+            'chart'
+        ));
     }
 
-    // ----------------------------------------------------------------
+    // ------------------------------------------------------------
     // Helper
-    // ----------------------------------------------------------------
-    // Rata-rata per hari dihitung sejak hari pertama ada penjualan di rentang tsb,
-    // supaya tidak "terencerkan" oleh hari-hari sebelum restoran punya pesanan.
+    // ------------------------------------------------------------
+
     private function pack(array $labels, array $data, $rangeStart, $rows, $now): array
     {
         $total = array_sum($data);
 
-        $first = $rows->filter(fn ($r) => $r->at->gte($rangeStart))
-            ->sortBy(fn ($r) => $r->at->timestamp)
+        $first = $rows->filter(
+            fn($r) => $r->at->gte($rangeStart)
+        )
+            ->sortBy(fn($r) => $r->at->timestamp)
             ->first();
 
         $days = 1;
+
         if ($first) {
-            $days = max(1, intdiv(
-                $now->copy()->startOfDay()->timestamp - $first->at->copy()->startOfDay()->timestamp,
-                86400
-            ) + 1);
+            $days = max(
+                1,
+                intdiv(
+                    $now->copy()->startOfDay()->timestamp -
+                        $first->at->copy()->startOfDay()->timestamp,
+                    86400
+                ) + 1
+            );
         }
 
         return [
@@ -226,6 +329,7 @@ class AdminReportController extends Controller
                 return $t;
             }
         }
+
         if ($required) {
             abort(500, 'Tabel tidak ditemukan. Dicari: ' . implode(', ', $candidates));
         }
@@ -240,8 +344,12 @@ class AdminReportController extends Controller
                 return $c;
             }
         }
+
         if ($required) {
-            abort(500, "Kolom tidak ditemukan di tabel {$table}. Dicari: " . implode(', ', $candidates));
+            abort(
+                500,
+                "Kolom tidak ditemukan di tabel {$table}. Dicari: " . implode(', ', $candidates)
+            );
         }
 
         return null;
@@ -250,9 +358,11 @@ class AdminReportController extends Controller
     private function group($name): string
     {
         $n = Str::lower((string) $name);
+
         if (Str::contains($n, ['minum', 'drink', 'beverage'])) {
             return 'minuman';
         }
+
         if (Str::contains($n, ['camil', 'cemil', 'dessert', 'snack'])) {
             return 'dessert';
         }
@@ -266,7 +376,9 @@ class AdminReportController extends Controller
             if (Str::startsWith($path, ['http://', 'https://'])) {
                 return $path;
             }
+
             $path = ltrim($path, '/');
+
             foreach (['storage/', '', 'images/', 'uploads/', 'img/'] as $prefix) {
                 if (file_exists(public_path($prefix . $path))) {
                     return asset($prefix . $path);
